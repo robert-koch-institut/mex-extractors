@@ -944,7 +944,7 @@ wheels = [
 
 [[package]]
 name = "mex-artificial"
-version = "3.2.0"
+version = "3.2.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "annotated-types" },
@@ -954,15 +954,15 @@ dependencies = [
     { name = "rich" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d1/68/8223ff87509836c4d1c4882becc47a7ea69807334371834f4cfd80ad7691/mex_artificial-3.2.0.tar.gz", hash = "sha256:758be5c5198ec3c43a7d4173fc01b7da41b571c549c753372d2d51b85bbe8b6a", size = 12555, upload-time = "2026-10-21T11:55:41.857Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/27/62/790252ba6a541d9e58d7fbbff77a286baa2bd7abebe7cf31c92a25343e8d/mex_artificial-3.2.1.tar.gz", hash = "sha256:ff46b6f3bd81fa4753aca85f2edd6c87b553f646009b9fec0101be04a2764f89", size = 12540, upload-time = "2026-11-30T14:41:42.37Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/03/e9/2487b6151ab2161f9c965ad43f155e1f4f297009bb017faa05a532203fae/mex_artificial-3.2.0-py3-none-any.whl", hash = "sha256:f802ef5220a9dafc07f647f938a21f4ad819bdb344ba06b40d677f067fc6c352", size = 13474, upload-time = "2026-10-21T11:55:40.719Z" },
+    { url = "https://files.pythonhosted.org/packages/dc/65/e0f60e52d1d8d92241d2007aa10fa1ebb100578213fb6aa3dd211ecfb88c/mex_artificial-3.2.1-py3-none-any.whl", hash = "sha256:5f2e3f8f48f5da6c7d22df6c1c43ee9010cff6d915e6b0a437538eb05e65bfe1", size = 13449, upload-time = "2026-11-30T14:41:41.038Z" },
 ]
 
 [[package]]
 name = "mex-common"
-version = "3.8.0"
-source = { git = "https://github.com/robert-koch-institut/mex-common.git?rev=refs%2Fpull%2F921%2Fhead#235a53278a5aaa7726395371820e442fbc96f198" }
+version = "4.0.0"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "backoff" },
     { name = "click" },
@@ -975,6 +975,10 @@ dependencies = [
     { name = "pytz" },
     { name = "requests" },
     { name = "tabulate" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/08/d3/3b03d525522b26c90369f73be3717766069cad9ecfaecf04199cb1aa874f/mex_common-4.0.0.tar.gz", hash = "sha256:0847c1c50f0e296a4d89cc92c804d3b95d7440af6475e33fdff0644a20085cae", size = 110182, upload-time = "2026-11-30T15:12:53.355Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/82/69/a8db6a7201fc62fb895b73d3dd32f10e1bbcec33a875047d91f86eabf887/mex_common-4.0.0-py3-none-any.whl", hash = "sha256:fb13d5fe730987569595c2a4791229879b9bcf7f8b4cb4cfff8200d476c7c029", size = 162147, upload-time = "2026-11-30T15:12:51.853Z" },
 ]
 
 [[package]]
@@ -1039,7 +1043,7 @@ requires-dist = [
     { name = "defusedxml", specifier = ">=0.7,<1" },
     { name = "jinja2", specifier = ">=3,<4" },
     { name = "mex-artificial", specifier = ">=3,<4" },
-    { name = "mex-common", git = "https://github.com/robert-koch-institut/mex-common.git?rev=refs%2Fpull%2F921%2Fhead" },
+    { name = "mex-common", specifier = ">=4,<4.1" },
     { name = "mex-model", specifier = ">=5.2.2,<5.3" },
     { name = "networkx", specifier = ">=3,<4" },
     { name = "numpy", specifier = ">=2,<3" },
