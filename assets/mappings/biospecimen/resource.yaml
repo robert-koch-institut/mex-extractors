@@ -174,15 +174,13 @@ publication:
       - Schwerpunktheft zum Bundes-Gesundheitssurvey 1998 (Das Gesundheitswesen,
         Dezember 1999, Sonderheft 2)
     mappingRules:
-      - rule: Skip extraction. Match values with bibliographic resource items manually
-          using the MEx editor.
+      - rule: Skip extraction.
   - fieldInPrimarySource: Verwandte Publikation, DOI
     examplesInPrimarySource:
       - https://webgate.ec.europa.eu/chafea_pdb/assets/files/pdb/20092301/20092301_d08-02_en_ps.pdf
       - https://doi.org/10.3389/fped.2022.989456
     mappingRules:
-      - rule: Skip extraction. Match values with bibliographic resource items manually
-          using the MEx editor.
+      - rule: Skip extraction.
 publisher:
   - mappingRules:
       - rule: Set the stableTargetId the organization-item named 'Robert Koch-Institut'
@@ -193,9 +191,9 @@ relatedActivity:
       - '7202001'
     mappingRules:
       - rule: value given in this field matches with the field StudienID of the activity
-          we extract from Metadata Synopse (Reposrtserver). Use the value to identify
-          the corresponding activity item by using the field identifierInPrimarySource
-          of synopse/activity.
+          we extract from Metadata Synopse (Reportserver). Use the value to identify the
+          corresponding activity item by using the field identifierInPrimarySource of
+          synopse/activity.
 resourceCreationMethod:
   - mappingRules:
       - setValues:
