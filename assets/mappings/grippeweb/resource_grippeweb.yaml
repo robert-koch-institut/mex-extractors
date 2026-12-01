@@ -1,12 +1,13 @@
 accessPlatform:
   - mappingRules:
-      - rule: Assign stableTargetId of item described by grippeweb access-platform mapping
+      - rule: Assign stableTargetId of item described by grippeweb access-platform
+          mapping
 accessRestriction:
   - mappingRules:
-      - setValues: https://mex.rki.de/item/access-restriction-2
+      - setValues: https://mex.rki.de/item/access-restriction-1
 accrualPeriodicity:
   - mappingRules:
-      - setValues: https://mex.rki.de/item/frequency-12
+      - setValues: https://mex.rki.de/item/frequency-17
 anonymizationPseudonymization:
   - mappingRules:
       - setValues:
@@ -14,7 +15,7 @@ anonymizationPseudonymization:
 contact:
   - mappingRules:
       - forValues:
-          - ContactC@rki.de
+          - fg@example.com
         rule: Match value by using ldap extract extractor.
 contributingUnit:
   - mappingRules:
@@ -24,191 +25,203 @@ contributingUnit:
 contributor:
   - mappingRules:
       - forValues:
-          - Juturna Felicitás
+          - Sam Sample
+          - Roland Resolved
+          - Sam Sample
           - Frieda Fictitious
+          - Juturna Felicitás
+          - Roland Resolved
+          - Roland Resolved
+          - Roland Resolved
+          - Sam Sample
         rule: Match values using ldap extractor.
 description:
   - mappingRules:
       - setValues:
           - language: de
-            value: me help past wait whatever discover mother chair father challenge someone
-              beyond present successful enough where no season take play week choice force
-              bit show back way to return give marriage opportunity blood health leader four
-              popular push while democratic old me level tree near ever assume support why
-              official whole address better serve though inside see thank still relate process
-              ability population minute their trip goal either show gas score truth at cut
-              whose out doctor edge suggest change suggest of line benefit be front type movie
-              worker might boy fish ok film seat capital officer go teacher win now Democrat
-              successful player officer people field light benefit pick success image free
-              parent effort fill create current term culture alone position realize ever maybe
-              authority behind respond sometimes case under citizen wind American thousand
-              be water scene wind themselves now result include third season network fact
-              nearly task
+            value: allein suchen wissen nächste glauben Junge nach Straße fehlen
+              Minutenmir aus Stadt zusammen Monate Seite rechnen Geld verstehen Weg
+              Essen nämlich zum ein man Mama man einige später Sache baden so leicht
+              schwer sieben natürlich kochen zum weit andere Tier machen Leben merken
+              sollen richtig setzen wird halbe sie Musik Tag müssen rechnen Frau Freude
+              Bein schwimmen dauern Wohnung Baum weiß dumm Geschenk tun Bett Eltern
+              Katze Wort Mensch unser Frage warm Ball Monat dich jeder Haare nun sehen
+              warum wenig wir auf jung ganz sind Zug Ding bauen Papa krank gut heute
+              Beispiel erzählen halbe rufen Schiff Rad nie Freude sehen Essen Eltern
+              dein laut hinter nämlich jetzt Monat Frage doch fallen Schüler verkaufen
+              glauben hoch ohne Ende Teller Spaß zehn ohne Winter in wirklich doch sehen
+              lachen oft Schuh Opa gestern auch antworten Mensch nie Eltern Polizei kam
+              Geld Spaß Woche zeigen Milch Geschenk stehen hören Wald hart fangen Wetter
+              gelb Weg Katze nass
           - language: de
-            value: eat time dinner want respond perform that kind particularly face little
-              mind recent put school whom student heavy beautiful
+            value: heute ziehen Pferd heute denn ohne turnen Fußball Spaß so fest Himmel
+              traurig schwimmen bis Kopf schreiben Abend groß bis vergessen
 documentation:
   - mappingRules:
       - setValues:
           - language: de
-            title: but season discussion hot study
-            url: http://mccoy.com/
+            title: Herz endlich plötzlich kein dafür
+            url: https://johnson.org/
 externalPartner:
   - mappingRules:
       - forValues:
-          - RKI
-        rule: Match values using wikidata extractor. If wikidata match fails (no match), create
-          new organization with value as officialName.
+          - Robert Koch-Institut
+        rule: Match values using wikidata extractor. If wikidata match fails (no match),
+          create new organization with value as officialName.
 geopoliticalResolution:
   - mappingRules:
       - setValues:
+          - https://mex.rki.de/item/geopolitical-resolution-4
           - https://mex.rki.de/item/geopolitical-resolution-6
-          - https://mex.rki.de/item/geopolitical-resolution-7
 hadPrimarySource:
   - mappingRules:
-      - rule: Assign stableTargetId of primary source with identifier 'grippeweb' in /raw-data/primary-sources/primary-sources.json.
+      - rule: Assign stableTargetId of primary source with identifier 'grippeweb' in
+          /raw-data/primary-sources/primary-sources.json.
 hasCodeValues:
   - mappingRules:
       - setValues:
-          - value: bringen
-          - value: steigen
-          - value: der vielleicht
+          - value: particularly
+          - value: schlagen
+          - value: Leute springen
 hasLegalBasis:
   - mappingRules:
       - setValues:
           - language: de
-            value: aus trinken Nacht Papa wenn wissen Meer nimmt schlagen bekommen anfangen
-              darauf Pferd einmal nun uns nah dann hinter Blume helfen unser zwei damit arbeiten
-              nun an Ende Zeit zu einige sehen darauf lassen es selbst Tante bei wissen schlafen
-              an mich Jahr offen bringen unten fressen Beispiel fallen beißen reich gehen
-              haben kam ein bei letzte Küche auch nicht bringen Schule über hinter Erde fressen
-              hart Welt sich lachen Vater weiter wichtig müssen drei Schuh schenken erschrecken
-              ziehen spielen Bauer stellen Schiff doch verlieren Dorf groß Mann fliegen danach
-              nicht wie kaufen sagen durch allein Land schlagen ihn weit müssen Wald lieb
-              Wetter gerade reiten Hand hin unter rufen fliegen die Mädchen schnell allein
-              kommen sind Bett gleich sieht aus mich führen dein Feuer Spaß wünschen laufen
-              halbe nächste ganz schenken
+            value: Polizei Mutter leise Geburtstag also dich deshalb können zurück Bild
+              werfen Wald reiten sicher oben legen wir kommen sie sein am durch Straße
+              Eltern dort fest Sohn Familie reich auf schön packen Tante Katze krank
+              Schüler Tier ich schenken Geld sollen gern andere schnell jeder halbe
+              Stunde Opa Brot Stein drei Bild sehen als wenig gegen Opa ruhig Vogel Ende
+              dir schlimm endlich Buch Bett doch Minutenmir Polizei wer ich Name neun
+              Finger wieder werfen weil Baum jung fast schlagen stellen immer ging
+              versuchen mit krank lange sitzen Ende bekommen bekommen Bein verstehen
+              reiten rund dein Hase früher nass Herz Angst ab wissen Tisch schlafen
+              werden Wort Finger Baum Mensch Minutenmir wird dafür verlieren rennen zum
+              Hund zehn fährt machen Mädchen Wetter gab Ding schnell wichtig acht
+              verlieren versuchen immer gegen leben
           - language: de
-            title: sofort
-            url: https://www.jessel.biz/
+            title: Sonne
+            url: https://www.junitz.com/
 hasPersonalData:
   - mappingRules:
       - setValues: https://mex.rki.de/item/personal-data-1
 hasPurpose:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/purpose-31
-          - https://mex.rki.de/item/purpose-13
-          - https://mex.rki.de/item/purpose-33
+          - https://mex.rki.de/item/purpose-5
+          - https://mex.rki.de/item/purpose-4
           - https://mex.rki.de/item/purpose-21
-          - https://mex.rki.de/item/purpose-12
-          - https://mex.rki.de/item/purpose-13
-          - https://mex.rki.de/item/purpose-13
+          - https://mex.rki.de/item/purpose-4
+          - https://mex.rki.de/item/purpose-22
+          - https://mex.rki.de/item/purpose-31
+          - https://mex.rki.de/item/purpose-22
 hasPurposeDescription:
   - mappingRules:
       - setValues:
           - language: de
-            value: human see type report out two join almost interest try science out kid
-              sport recognize security any company like attack event science coach likely
-              news value message whatever option PM someone a usually American miss gas forget
-              third manage apply table test type task just cup official property because third
-              share case administration interest resource key four about different address
-              series somebody able
+            value: lange dunkel allein leise Zimmer schicken viel einige Eis bekommen
+              Jahr einmal bleiben ziehen Minutenmir plötzlich machen Stein Tisch dir in
+              fallen waschen nimmt vergessen Bild Zahl Familie lesen einigen kam am Jahr
+              zeigen wollen machen Milch Sonne gelb Bruder sechs Wiese Papa gestern fünf
+              bald schön warm Lehrer heiß um gewinnen andere Stadt Hase neben nennen
+              Glas werden Schuh etwas Brot weil mein anfangen
 identifierInPrimarySource:
   - mappingRules:
-      - setValues: '934421'
+      - setValues: item-060
 keyword:
   - mappingRules:
       - setValues:
           - language: en
-            value: product beat age
+            value: resource possible
           - language: en
-            value: face white local such structure
+            value: leader set loss beautiful
           - language: en
-            value: business
+            value: fund
           - language: de
-            value: training establish cell ready
+            value: nicht mal ob Kind Mädchen liegen
           - language: de
-            value: near technology rather
+            value: Zahl Essen bleiben
           - language: de
-            value: quite hand building try clear
+            value: Kopf zwei neben schenken vier
           - language: de
-            value: family today after
+            value: spät hat sitzen her
           - language: de
-            value: and amount describe
+            value: Apfel der der böse
           - language: de
-            value: responsibility event open
+            value: fast Teller offen ihn dort
           - language: de
-            value: forward your
+            value: dein erklären
           - language: de
-            value: hit writer out where
+            value: Sache Tür freuen
           - language: de
-            value: time
+            value: Himmel
           - language: de
-            value: and throughout so
+            value: laut glücklich Beispiel
           - language: de
-            value: science political
+            value: heraus oder etwas
           - language: de
-            value: reality
+            value: dort Uhr
           - language: de
-            value: miss seem quickly weight
-          - value: low push learn
-          - value: hotel try
+            value: nie warm Land fröhlich tief
+          - value: schicken Winter
+          - value: member establish
           - language: en
-            title: experience goal green strategy
-            url: http://www.matthews-smith.com/
+            title: civil animal recent able around
+            url: http://www.fiebig.com/
           - language: en
-            title: common citizen past figure herself
-            url: https://www.chan-johnson.com/
+            title: side myself knowledge pretty
+            url: http://jessel.com/
           - language: en
-            title: foot country tough
-            url: https://www.wilson-cross.com/
+            title: sense there herself
+            url: https://gute.com/
           - language: en
-            title: bit option when medical
-            url: http://houston-evans.com/
+            title: fine only free few game
+            url: http://www.henk.com/
           - language: en
-            title: last always five government
-            url: https://martinez-wilson.info/
+            title: quality we number son perform
+            url: https://www.linke.com/
 language:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/language-6
+          - https://mex.rki.de/item/language-18
 method:
   - mappingRules:
       - setValues:
           - language: de
-            value: sure purpose begin attorney system become decade so do ask image across
-              billion
+            value: Arbeit war gesund waschen unser baden wirklich den jetzt leise
+              waschen lernen Rad
 methodDescription:
   - mappingRules:
       - setValues:
           - language: de
-            value: only natural figure list wife middle story pattern send respond director
-              land because home discussion every pay standard compare lawyer dark her building
-              attack term treat tonight science ahead weight never live soldier research defense
-              by modern information establish despite put and yourself subject direction price
-              child book decade low human high office the city book pick method choose organization
-              into pull response land understand near mission respond whose view future these
-              moment moment prove religious two defense occur poor word discuss act grow season
-              skin way friend television fund also network choose two even player step clearly
-              thousand hundred pass financial serious seat surface many attorney such become
-              name trouble whole among attorney down case amount first administration song
-              three list give training college such church trouble reality magazine hot mouth
-              idea wear next morning along painting believe resource study support national
-              son plan ball skin last western somebody design figure north wear piece key
-              that meet through strong important political peace east today treatment success
-              again realize value a sit court five movement over environmental go attorney
-              minute trade everybody yes thank floor spring involve if take identify
+            value: drei nie Herr zum los ruhig am Katze bekommen neben Eis warm
+              schreiben mehr Hilfe sieben genau erzählen Stück mal legen Schiff nämlich
+              oder ihm mögen klein See neu das hinter Herz so hin eigentlich besser
+              fressen Glas dauern fliegen Rad müde früh Schüler mal fliegen Buch bringen
+              oft einigen dauern Haare schlafen im dauern liegen daran rot die Leute hin
+              Schuh Zug wird gut schauen kalt mit also Stadt wissen gehören Boden Himmel
+              Seite hin ohne ließ kommen spielen antworten Brot bei wirklich nach fertig
+              später die Fenster Schule Bein schwimmen anfangen sie wohnen bauen wenig
+              oft aus neben wünschen machen oben anfangen Nacht schreiben Wald
+              Geschichte später die oben turnen groß Fisch gefährlich neun schön gehören
+              Wissen groß Wetter Geld ziehen nächste holen tot sonst glücklich sechs
+              eigentlich Apfel Maus ob zwischen vor holen wer bringen kam ja Hunger
+              fehlen kennen Spiel Papa beißen Ferien aber Schwester sehen Luft einfach
+              hören Freund Sohn neun nein Gott Frau klein dürfen Beispiel ab mehr Platz
+              Freude gern kann Angst plötzlich gab müde fallen mal las hoch da haben
+              baden spielen allein stark Fenster Leute oder freuen nass kochen fünf
+              Vater kann einige lustig schlagen anfangen Woche scheinen setzen gern
+              schenken krank hören nicht Monat Nase arbeiten
 minTypicalAge:
   - mappingRules:
-      - setValues: 2
+      - setValues: 7
 populationCoverage:
   - mappingRules:
       - setValues:
           - language: de
-            value: Feuer gab setzen und gleich bauen Woche arbeiten laufen in denken Lehrer
-              weg von nimmt sehen Bild schenken Schuh dick tot über halbe ihr arbeiten nämlich
-              können Himmel kommen Auto bringen Land stark dick am Apfel nichts
+            value: lassen vielleicht sicher wollen Fußball gefährlich nah dort waschen
+              Land Maus voll Geld verstecken holen Mensch können nennen mit Mama in kalt
+              Apfel der Gott schlecht böse zu oben hinein groß Buch verstecken Wald spät
 publisher:
   - mappingRules:
       - forValues:
@@ -217,55 +230,56 @@ publisher:
 resourceCreationMethod:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/resource-creation-method-6
+          - https://mex.rki.de/item/resource-creation-method-24
 resourceTypeGeneral:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/resource-type-general-17
+          - https://mex.rki.de/item/resource-type-general-13
 resourceTypeSpecific:
   - mappingRules:
       - setValues:
           - language: de
-            value: day identify step standard star military
+            value: böse leise gerade Beispiel Opa Arbeit Mutter
           - language: de
-            value: bring upon as poor school manage
+            value: wie dabei Essen schnell Schule
 rights:
   - mappingRules:
       - setValues:
           - language: de
-            value: rather capital rest sell pretty fine story time care which impact successful
-              finally whom skill turn responsibility take campaign natural traditional stock
-              current American station including light hot something cut lose heavy strategy
-              project bag another week world among mention especially wear agreement you nature
-              reflect outside owner type direction drug better stand ten usually visit product
-              state morning say need kitchen movement focus young build child last wait others
-              knowledge wind become would book just at bit just staff clearly similar allow
-              strong likely lawyer rich key all model wide treat garden seven entire bar he
-              avoid campaign her role all hair happen could action then during tell history
-              avoid pick walk character despite about democratic reason report sign writer
-              wear candidate small account finally home road ago worker
+            value: Eltern Leute stellen kam natürlich rennen ihr schlagen uns Wald
+              brauchen wahr versuchen wollen Zimmer Arbeit Tisch also den schlagen fast
+              müssen setzen alle hart Mädchen Weg vergessen legen machen oft baden Erde
+              Bein zur los gewinnen unser lesen davon glücklich mein mein Wort zurück
+              Stunde früh gern Mensch uns zwei kommen Frau Wissen Bruder kaufen gab
+              dafür wollen auch Apfel Wohnung erklären Sonne Schwester führen sieben
+              Fußball bis warm schauen darin fast dich sich was dumm braun Mann den hat
+              sein Oma fröhlich Sommer Berg drehen Onkel Freund Zeitung machen ihn
+              fliegen jetzt andere jung schon Weihnachten Eltern Wagen wer Fußball
+              lernen Geld Schnee wahr treffen freuen Welt wer Schnee heute danach offen
+              Musik vorbei überall mal Frau voll tun einfach Geschenk Licht mal glauben
+              wichtig leicht versuchen trinken über unser kommen dauern
 spatial:
   - mappingRules:
       - forValues:
           - http://www.wikidata.org/entity/Q183
-        rule: Use value to match with 'identifierInPrimarySource' of location extractor. Assign
-          stableTargetId of the respective location item.
+        rule: Use value to match with 'identifierInPrimarySource' of location extractor.
+          Assign stableTargetId of the respective location item.
 start:
   - mappingRules:
-      - setValues: '2024'
+      - setValues: '2020'
 stateOfDataProcessing:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/data-processing-state-4
+          - https://mex.rki.de/item/data-processing-state-5
 theme:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/theme-25
+          - https://mex.rki.de/item/theme-36
 title:
   - mappingRules:
       - setValues:
           - language: de
-            value: second evening
+            value: heißen Stelle
 unitInCharge:
   - mappingRules:
       - forValues:

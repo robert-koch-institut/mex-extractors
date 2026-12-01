@@ -1,22 +1,23 @@
 hadPrimarySource:
   - mappingRules:
-      - rule: Assign stableTargetId of primary source with identifier 'grippeweb' in /raw-data/primary-sources/primary-sources.json.
+      - rule: Assign stableTargetId of primary source with identifier 'grippeweb' in
+          /raw-data/primary-sources/primary-sources.json.
 identifierInPrimarySource:
   - mappingRules:
-      - setValues: item-487
+      - setValues: D5/x6/zz.final5
         rule: use value as indicated.
 contact:
   - mappingRules:
       - forValues:
-          - fg99
+          - c1
         rule: Match value using organigram extractor. Assign stableTargetId of unit.
 technicalAccessibility:
   - mappingRules:
-      - setValues: https://mex.rki.de/item/technical-accessibility-1
+      - setValues: https://mex.rki.de/item/technical-accessibility-2
 title:
   - mappingRules:
       - setValues:
-          - value: challenge someone beyond
+          - value: record affect there
 unitInCharge:
   - mappingRules:
       - forValues:
