@@ -12,9 +12,6 @@ if TYPE_CHECKING:
     from pytest import MonkeyPatch
 
 
-MOCKED_LOCATION_IDS = {"Q183", "Q42", "Q954"}
-
-
 def create_raw_wikidata_location(item_id: str) -> dict[str, Any]:
     """Create a minimal raw Wikidata location, as returned by `wbgetentities`."""
     return {
