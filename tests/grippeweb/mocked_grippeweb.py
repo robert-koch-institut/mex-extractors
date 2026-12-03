@@ -30,7 +30,7 @@ from mex.extractors.settings import ExtractorsSettings
 def grippeweb_merged_contact_point_id_by_email() -> dict[
     str, MergedContactPointIdentifier
 ]:
-    return {"ContactC@rki.de": MergedContactPointIdentifier.generate(42)}
+    return {"fg@example.com": MergedContactPointIdentifier.generate(42)}
 
 
 @pytest.fixture

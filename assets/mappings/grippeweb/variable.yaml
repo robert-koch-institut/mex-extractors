@@ -63,44 +63,44 @@ valueSet:
     locationInPrimarySource: vMasterDataMEx AND vWeeklyResponsesMEx
     examplesInPrimarySource:
       - 'NULL'
-      - No
+      - 'No'
       - Unknown
-      - Yes
+      - 'Yes'
     mappingRules:
       - rule: SELECT DISTINCT [fieldInPrimarySource] FROM [locationInPrimarySource]
   - fieldInPrimarySource: Bronchitis
     locationInPrimarySource: vMasterDataMEx AND vWeeklyResponsesMEx
     examplesInPrimarySource:
       - 'NULL'
-      - No
+      - 'No'
       - Unknown
-      - Yes
+      - 'Yes'
     mappingRules:
       - rule: SELECT DISTINCT [fieldInPrimarySource] FROM [locationInPrimarySource]
   - fieldInPrimarySource: Asthma
     locationInPrimarySource: vMasterDataMEx AND vWeeklyResponsesMEx
     examplesInPrimarySource:
       - 'NULL'
-      - No
+      - 'No'
       - Unknown
-      - Yes
+      - 'Yes'
     mappingRules:
       - rule: SELECT DISTINCT [fieldInPrimarySource] FROM [locationInPrimarySource]
   - fieldInPrimarySource: Diabetes
     locationInPrimarySource: vMasterDataMEx AND vWeeklyResponsesMEx
     examplesInPrimarySource:
       - 'NULL'
-      - No
+      - 'No'
       - Unknown
-      - Yes
+      - 'Yes'
     mappingRules:
       - rule: SELECT DISTINCT [fieldInPrimarySource] FROM [locationInPrimarySource]
   - fieldInPrimarySource: Raucher
     locationInPrimarySource: vMasterDataMEx AND vWeeklyResponsesMEx
     examplesInPrimarySource:
       - 'NULL'
-      - No
-      - Yes
+      - 'No'
+      - 'Yes'
     mappingRules:
       - rule: SELECT DISTINCT [fieldInPrimarySource] FROM [locationInPrimarySource]
   - fieldInPrimarySource: Kreiskennziffer_TN
@@ -142,8 +142,8 @@ valueSet:
     locationInPrimarySource: vMasterDataMEx AND vWeeklyResponsesMEx
     examplesInPrimarySource:
       - 'NULL'
-      - no
-      - yes
+      - 'no'
+      - 'yes'
     mappingRules:
       - rule: SELECT DISTINCT [fieldInPrimarySource] FROM [locationInPrimarySource]
   - fieldInPrimarySource: Title

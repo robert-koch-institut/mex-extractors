@@ -9,14 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- add `get_location_merged_id_by_wikidata_id` helper for locations
-
 ### Changes
 
 - upgrade mex-model to 5.3
-- update grippeweb according to the new mappings
-  (access platform contact is now a unit, spatial resolves to locations,
-  geopoliticalResolution is mapped)
 
 ### Deprecated
 
@@ -25,9 +20,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - datscha-web extractor
 
 ### Fixed
-
-- grippeweb external partners are now matched via wikidata before falling back
-  to creating a new organization
 
 ### Security
 

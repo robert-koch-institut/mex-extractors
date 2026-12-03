@@ -55,7 +55,7 @@ def test_extract_ldap_actors_for_functional_accounts(
     )
 
     assert ldap_actors == {
-        "ContactC@rki.de": contact_point.stableTargetId,
+        "fg@example.com": contact_point.stableTargetId,
     }
 
 
@@ -64,12 +64,15 @@ def test_extract_ldap_persons(
     grippeweb_resource_mappings: list[ResourceMapping],
     juturna_felicitas: ExtractedPerson,
     frieda_fictitious: ExtractedPerson,
+    roland_resolved: ExtractedPerson,
 ) -> None:
     ldap_persons = extract_grippeweb_ldap_person_ids_by_query(
         grippeweb_resource_mappings
     )
 
     assert ldap_persons == {
+        "Sam Sample": frieda_fictitious.stableTargetId,  # best match in mocked ldap
+        "Roland Resolved": roland_resolved.stableTargetId,
         "Juturna Felicitás": juturna_felicitas.stableTargetId,
         "Frieda Fictitious": frieda_fictitious.stableTargetId,
     }
@@ -82,7 +85,6 @@ def test_extract_grippeweb_organizations(
 ) -> None:
     organizations = extract_grippeweb_organizations(grippeweb_resource_mappings)
     expected = {
-        "RKI": wikidata_extracted_organization.stableTargetId,
         "Robert Koch-Institut": wikidata_extracted_organization.stableTargetId,
     }
     assert organizations == expected

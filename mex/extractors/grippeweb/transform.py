@@ -11,13 +11,13 @@ from mex.common.models import (
     VariableGroupMapping,
     VariableMapping,
 )
-from mex.extractors.locations.helpers import get_location_merged_id_by_wikidata_id
 from mex.extractors.organigram.helpers import get_unit_merged_id_by_synonym
 from mex.extractors.primary_source.helpers import (
     get_extracted_primary_source_id_by_name,
 )
 from mex.extractors.sinks import load
 from mex.extractors.utils import model_copy_validated
+from mex.extractors.wikidata.helpers import get_wikidata_location_id_by_qid_or_url
 
 if TYPE_CHECKING:
     from mex.common.types import (
@@ -114,7 +114,7 @@ def transform_grippeweb_resource_mapping_to_extracted_resource(
     spatial = [
         location_id
         for wikidata_id in resource.spatial.get_mappable_values()
-        if (location_id := get_location_merged_id_by_wikidata_id(wikidata_id))
+        if (location_id := get_wikidata_location_id_by_qid_or_url(wikidata_id))
     ]
     unit_in_charge = get_unit_merged_id_by_synonym(
         resource.unitInCharge.get_mappable_values()[0]
