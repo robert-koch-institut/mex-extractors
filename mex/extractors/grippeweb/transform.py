@@ -140,7 +140,6 @@ def transform_grippeweb_resource_mapping_to_extracted_resource(
         identifierInPrimarySource=resource.identifierInPrimarySource.get_static_values(),
         keyword=resource.keyword.get_static_values(),
         language=resource.language.get_static_values(),
-        meshId=resource.meshId.get_static_values(),
         method=resource.method.get_static_values(),
         methodDescription=resource.methodDescription.get_static_values(),
         minTypicalAge=resource.minTypicalAge.get_static_values(),
