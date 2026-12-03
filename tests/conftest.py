@@ -8,6 +8,7 @@ import pytest
 from mex.common.ldap import connector as ldap_connector_module
 from mex.common.merged.main import create_merged_item
 from mex.common.models import (
+    ExtractedLocation,
     ExtractedOrganization,
     ExtractedOrganizationalUnit,
     MergedOrganizationalUnit,
@@ -19,6 +20,7 @@ from mex.common.organigram.transform import (
 from mex.common.settings import MEX_ASSETS_DIR
 from mex.common.types import (
     MergedPrimarySourceIdentifier,
+    Text,
     Validation,
 )
 from mex.common.wikidata.transform import (
@@ -41,6 +43,7 @@ from mex.extractors.settings import ExtractorsSettings
 from mex.extractors.sinks.s3 import S3Base
 from mex.extractors.wikidata.helpers import (
     get_wikidata_extracted_organization_id_by_name,
+    get_wikidata_location_id_by_qid_or_url,
     get_wikidata_organization_mapping,
 )
 
@@ -102,6 +105,7 @@ def isolate_caches() -> None:
     get_ldap_merged_contact_id_by_mail.cache_clear()
     get_wikidata_extracted_organization_id_by_name.cache_clear()
     get_wikidata_organization_mapping.cache_clear()
+    get_wikidata_location_id_by_qid_or_url.cache_clear()
     get_location_merged_id_by_wikidata_id.cache_clear()
 
 
@@ -152,6 +156,18 @@ def mocked_merged_organizational_units(
             ),
         )
         for extracted_unit in mocked_extracted_organizational_units
+    ]
+
+
+@pytest.fixture
+def extracted_locations() -> list[ExtractedLocation]:
+    return [
+        ExtractedLocation(
+            hadPrimarySource=get_extracted_primary_source_id_by_name("wikidata"),
+            identifierInPrimarySource="Q183",
+            wikidataId="http://www.wikidata.org/entity/Q183",
+            name=[Text(value="Deutschland", language="de")],
+        )
     ]
 
 

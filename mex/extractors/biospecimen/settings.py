@@ -21,6 +21,10 @@ class BiospecimenSettings(BaseModel):
         "zu extrahierender Wert (maschinenlesbar)",
         description="column name of the biospecimen metadata values",
     )
+    comment_col: str = Field(
+        "redaktioneller Kommentar",
+        description="column name of the biospecimen editorial comments",
+    )
     mapping_path: str = Field(
         "mappings/biospecimen",
         description=(

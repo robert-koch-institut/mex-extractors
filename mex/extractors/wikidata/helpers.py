@@ -2,8 +2,9 @@ from functools import lru_cache
 from typing import TYPE_CHECKING
 
 from mex.common.models import ExtractedOrganization, OrganizationMapping
-from mex.common.wikidata.extract import get_wikidata_organization
+from mex.common.wikidata.extract import get_wikidata_location, get_wikidata_organization
 from mex.common.wikidata.transform import (
+    transform_wikidata_location_to_extracted_location,
     transform_wikidata_organization_to_extracted_organization,
 )
 from mex.extractors.assets import load_yaml
@@ -14,7 +15,7 @@ from mex.extractors.settings import ExtractorsSettings
 from mex.extractors.sinks import load
 
 if TYPE_CHECKING:
-    from mex.common.types import MergedOrganizationIdentifier
+    from mex.common.types import MergedLocationIdentifier, MergedOrganizationIdentifier
 
 
 def get_wikidata_organization_by_id(wikidata_id: str) -> ExtractedOrganization | None:
@@ -74,4 +75,27 @@ def get_wikidata_extracted_organization_id_by_name(
         extracted_organization := get_wikidata_organization_by_id(wikidata_id)
     ):
         return extracted_organization.stableTargetId
+    return None
+
+
+@lru_cache(maxsize=1024)
+def get_wikidata_location_id_by_qid_or_url(
+    qid_or_url: str,
+) -> MergedLocationIdentifier | None:
+    """Look up a location on wikidata, load it and return its stableTargetId.
+
+    Args:
+        qid_or_url: wikidata id (e.g. `Q183`) or complete wikidata entity url
+
+    Returns:
+        ExtractedLocation stableTargetId if a matching location is found.
+        None if the id is malformed, unknown or the location has no label.
+    """
+    if (wikidata_location := get_wikidata_location(qid_or_url)) and (
+        extracted_location := transform_wikidata_location_to_extracted_location(
+            wikidata_location, get_extracted_primary_source_id_by_name("wikidata")
+        )
+    ):
+        load([extracted_location])
+        return extracted_location.stableTargetId
     return None

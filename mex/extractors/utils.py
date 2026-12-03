@@ -1,6 +1,8 @@
 from collections import defaultdict
 from typing import TYPE_CHECKING, Any
 
+from mex.common.types import Text, TextLanguage
+
 if TYPE_CHECKING:  # pragma: no cover
     from collections.abc import Iterable, Mapping
 
@@ -66,3 +68,51 @@ def model_copy_validated[ModelT: PydanticBaseModel](
     # TODO(ND): replace with `BaseModel.model_copy_validated` from future mex-common
     data = {name: getattr(model, name) for name in model.model_fields_set}
     return model.model_validate({**data, **update})
+
+
+def text_de(value: str | None) -> Text | None:
+    """Wrap a value into a German text object, if it is not empty.
+
+    Args:
+        value: Raw string value
+
+    Returns:
+        German text object or None for empty values
+    """
+    return Text(value=value, language=TextLanguage.DE) if value else None
+
+
+def texts_de(values: Iterable[str]) -> list[Text]:
+    """Wrap values into German text objects, skipping empty values.
+
+    Args:
+        values: Raw string values
+
+    Returns:
+        List of German text objects
+    """
+    return [text for value in values if (text := text_de(value))]
+
+
+def text_en(value: str | None) -> Text | None:
+    """Wrap a value into an English text object, if it is not empty.
+
+    Args:
+        value: Raw string value
+
+    Returns:
+        English text object or None for empty values
+    """
+    return Text(value=value, language=TextLanguage.EN) if value else None
+
+
+def texts_en(values: Iterable[str]) -> list[Text]:
+    """Wrap values into English text objects, skipping empty values.
+
+    Args:
+        values: Raw string values
+
+    Returns:
+        List of English text objects
+    """
+    return [text for value in values if (text := text_en(value))]
