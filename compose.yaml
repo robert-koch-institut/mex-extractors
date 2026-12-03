@@ -121,7 +121,7 @@ services:
       retries: 5
       start_period: 30s
   mex-backend:
-    image: ghcr.io/robert-koch-institut/mex-backend:4.9.0@sha256:b6d11777d2173a602ceef37767c5481b4e34afeba221b8e65f0e171c80ffc6ac
+    image: ghcr.io/robert-koch-institut/mex-backend:4.10.0@sha256:7dd085f41d6acd5c4ff89555dc28c5a11be584b005aa9a7effad74dbc06e38ae
     entrypoint: testing-backend
     depends_on:
       neo4j:
