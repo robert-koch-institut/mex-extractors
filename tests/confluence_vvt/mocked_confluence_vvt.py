@@ -178,7 +178,13 @@ def confluence_vvt_sources_dict() -> dict[str, ConfluenceVvtPage]:
                                 )
                             ]
                         ),
-                        ConfluenceVvtRow(cells=[ConfluenceVvtValue(texts=[])]),
+                        ConfluenceVvtRow(
+                            cells=[
+                                ConfluenceVvtValue(
+                                    texts=["Robert Koch-Institut", "Musterman, Max"]
+                                )
+                            ]
+                        ),
                         ConfluenceVvtRow(
                             cells=[
                                 ConfluenceVvtHeading(

@@ -124,6 +124,25 @@ def get_contact_from_page(
     return contact.cells[0].get_texts()
 
 
+def get_external_associates_from_page(
+    page: ConfluenceVvtPage,
+    confluence_vvt_activity_mapping: ActivityMapping,
+) -> list[str]:
+    """Get external associates from confluence page.
+
+    Args:
+        page: confluence-vvt page
+        confluence_vvt_activity_mapping: activity mapping for confluence-vvt
+
+    Returns:
+        list of external associates
+    """
+    external_associates = page.tables[0].get_value_row_by_heading(
+        confluence_vvt_activity_mapping.externalAssociate[0].fieldInPrimarySource  # type: ignore[arg-type]
+    )
+    return external_associates.cells[0].get_texts()
+
+
 def get_involved_persons_from_page(
     page: ConfluenceVvtPage,
     confluence_vvt_activity_mapping: ActivityMapping,

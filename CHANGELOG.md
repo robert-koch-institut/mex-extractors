@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changes
 
 - upgrade mex-model to 5.3
+- confluence-vvt: contact is now the unit of the responsible person, externalAssociate is
+  extracted from processors according to Art. 28 DSGVO and matched with wikidata
 
 ### Deprecated
 
