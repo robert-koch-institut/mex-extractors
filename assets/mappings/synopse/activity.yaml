@@ -1,98 +1,150 @@
-# yaml-language-server: $schema=../../../../mex-assets/mappings/__schema__/ActivityMapping.json
-
 abstract:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: BeschreibungStudie
+    locationInPrimarySource: projekt_und_studienverwaltung.csv
+    examplesInPrimarySource:
+      - 'Proident esse Lorem excepteur anim. Eu voluptate fugiat Lorem magna consequat voluptate.
+        Quis laboris veniam sit labore eu aliquip ipsum eiusmod et reprehenderit esse esse
+        reprehenderit. In deserunt magna et ea officia incididunt et labore ad cillum elit.
+        Lorem: Ipsum 2014 til Lorem 2017 Ipsm: 99.999 Ipsums (Lorem IpSUMM 2), 99.999 (Proident
+        esse Lorem excepteur) Ipsum: 0 til 99 Proident esse Lorem: 167 Ipsums Anim id aliqua
+        sint do id sint deserunt consequat laborum id velit do. Ipsum: 1997 til 1999 Ipsums:
+        9.999 Lorems Ipsum: 18 til 79 Lorems '
     mappingRules:
-      - rule:
+      - rule: Assign 'de' as default for language property of the text object.
 activityType:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/activity-type-6 # Other
+          - https://mex.rki.de/item/activity-type-6
 contact:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: VerantwortlicheOE
+    locationInPrimarySource: projekt_und_studienverwaltung.csv
+    examplesInPrimarySource:
+      - FG99
+      - AL9
     mappingRules:
+      - rule: Use value and match with identifier in
+          /raw-data/organigram/organizational-units.json.
       - forValues:
-        - contactc@rki.de
-      - rule:
+          - C1
+        rule: Do not extract item.
 documentation:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: Projektdokumentation
+    locationInPrimarySource: projekt_und_studienverwaltung.csv
+    examplesInPrimarySource:
+      - "S:\Lorem\\Ips2_UM\\LOREM\\Ipsum\\\n- Lorem-Ipsum\n- Lorem\n- Ipsum\n- Lorem\n- Ipsum\n\
+        - Lorem\n- Ipsum\n- Lorem\n- Ipsum\n- Lorem"
     mappingRules:
-      - rule:
+      - rule: 'Use the path starting with "S:\\ "as the url property of the link object. Use
+          the text following "-" as the title property of the link object. Example: "language":
+          "de", "title":"- Fragebogen-Ausschnitte - Labor - Manuals - Untersuchungsorte -
+          Publikationen - Dateninformation - Releaseiniformation - Datensatzbeschreibung -
+          Releaseinformation - Variablenübersicht","url": "S:\Lorem\\Ips2_UM\\LOREM\\Ipsum\".'
 end:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: Projektende
+    locationInPrimarySource: projekt_und_studienverwaltung.csv
+    examplesInPrimarySource:
+      - '2003'
+      - '2009'
     mappingRules:
-      - rule:
+      - rule: Extract original value.
 externalAssociate:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: Partner_extern
+    locationInPrimarySource: projekt_und_studienverwaltung.csv
+    examplesInPrimarySource:
+      - Bundesinstituts für Risikobewertung, Karlsruher Institut für Technologie,
+        Uniklinik Hamburg Eppendorf
+      - TRALALA GmbH
     mappingRules:
-      - rule:
+      - rule: Match values using wikidata extractor. If wikidata match fails (no match),
+          create new organization. Use ', ' as marker to separate organizations.
 funderOrCommissioner:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: Auftraggeber
+    locationInPrimarySource: projekt_und_studienverwaltung.csv
+    examplesInPrimarySource:
+      - Bundesministerium für Gesundheit (BMG)
     mappingRules:
-      - rule:
-      - forValues:
-          - Bundesministerium für Gesundheit (BMG)
-      - rule:
+      - rule: Use ', ' as marker to separate organizations. Match values using wikidata
+          extractor. If wikidata match fails (no match), create new organization with
+          value as officialName.
 hadPrimarySource:
   - mappingRules:
-      - rule:
+      - rule: Assign stableTargetId of primary source with identifier 'report-server' in
+          /raw-data/primary-sources/primary-sources.json.
 identifierInPrimarySource:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: StudienID
+    locationInPrimarySource: projekt_und_studienverwaltung.csv
+    examplesInPrimarySource:
+      - '1120141'
+      - '1219981'
     mappingRules:
-      - rule:
+      - rule: Extract original value.
 involvedPerson:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: Beitragende
+    locationInPrimarySource: projekt_und_studienverwaltung.csv
+    examplesInPrimarySource:
+      - Jane Doe
+      - Dr. Jane Doe
     mappingRules:
-      - rule:
+      - rule: Multiple values are separated with ' ,'. Use value to match using ldap
+          extractor.
 involvedUnit:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: Partner_intern
+    locationInPrimarySource: projekt_und_studienverwaltung.csv
+    examplesInPrimarySource:
+      - FG99
     mappingRules:
-      - rule:
+      - rule: Multiple values are separated with ', '. Use value to match with identifer
+          in /raw-data/organigram/organizational-units.json.
 responsibleUnit:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: VerantwortlicheOE
+    locationInPrimarySource: projekt_und_studienverwaltung.csv
+    examplesInPrimarySource:
+      - fg99
     mappingRules:
-      - rule:
+      - rule: Multiple values are separated with ' ,'. Use value to match with identifer
+          in /raw-data/organigram/organizational-units.json. If unit unit cannot be
+          resovled, set to fg21.
+      - rule: If field is empty, use the following value to match with organigram
+          extractor.
+        forValues:
+          - fg99
 shortName:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: Studie
+    locationInPrimarySource: projekt_und_studienverwaltung.csv
+    examplesInPrimarySource:
+      - IiPPS
+      - IiPPS Welle 2
     mappingRules:
-      - rule:
+      - rule: Extract original value. Assign "de" as default value for language property
+          in text object.
 start:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: Projektbeginn
+    locationInPrimarySource: projekt_und_studienverwaltung.csv
+    examplesInPrimarySource:
+      - '2003'
+      - '2009'
     mappingRules:
-      - rule:
-succeeds:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
-    mappingRules:
-      - rule:
+      - rule: Extract original value.
 theme:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: StudienID
+    locationInPrimarySource: projekt_und_studienverwaltung.csv
     mappingRules:
       - forValues:
-          - "7202001"
-          - "7202002"
-          - "7202003"
-          - "7202004"
+          - '7202001'
+          - '7202002'
+          - '7202003'
+          - '7202004'
         setValues:
-          - https://mex.rki.de/item/theme-11 # Infectious Diseases and Epidemiology
-      - rule:
+          - https://mex.rki.de/item/theme-23
+      - rule: For all other StudienID set value as mentioned below in "setValues".
         setValues:
-          - https://mex.rki.de/item/theme-36 # Non-Communicable Diseases and Health Surveillance
+          - https://mex.rki.de/item/theme-24
 title:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: ProjektStudientitel
+    locationInPrimarySource: projekt_und_studienverwaltung.csv
+    examplesInPrimarySource:
+      - Studie zur Gesundheit von Kindern und Jugendlichen in Deutschland Welle 2
     mappingRules:
-      - rule:
+      - rule: Assign 'de' as default for the language property of the text object. If no
+          value is given in field 'ProjektStudientitel' extract value from field
+          'Studie'. Extract value only, if field 'ProjektStudientitel' is empty.
