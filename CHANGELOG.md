@@ -12,8 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changes
 
 - upgrade mex-model to 5.3
-- confluence-vvt: contact is now the unit of the responsible person, externalAssociate is
-  extracted from processors according to Art. 28 DSGVO and matched with wikidata
+- blueant: contact is now the unit of the project leader (fallback: responsible unit),
+  activities with skipped titles are no longer extracted
 
 ### Deprecated
 
@@ -22,6 +22,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - datscha-web extractor
 
 ### Fixed
+
+- blueant: number, underscore and FG prefixes are only removed from the start of titles
+- blueant: activities without project leader no longer reuse the contact of the previous
+  activity
 
 ### Security
 
