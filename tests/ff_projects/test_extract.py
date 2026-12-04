@@ -32,7 +32,7 @@ def test_extract_ff_projects_sources() -> None:
             "rki_az": "1364",
             "laufzeit_cells": (None, None),
             "projektleiter": "(Leitung) 1 Ficticious, Frieda / OE1?",
-            "rki_oe": "C1",
+            "rki_oe": "C1/PRNT",
             "zuwendungs_oder_auftraggeber": "Sonstige",
             "lfd_nr": "17",
         },
