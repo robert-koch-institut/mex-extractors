@@ -1,42 +1,60 @@
-# yaml-language-server: $schema=../../__schema__/AccessPlatformMapping.json
-
 alternativeTitle:
   - mappingRules:
       - setValues:
-        - language: de
-          value: alternative test title
+          - language: de
+            value: nach
+          - language: de
+            value: neben sich draußen später Uhr
+          - language: en
+            value: go identify prove strategy
+          - language: en
+            value: here will foot include same
 contact:
   - mappingRules:
-    - forValues:
-      - contactc@rki.de
-      rule:
+      - forValues:
+          - pu@example.com
+        rule: Use value to match with ldap extractor. Assign stableTargetId of
+          ContactPoint item.
 description:
   - mappingRules:
       - setValues:
-        - language: de
-          value: test description
+          - language: de
+            value: turnen Pferd Hunger weit beim Leute Schuh schauen Haare Wasser hören
+              hören Teller sieben Tante gerade Sache alt unser halbe neun danach Kopf
+              Fisch zehn dumm suchen viel gern schlafen schnell wie werfen noch kommen
+              nimmt freuen tief Erde Minute Bein Platz Mama zu oder zu Name später Auge
+              beißen ihm Zeit richtig weiter offen Ball schicken also Pferd endlich
+              endlich Bruder für endlich klein sofort Wetter Tag müssen gern allein
+              suchen wissen nächste glauben Junge nach Straße fehlen Minutenmir aus
+              Stadt zusammen Monate Seite rechnen Geld verstehen Weg Essen nämlich zum
+              ein man Mama man einige später Sache baden so leicht schwer sieben
+              natürlich kochen zum weit andere Tier machen Leben merken sollen
 hadPrimarySource:
   - mappingRules:
-      - rule:
+      - rule: Assign stableTargetId of primary source with identifier 'report-server' in
+          /raw-data/primary-sources/primary-sources.json.
 identifierInPrimarySource:
   - mappingRules:
-      - setValues: test id
+      - setValues: D4/x1/zz.final2
 landingPage:
   - mappingRules:
       - setValues:
-        - language: de
-          title: test landing page
-          url: https://www.rki.de/test_landing_page
+          - language: de
+            title: Haare nun sehen warum wenig
+            url: https://rohrdanz.biz/
 technicalAccessibility:
   - mappingRules:
-    - setValues: https://mex.rki.de/item/technical-accessibility-2 # external
+      - setValues: https://mex.rki.de/item/technical-accessibility-2
 title:
   - mappingRules:
       - setValues:
-        - language: de
-          value: test title
+          - language: de
+            value: sind Zug Ding bauen Papa krank
+          - language: en
+            value: hand husband authority detail he realize research quickly plant
+              everyone series
 unitInCharge:
   - mappingRules:
-    - forValues:
-      - C1
-      rule:
+      - forValues:
+          - c1
+        rule: Use organigram extractor to match with identifier of organizational unit.
