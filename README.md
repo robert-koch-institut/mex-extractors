@@ -217,3 +217,4 @@ cosign verify-blob \
 ### publisher
 
 - `uv run publisher` gets merged items from backend and publishes them into sink
+- `uv run downloadable-files` writes publication CSVs and a datapackage.json to S3

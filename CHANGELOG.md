@@ -9,11 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `downloadable-files` entrypoint and `downloadable_files` dagster job
+
 ### Changes
+
+- split publisher into `publisher` (ndjson) and `downloadable_files` (CSVs) jobs
+- sensor triggers all publishing jobs: publisher, downloadable_files and datenkompass
 
 ### Deprecated
 
 ### Removed
+
+- `datenkompass.schedule` setting and the datenkompass cron schedule, datenkompass is
+  now triggered by the monitor sensor
 
 ### Fixed
 

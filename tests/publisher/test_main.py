@@ -17,10 +17,10 @@ from mex.common.types import (
     MergedOrganizationalUnitIdentifier,
     MergedPersonIdentifier,
 )
-from mex.extractors.pipeline import run_job_in_process
+from mex.extractors.pipeline import load_job_definitions, run_job_in_process
 from mex.extractors.publisher.main import (
+    downloadable_files_load,
     publisher_contact_points_and_units,
-    publisher_csv_load,
     publisher_fallback_contact_identifiers,
     publisher_items,
     publisher_items_without_actors,
@@ -37,12 +37,8 @@ if TYPE_CHECKING:
     from mex.extractors.publisher.models import PublisherItemsLike
 
 
-@pytest.mark.usefixtures(
-    "mocked_backend_publisher",
-    "mocked_s3sink_client",  # needed for hardcoded upload to S3. Remove with MX-1808
-    "mocked_wikidata",
-)
-def test_run(
+@pytest.fixture
+def mocked_get_publishable_merged_item(
     monkeypatch: pytest.MonkeyPatch,
     mocked_merged_organizational_units: list[MergedOrganizationalUnit],
 ) -> None:
@@ -54,20 +50,54 @@ def test_run(
         fullName=["Dr. Test Person"],
     )
 
-    def mocked_get_publishable_merged_item(
-        identifier: object,
-    ) -> AnyMergedModel:
+    def get_publishable_merged_item(identifier: object) -> AnyMergedModel:
         if item := merged_items_by_identifier.get(str(identifier)):
             return item
 
-        msg = f"Unexpected identifier lookup in test_run: {identifier!r}"
+        msg = f"Unexpected identifier lookup: {identifier!r}"
         raise MExError(msg)
 
     monkeypatch.setattr(
         "mex.extractors.publisher.transform.get_publishable_merged_item",
-        mocked_get_publishable_merged_item,
+        get_publishable_merged_item,
     )
+
+
+@pytest.mark.usefixtures(
+    "mocked_backend_publisher",
+    "mocked_get_publishable_merged_item",
+    "mocked_s3sink_client",
+)
+def test_run() -> None:
     assert run_job_in_process("publisher")
+
+
+@pytest.mark.usefixtures(
+    "mocked_backend_publisher",
+    "mocked_get_publishable_merged_item",
+    "mocked_s3sink_client",
+    "mocked_wikidata",
+)
+def test_run_downloadable_files() -> None:
+    assert run_job_in_process("downloadable_files")
+
+
+def test_publishing_jobs_are_separate() -> None:
+    defs = load_job_definitions()
+    publisher_assets = {
+        key.to_user_string()
+        for key in defs.resolve_job_def("publisher").asset_layer.executable_asset_keys
+    }
+    downloadable_files_assets = {
+        key.to_user_string()
+        for key in defs.resolve_job_def(
+            "downloadable_files"
+        ).asset_layer.executable_asset_keys
+    }
+    assert "publisher_sink_load" in publisher_assets
+    assert "downloadable_files_load" not in publisher_assets
+    assert "downloadable_files_load" in downloadable_files_assets
+    assert "publisher_sink_load" not in downloadable_files_assets
 
 
 @pytest.mark.usefixtures("mocked_backend_publisher")
@@ -197,7 +227,7 @@ def test_publisher_sink_load(
     sink.load.assert_called_once_with([extracted_organization_rki])
 
 
-def test_publisher_csv_load_sorts_by_publication_year(
+def test_downloadable_files_load_sorts_by_publication_year(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Test sorting of Publications by Year (newest to oldest)."""
@@ -230,7 +260,7 @@ def test_publisher_csv_load_sorts_by_publication_year(
         MagicMock(return_value=sink),
     )
 
-    publisher_csv_load({"FG 1": [older, newer]})
+    downloadable_files_load({"FG 1": [older, newer]})
 
     sink.load_for_unit.assert_called_once_with(
         [newer, older],

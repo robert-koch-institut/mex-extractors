@@ -199,8 +199,8 @@ def publisher_sink_load(publisher_items: PublisherItemsLike) -> None:
     deque(sink.load(publisher_items.items), maxlen=0)
 
 
-@asset(group_name="publisher")
-def publisher_bibliographic_resources_for_csv_by_unit() -> dict[
+@asset(group_name="downloadable_files")
+def downloadable_files_publications_by_unit() -> dict[
     str, list[BibliographicResourceForCsv]
 ]:
     """Extract the bibliographic resources and transform to format for the csv list."""
@@ -218,9 +218,9 @@ def publisher_bibliographic_resources_for_csv_by_unit() -> dict[
     )
 
 
-@asset(group_name="publisher")
-def publisher_csv_load(
-    publisher_bibliographic_resources_for_csv_by_unit: dict[
+@asset(group_name="downloadable_files")
+def downloadable_files_load(
+    downloadable_files_publications_by_unit: dict[
         str, list[BibliographicResourceForCsv]
     ],
 ) -> None:
@@ -231,7 +231,7 @@ def publisher_csv_load(
     for (
         unit_name,
         publications,
-    ) in publisher_bibliographic_resources_for_csv_by_unit.items():
+    ) in downloadable_files_publications_by_unit.items():
         if not publications:
             continue
 
@@ -268,5 +268,11 @@ def publisher_csv_load(
 
 @entrypoint()
 def run() -> None:  # pragma: no cover
-    """Run the publisher job in-process."""
+    """Run the publisher job in-process to write the merged items ndjson."""
     run_job_in_process("publisher")
+
+
+@entrypoint()
+def run_downloadable_files() -> None:  # pragma: no cover
+    """Run the downloadable files job in-process to write publication CSVs."""
+    run_job_in_process("downloadable_files")

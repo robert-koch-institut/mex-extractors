@@ -12,8 +12,15 @@ from dagster import (
 from dagster._core.test_utils import instance_for_test
 from pytest import MonkeyPatch
 
-from mex.extractors.pipeline.base import load_job_definitions, monitor_jobs_sensor
+from mex.extractors.pipeline.base import load_job_definitions
 from mex.extractors.pipeline.checks.models.check import AssetCheck, AssetCheckRule
+
+
+def test_publishing_jobs_are_registered_via_sensor() -> None:
+    defs = load_job_definitions()
+    for job_name in ["publisher", "downloadable_files", "datenkompass"]:
+        job = defs.resolve_job_def(job_name)
+        assert job.tags["job_category"] == "publisher"
 
 
 def test_monitor_skip_if_jobs_are_running() -> None:
@@ -36,7 +43,7 @@ def test_monitor_skip_if_jobs_are_running() -> None:
                 instance=test_instance,
             )
 
-            sensor = monitor_jobs_sensor
+            sensor = load_job_definitions().get_sensor_def("monitor_jobs_sensor")
             result = sensor(context)
 
             assert isinstance(result, SkipReason)
@@ -62,7 +69,8 @@ def test_monitor_skip_if_no_complete_run() -> None:
         with patch.object(DagsterInstance, "get", return_value=test_instance):
             context = build_sensor_context(instance=test_instance)
 
-            result = monitor_jobs_sensor(context)
+            sensor = load_job_definitions().get_sensor_def("monitor_jobs_sensor")
+            result = sensor(context)
 
             assert isinstance(result, SkipReason)
             assert (
@@ -87,10 +95,16 @@ def test_monitor_triggers_if_new_jobs_finished() -> None:
         with patch.object(DagsterInstance, "get", return_value=test_instance):
             context = build_sensor_context(instance=test_instance)
 
-            result = monitor_jobs_sensor(context)
+            sensor = load_job_definitions().get_sensor_def("monitor_jobs_sensor")
+            result = sensor(context)
 
-            assert isinstance(result, RunRequest)
-            assert result.run_key == "1100"
+            assert isinstance(result, list)
+            assert all(isinstance(request, RunRequest) for request in result)
+            assert {(r.job_name, r.run_key) for r in result} == {
+                ("publisher", "publisher:1100"),
+                ("downloadable_files", "downloadable_files:1100"),
+                ("datenkompass", "datenkompass:1100"),
+            }
 
 
 @pytest.mark.parametrize(
