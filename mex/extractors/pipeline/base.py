@@ -75,7 +75,7 @@ def build_monitor_jobs_sensor(publishing_group_names: list[str]) -> SensorDefini
 def evaluate_monitor_jobs(
     publishing_group_names: list[str],
 ) -> list[RunRequest] | SkipReason:
-    """Request runs for all publishing jobs if extractors finished since last run."""
+    """Request runs for publishing jobs that have not run since the newest extractor."""
     instance = DagsterInstance.get()
 
     if instance.get_run_records(
@@ -91,22 +91,6 @@ def evaluate_monitor_jobs(
     ):
         return SkipReason("No publishing because jobs are running at the moment.")
 
-    publishing_runs = instance.get_run_records(
-        filters=RunsFilter(
-            statuses=[DagsterRunStatus.SUCCESS],
-            tags={"job_category": "publishers"},
-        )
-    )
-
-    newest_publishing_run_ts = max(
-        (
-            run.end_time  # given in unix time notation
-            for run in publishing_runs
-            if run.end_time
-        ),
-        default=0.0,  # unix time notation for 1970
-    )
-
     extractor_runs = instance.get_run_records(
         filters=RunsFilter(
             statuses=[DagsterRunStatus.SUCCESS],
@@ -115,21 +99,40 @@ def evaluate_monitor_jobs(
     )
 
     newest_extractor_run_ts = max(
-        (run.end_time for run in extractor_runs if run.end_time),
-        default=0.0,
+        (
+            run.end_time  # given in unix time notation
+            for run in extractor_runs
+            if run.end_time
+        ),
+        default=0.0,  # unix time notation for 1970
     )
 
-    if newest_publishing_run_ts > newest_extractor_run_ts:
+    run_requests = []
+    for group_name in publishing_group_names:
+        newest_publishing_runs = instance.get_run_records(
+            filters=RunsFilter(
+                job_name=group_name,
+                statuses=[DagsterRunStatus.SUCCESS],
+            ),
+            limit=1,
+        )
+        newest_publishing_run_ts = max(
+            (run.end_time for run in newest_publishing_runs if run.end_time),
+            default=0.0,
+        )
+        if newest_publishing_run_ts < newest_extractor_run_ts:
+            run_requests.append(
+                RunRequest(
+                    job_name=group_name,
+                    run_key=f"{group_name}:{newest_extractor_run_ts}",
+                    run_config={},
+                )
+            )
+
+    if not run_requests:
         return SkipReason("No complete unpublished run for any extractor job yet.")
 
-    return [
-        RunRequest(
-            job_name=group_name,
-            run_key=f"{group_name}:{newest_extractor_run_ts}",
-            run_config={},
-        )
-        for group_name in publishing_group_names
-    ]
+    return run_requests
 
 
 def create_asset_check(

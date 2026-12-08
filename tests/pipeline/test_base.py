@@ -4,7 +4,9 @@ import pytest
 from dagster import (
     AssetKey,
     DagsterInstance,
+    DagsterRunStatus,
     RunRequest,
+    RunsFilter,
     SkipReason,
     asset,
     build_sensor_context,
@@ -23,88 +25,109 @@ def test_publishing_jobs_are_registered_via_sensor() -> None:
         assert job.tags["job_category"] == "publishers"
 
 
+def make_get_run_records(
+    *,
+    running: bool = False,
+    extractor_end_time: float | None = None,
+    end_time_by_job: dict[str, float] | None = None,
+) -> MagicMock:
+    """Fake `get_run_records` answering by the given `RunsFilter`."""
+    end_time_by_job = end_time_by_job or {}
+
+    def get_run_records(
+        filters: RunsFilter, limit: int | None = None
+    ) -> list[MagicMock]:
+        if DagsterRunStatus.SUCCESS not in filters.statuses:
+            return [MagicMock()] if running else []
+        if filters.tags == {"job_category": "extractor"}:
+            end_times = [] if extractor_end_time is None else [extractor_end_time]
+        elif filters.job_name in end_time_by_job:
+            end_times = [end_time_by_job[filters.job_name]]
+        else:
+            end_times = []
+        return [MagicMock(end_time=end_time) for end_time in end_times][:limit]
+
+    return MagicMock(side_effect=get_run_records)
+
+
+def evaluate_monitor_sensor(get_run_records: MagicMock) -> object:
+    with instance_for_test() as test_instance:
+        test_instance.get_run_records = get_run_records  # type: ignore[method-assign]
+        with patch.object(DagsterInstance, "get", return_value=test_instance):
+            context = build_sensor_context(instance=test_instance)
+            sensor = load_job_definitions().get_sensor_def("monitor_jobs_sensor")
+            return sensor(context)
+
+
 def test_monitor_skip_if_jobs_are_running() -> None:
-    publishing_run = MagicMock(end_time=1000)  # unix time notation
-    extractor_run = MagicMock(end_time=1100)  # newer than publishing run
+    result = evaluate_monitor_sensor(
+        make_get_run_records(running=True, extractor_end_time=1100)
+    )
 
-    with instance_for_test() as test_instance:
-        # First get_run_records returns a running job
-        running_job = MagicMock()
-        test_instance.get_run_records = MagicMock(  # type: ignore[method-assign]
-            side_effect=[
-                [running_job],  # Other jobs are still running
-                [publishing_run],  # Publishing run
-                [extractor_run],  # Extractor run
-            ]
+    assert isinstance(result, SkipReason)
+    assert result.skip_message == (
+        "No publishing because jobs are running at the moment."
+    )
+
+
+@pytest.mark.parametrize(
+    ("extractor_end_time", "end_time_by_job", "expected_jobs"),
+    [
+        pytest.param(
+            900,
+            {"invenio": 1000, "downloadable_files": 1000, "datenkompass": 1000},
+            set(),
+            id="all-published",
+        ),
+        pytest.param(
+            None,
+            {},
+            set(),
+            id="no-extractor-run",
+        ),
+        pytest.param(
+            1100,
+            {"invenio": 1000, "downloadable_files": 1000, "datenkompass": 1000},
+            {"invenio", "downloadable_files", "datenkompass"},
+            id="all-unpublished",
+        ),
+        pytest.param(
+            1100,
+            {"invenio": 1000, "downloadable_files": 1000, "datenkompass": 1200},
+            {"invenio", "downloadable_files"},
+            id="datenkompass-run-manually",
+        ),
+        pytest.param(
+            1100,
+            {"invenio": 1200, "datenkompass": 1200},
+            {"downloadable_files"},
+            id="never-published",
+        ),
+    ],
+)
+def test_monitor_requests_unpublished_jobs(
+    extractor_end_time: float | None,
+    end_time_by_job: dict[str, float],
+    expected_jobs: set[str],
+) -> None:
+    result = evaluate_monitor_sensor(
+        make_get_run_records(
+            extractor_end_time=extractor_end_time,
+            end_time_by_job=end_time_by_job,
         )
+    )
 
-        with patch.object(DagsterInstance, "get", return_value=test_instance):
-            context = build_sensor_context(
-                instance=test_instance,
-            )
-
-            sensor = load_job_definitions().get_sensor_def("monitor_jobs_sensor")
-            result = sensor(context)
-
-            assert isinstance(result, SkipReason)
-            assert (
-                result.skip_message
-                == "No publishing because jobs are running at the moment."
-            )
-
-
-def test_monitor_skip_if_no_complete_run() -> None:
-    publishing_run = MagicMock(end_time=1000)
-    extractor_run = MagicMock(end_time=900)  # older than publishing run
-
-    with instance_for_test() as test_instance:
-        test_instance.get_run_records = MagicMock(  # type: ignore[method-assign]
-            side_effect=[
-                [],  # No running jobs
-                [publishing_run],  # Publishing run
-                [extractor_run],  # Extractor run
-            ]
+    if not expected_jobs:
+        assert isinstance(result, SkipReason)
+        assert result.skip_message == (
+            "No complete unpublished run for any extractor job yet."
         )
-
-        with patch.object(DagsterInstance, "get", return_value=test_instance):
-            context = build_sensor_context(instance=test_instance)
-
-            sensor = load_job_definitions().get_sensor_def("monitor_jobs_sensor")
-            result = sensor(context)
-
-            assert isinstance(result, SkipReason)
-            assert (
-                result.skip_message
-                == "No complete unpublished run for any extractor job yet."
-            )
-
-
-def test_monitor_triggers_if_new_jobs_finished() -> None:
-    publishing_run = MagicMock(end_time=1000)
-    extractor_run = MagicMock(end_time=1100)  # newer than publishing run
-
-    with instance_for_test() as test_instance:
-        test_instance.get_run_records = MagicMock(  # type: ignore[method-assign]
-            side_effect=[
-                [],  # No running jobs
-                [publishing_run],  # Publishing run
-                [extractor_run],  # Extractor run
-            ]
-        )
-
-        with patch.object(DagsterInstance, "get", return_value=test_instance):
-            context = build_sensor_context(instance=test_instance)
-
-            sensor = load_job_definitions().get_sensor_def("monitor_jobs_sensor")
-            result = sensor(context)
-
-            assert isinstance(result, list)
-            assert all(isinstance(request, RunRequest) for request in result)
-            assert {(r.job_name, r.run_key) for r in result} == {
-                ("invenio", "invenio:1100"),
-                ("downloadable_files", "downloadable_files:1100"),
-                ("datenkompass", "datenkompass:1100"),
-            }
+    else:
+        assert isinstance(result, list)
+        assert all(isinstance(request, RunRequest) for request in result)
+        assert {(r.job_name, r.run_key) for r in result} == {
+            (job, f"{job}:{extractor_end_time}") for job in expected_jobs
+        }
 
 
 @pytest.mark.parametrize(
