@@ -120,7 +120,7 @@ def extract_ff_projects_source(row: pd.Series[Any]) -> FFProjectsSource | None:
     zuwendungs_oder_auftraggeber = str(row.get("Zuwendungs-/ Auftraggeber"))
     lfd_nr = get_string_from_cell(row.get("lfd. Nr."))
     projektleiter = get_string_from_cell(row.get("Projektleiter"))
-    rki_oe = get_optional_string_from_cell(row.get("RKI-OE"))
+    rki_oe = get_optional_string_from_cell(row.get("RKI- OE"))
 
     return FFProjectsSource(
         kategorie=kategorie,
