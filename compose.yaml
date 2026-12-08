@@ -71,7 +71,7 @@ services:
       - ./dagster-compose.yaml:/app/dagster/dagster.yaml:ro
       - dagster:/app/work:rw
   http-test-server:
-    image: ghcr.io/robert-koch-institut/mex-testing:1.1.0@sha256:a1d8f2909fd02406d2fae6191e4ae9581e96e7dd3d170691e7ae55494dc3e268
+    image: ghcr.io/robert-koch-institut/mex-testing:1.2.0@sha256:357229e1bcffe7fb5a1ea6e3cc20143f7cd25aafc7e527ceb9656ff6049fb5b2
     ports:
       - 8050:8050
     healthcheck:
@@ -121,7 +121,7 @@ services:
       retries: 5
       start_period: 30s
   mex-backend:
-    image: ghcr.io/robert-koch-institut/mex-backend:4.11.0@sha256:12690f16650962b4d3510d509289d8a3649e2d4592f0c05c1ad7729dc566fec9
+    image: ghcr.io/robert-koch-institut/mex-backend:4.11.1@sha256:8110977106d218c6b90d3189caa0cd9c5ce7dd2319ce184bce62b210bd3ca2cc
     entrypoint: testing-backend
     depends_on:
       neo4j:
@@ -156,7 +156,7 @@ services:
       retries: 10
       start_period: 30s
   sql-testing-seed:
-    image: ghcr.io/robert-koch-institut/mex-testing/sql-testing-seed:1.1.0@sha256:007069c472d8df4bcd9e419525f9a2a226c88791acecdb54109017148e5b825a
+    image: ghcr.io/robert-koch-institut/mex-testing/sql-testing-seed:1.2.0@sha256:ffbaf2c049ff530df833d73245fa14a2bcaa0b878c20f8c6d663f6407a0c1b85
     depends_on:
       mssql:
         condition: service_healthy

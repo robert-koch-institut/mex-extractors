@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - split publisher into `publisher` (ndjson) and `downloadable_files` (CSVs) jobs
 - sensor triggers all publishing jobs: publisher, downloadable_files and datenkompass
+- schedule the locations extractor like every other extractor
 
 ### Deprecated
 
