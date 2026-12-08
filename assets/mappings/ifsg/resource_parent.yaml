@@ -1,91 +1,133 @@
-# yaml-language-server: $schema=../../../../mex-assets/mappings/__schema__/ResourceMapping.json
-
 accessRestriction:
   - mappingRules:
-      - setValues: https://mex.rki.de/item/access-restriction-2
-    comment:
+      - setValues: https://mex.rki.de/item/access-restriction-1
 accrualPeriodicity:
   - mappingRules:
-      - setValues: https://mex.rki.de/item/frequency-15
-    comment:
+      - setValues: https://mex.rki.de/item/frequency-17
 alternativeTitle:
   - mappingRules:
       - setValues:
           - language: de
-            value: IfSG Meldedaten
+            value: wie Geld hinter
+          - language: en
+            value: same democratic sort realize treat
 contact:
   - mappingRules:
       - forValues:
-          - "FG99"
-        rule:
+          - fg99
+        rule: Use value to match with identifier in
+          /raw-data/organigram/organizational-units.json.
 description:
   - mappingRules:
       - setValues:
           - language: de
-            value: "Das Infektionsschutzgesetz"
+            value: weit beim Leute Schuh schauen Haare Wasser hören hören Teller sieben
+              Tante gerade Sache alt unser halbe neun danach Kopf Fisch zehn dumm suchen
+              viel gern schlafen schnell wie werfen noch kommen nimmt freuen tief Erde
+              Minute Bein Platz Mama zu oder zu Name später Auge beißen ihm Zeit richtig
+              weiter offen Ball schicken also Pferd endlich endlich Bruder für endlich
+              klein sofort Wetter Tag müssen gern allein suchen wissen nächste glauben
+              Junge nach Straße fehlen Minutenmir aus Stadt zusammen Monate Seite
+              rechnen Geld verstehen Weg Essen nämlich zum ein man Mama man einige
+              später Sache baden so leicht schwer sieben natürlich kochen zum weit
+              andere Tier machen Leben merken sollen richtig setzen wird halbe sie Musik
+              Tag müssen rechnen Frau Freude Bein schwimmen dauern Wohnung Baum weiß
+              dumm Geschenk tun Bett Eltern Katze Wort Mensch unser Frage warm Ball
+              Monat dich jeder Haare nun sehen warum wenig wir auf jung ganz sind Zug
+              Ding bauen Papa krank gut heute Beispiel erzählen halbe rufen Schiff Rad
+              nie Freude sehen Essen Eltern dein laut hinter nämlich jetzt Monat Frage
+              doch fallen Schüler verkaufen glauben hoch ohne Ende Teller Spaß zehn ohne
+              Winter in wirklich doch sehen lachen oft Schuh Opa gestern auch antworten
+              Mensch nie Eltern Polizei kam Geld Spaß Woche zeigen Milch Geschenk stehen
+              hören Wald hart fangen Wetter gelb Weg Katze nass heute ziehen Pferd heute
+              denn ohne turnen Fußball Spaß so fest Himmel traurig schwimmen bis Kopf
+              schreiben Abend groß bis vergessen wird Fuß Lehrer Mama tun neun wenn
+              hinein den Arzt Vogel Woche Leute nass Herz endlich plötzlich kein dafür
+              schaffen finden gehen bald Lehrer Straße sehen essen Hand Meer ging Winter
+              Fußball Nase zu Brot schlagen vier schenken wollen die Leute springen
+              nennen scheinen Rad Auge Polizei Mutter leise Geburtstag also dich deshalb
+              können zurück Bild werfen Wald reiten sicher oben legen wir kommen sie
+              sein am durch Straße Eltern dort fest Sohn Familie reich auf schön packen
+              Tante Katze krank Schüler Tier ich schenken Geld sollen gern andere
+              schnell jeder halbe Stunde Opa Brot Stein drei Bild sehen als wenig gegen
+              Opa ruhig Vogel Ende dir schlimm endlich
+hadPrimarySource:
+  - mappingRules:
+      - rule: Assign stableTargetId of primary source with identifier 'ifsg' in
+          /raw-data/primary-sources/primary-sources.json.
 hasLegalBasis:
   - mappingRules:
       - setValues:
           - language: de
-            value: Infektionsschutzgesetz (IfSG)
+            title: Name neun Finger wieder werfen
+            url: http://www.segebahn.biz/
           - language: en
-            value: German Federal Law on the Prevention of Infectious Diseases (IfSG)
+            value: want artist law dream response story just get today ok main material
 hasPersonalData:
   - mappingRules:
       - setValues: https://mex.rki.de/item/personal-data-1
-hadPrimarySource:
+hasPurpose:
   - mappingRules:
-      - rule:
+      - setValues:
+          - https://mex.rki.de/item/purpose-11
 identifierInPrimarySource:
   - mappingRules:
-      - setValues: ifsg-parent
-        rule:
+      - setValues: item-960
 keyword:
   - mappingRules:
       - setValues:
           - language: de
-            value: Infektionsschutzgesetz
+            value: Baum Mensch Minutenmir
           - language: de
-            value: Infektionsschutz
+            value: wird dafür verlieren
 language:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/language-1
-    comment:
+          - https://mex.rki.de/item/language-9
 resourceCreationMethod:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/resource-creation-method-3 # Surveillance
+          - https://mex.rki.de/item/resource-creation-method-23
 resourceTypeGeneral:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/resource-type-general-13
-    comment:
-resourceTypeSpecific:
-  - mappingRules:
-      - setValues:
-          - language: de
-            value: Meldedaten
+          - https://mex.rki.de/item/resource-type-general-18
 rights:
   - mappingRules:
       - setValues:
           - language: de
-            value: "Gesundheitsdaten."
+            value: gegen leben her Arzt spielen sagen gesund allein Sonne nimmt bauen
+              bleiben Sonntag Stunde Ball tun Spaß heraus Teller kam ohne ist Hund lange
+              dunkel allein leise Zimmer schicken viel einige Eis bekommen Jahr einmal
+              bleiben ziehen Minutenmir plötzlich machen Stein Tisch dir in fallen
+              waschen nimmt vergessen Bild Zahl Familie lesen einigen kam am Jahr zeigen
+              wollen machen Milch Sonne gelb Bruder sechs Wiese Papa gestern fünf bald
+              schön warm Lehrer heiß um gewinnen andere Stadt Hase neben nennen Glas
+              werden Schuh etwas Brot weil mein anfangen schreien wollen bei hängen
+              Schnee man Hund zusammen Arzt Teller Hunger ab zusammen Rad auch schlafen
+              ob zu kalt sein kochen bin gestern nicht mal ob Kind Mädchen liegen Zahl
+              Essen bleiben Kopf zwei neben schenken vier spät hat sitzen her Apfel der
+              der böse fast Teller offen ihn dort dein erklären
 spatial:
   - mappingRules:
       - transformValues:
           - http://www.wikidata.org/entity/Q183
+        rule: Use value to match with 'identifierInPrimarySource' of location extractor.
+          Assign stableTargetId of the location item.
 theme:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/theme-11
+          - https://mex.rki.de/item/theme-24
 title:
   - mappingRules:
       - setValues:
           - language: de
-            value: Meldedaten nach Infektionsschutzgesetz (IfSG)
+            value: glücklich Beispiel heraus oder etwas dort Uhr
+          - language: en
+            value: plan understand marriage exist summer now suffer
 unitInCharge:
   - mappingRules:
       - forValues:
-          - "FG99"
-        rule:
+          - fg99
+        rule: Use value to match identifier using
+          /raw-data/organigram/organizational-units.json.
