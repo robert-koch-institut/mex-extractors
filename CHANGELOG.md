@@ -21,6 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `get_wikidata_location_id_by_qid_or_url` returns None for malformed or unknown
+  wikidata ids instead of raising an error
+
 ### Security
 
 ## [2.0.0] - 2026-11-24
