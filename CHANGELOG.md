@@ -12,12 +12,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changes
 
 - upgrade mex-model to 5.3
+- synopse: link resources to activities via `relatedActivity` instead of `wasGeneratedBy`
+- synopse: map resource `spatial` to wikidata locations
+- synopse: link variables to resources via `SynopseID` in `datensatzuebersicht`
+- synopse: split funders and external partners of activities on `, `
+- synopse: skip items according to the updated mapping and items without
+  description, keyword or resource creation method
 
 ### Deprecated
 
 ### Removed
 
 - datscha-web extractor
+- synopse: `succeeds` is no longer set for activities
 
 ### Fixed
 

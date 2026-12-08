@@ -259,20 +259,21 @@ def extract_synopse_organizations(
         synopse_projects: list of synopse projects
 
     Returns:
-        Dict with organization label and WikidataOrganization
+        Dict with organization name and merged organization id
     """
-    synopse_organizations = {
-        project.partner_extern for project in synopse_projects
-    }.union(
-        {
-            project.auftraggeber.split("(")[0]
-            for project in synopse_projects
-            if project.auftraggeber
-        }
-    )
+    query_by_org_name = {
+        org_name: org_name
+        for project in synopse_projects
+        if project.partner_extern
+        for org_name in project.partner_extern.split(", ")
+    } | {
+        org_name: org_name.split("(")[0].strip()
+        for project in synopse_projects
+        if project.auftraggeber
+        for org_name in project.auftraggeber.split(", ")
+    }
     return {
         org_name: org_id
-        for org_name in synopse_organizations
-        if org_name
-        and (org_id := get_wikidata_extracted_organization_id_by_name(org_name))
+        for org_name, query in query_by_org_name.items()
+        if query and (org_id := get_wikidata_extracted_organization_id_by_name(query))
     }

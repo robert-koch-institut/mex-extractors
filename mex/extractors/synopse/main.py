@@ -216,18 +216,13 @@ def synopse_extracted_activities(
     synopse_activity: dict[str, Any],
 ) -> list[ExtractedActivity]:
     """Transforms Synopse data to extracted activities and load result."""
-    non_child_activities, child_activities = (
-        transform_synopse_projects_to_mex_activities(
-            synopse_projects,
-            synopse_merged_person_ids_by_query_str,
-            ActivityMapping.model_validate(synopse_activity),
-            synopse_merged_organization_ids_by_query_string,
-        )
+    extracted_activities = transform_synopse_projects_to_mex_activities(
+        synopse_projects,
+        synopse_merged_person_ids_by_query_str,
+        ActivityMapping.model_validate(synopse_activity),
+        synopse_merged_organization_ids_by_query_string,
     )
-
-    load(non_child_activities)
-    load(child_activities)
-    extracted_activities = [*non_child_activities, *child_activities]
+    load(extracted_activities)
     context.add_output_metadata({"num_items": len(extracted_activities)})
     return extracted_activities
 

@@ -56,3 +56,47 @@ def mocked_wikidata_locations(monkeypatch: MonkeyPatch) -> None:
         "get_wikidata_item_details_by_ids",
         get_wikidata_item_details_by_ids,
     )
+
+
+@pytest.fixture
+def wikidata_location_raw() -> dict[str, Any]:
+    """Return a raw wikidata location for Germany, as returned by `wbgetentities`."""
+    return {
+        "id": "Q183",
+        "labels": {
+            "de": {"language": "de", "value": "Deutschland"},
+            "en": {"language": "en", "value": "Germany"},
+        },
+        "claims": {"P1566": [{"mainsnak": {"datavalue": {"value": "2921044"}}}]},
+        "aliases": {},
+    }
+
+
+@pytest.fixture
+def mocked_wikidata_location(
+    monkeypatch: MonkeyPatch,
+    mocked_wikidata: None,  # noqa: ARG001
+    wikidata_location_raw: dict[str, Any],
+) -> None:
+    """Mock single-item requests of the Wikidata API connector for Germany.
+
+    Requests for Germany (`Q183`) return `wikidata_location_raw`, all other requests
+    fall back to `mocked_wikidata`, which returns the RKI organization.
+    For batch requests of the locations extractor use `mocked_wikidata_locations`.
+    """
+    get_wikidata_organization_details = (
+        WikidataAPIConnector.get_wikidata_item_details_by_id
+    )
+
+    def get_wikidata_item_details_by_id(
+        self: WikidataAPIConnector, item_id: str
+    ) -> dict[str, Any]:
+        if item_id == wikidata_location_raw["id"]:
+            return wikidata_location_raw
+        return get_wikidata_organization_details(self, item_id)
+
+    monkeypatch.setattr(
+        WikidataAPIConnector,
+        "get_wikidata_item_details_by_id",
+        get_wikidata_item_details_by_id,
+    )

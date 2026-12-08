@@ -2,11 +2,14 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from mex.common.types import MergedOrganizationIdentifier
+from mex.extractors.synopse import extract
 from mex.extractors.synopse.extract import (
     extract_projects,
     extract_study_data,
     extract_study_overviews,
     extract_synopse_contact,
+    extract_synopse_organizations,
     extract_synopse_project_contributor_ids_by_query,
     extract_variables,
 )
@@ -98,7 +101,7 @@ def test_extract_synopse_contact(
     actor = extract_synopse_contact(synopse_access_platform)
 
     assert actor == {
-        "contactc@rki.de": contact_point.stableTargetId,
+        "pu@example.com": contact_point.stableTargetId,
     }
 
 
@@ -112,3 +115,26 @@ def test_extract_study_overviews() -> None:
     overviews = extract_study_overviews()
     assert len(overviews) == 9
     assert overviews[0].model_dump() == expected_overview
+
+
+def test_extract_synopse_organizations(
+    synopse_project: ProjektUndStudienverwaltung,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    queries: list[str] = []
+
+    def get_org_id(name: str) -> MergedOrganizationIdentifier | None:
+        queries.append(name)
+        if name == "Test-Institute":
+            return MergedOrganizationIdentifier.generate(seed=44)
+        return None
+
+    monkeypatch.setattr(
+        extract, "get_wikidata_extracted_organization_id_by_name", get_org_id
+    )
+    organizations = extract_synopse_organizations([synopse_project])
+
+    assert sorted(queries) == ["Neue Organisation", "Test-Institute", "Testpartner"]
+    assert organizations == {
+        "Test-Institute": MergedOrganizationIdentifier.generate(seed=44)
+    }

@@ -16,7 +16,7 @@ from mex.extractors.wikidata.helpers import (
 from tests.locations.mocked_wikidata_locations import create_raw_wikidata_location
 
 if TYPE_CHECKING:
-    from mex.common.models import ExtractedOrganization
+    from mex.common.models import ExtractedLocation, ExtractedOrganization
 
 
 @pytest.mark.usefixtures("mocked_wikidata")
@@ -62,3 +62,21 @@ def test_get_wikidata_location_id_by_qid_or_url(monkeypatch: MonkeyPatch) -> Non
         "wikidata"
     )
     assert returned == loaded_location.stableTargetId
+
+
+@pytest.mark.usefixtures("mocked_wikidata_location")
+@pytest.mark.parametrize(
+    "qid_or_url", ["Q183", "http://www.wikidata.org/entity/Q183"], ids=["qid", "url"]
+)
+def test_get_wikidata_location_id_by_qid_or_url_mocked(
+    qid_or_url: str, wikidata_extracted_location: ExtractedLocation
+) -> None:
+    """Wikidata helper resolves the mocked location Germany."""
+    returned = get_wikidata_location_id_by_qid_or_url(qid_or_url)
+
+    assert returned == wikidata_extracted_location.stableTargetId
+
+
+def test_get_wikidata_location_id_by_qid_or_url_malformed() -> None:
+    """Wikidata helper returns None for values that are no wikidata id or url."""
+    assert get_wikidata_location_id_by_qid_or_url("irgendwo") is None
