@@ -15,9 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - BREAKING: rename `publisher` to `invenio` (module, dagster job, asset names and
   entrypoint)
-- rename `MEX_EXTRACTORS_PUBLISHER__SINK`,
-  `MEX_EXTRACTORS_PUBLISHER__SKIP_ENTITY_TYPES` and
-  `MEX_EXTRACTORS_PUBLISHER__ALLOWED_PERSON_PRIMARY_SOURCES` to
+- rename `MEX_EXTRACTORS_PUBLISHER__SINK` and
+  `MEX_EXTRACTORS_PUBLISHER__SKIP_ENTITY_TYPES` to
   `MEX_EXTRACTORS_INVENIO__*`
 - rename `MEX_EXTRACTORS_PUBLISHER__MAPPING_PATH` and
   `MEX_EXTRACTORS_PUBLISHER__DEPARTMENTS_FOR_PUBLICATIONS_CSV` to
