@@ -35,9 +35,7 @@ if TYPE_CHECKING:
         MergedPersonIdentifier,
         VocabularyEnum,
     )
-    from mex.extractors.datenkompass.models.mapping import (
-        DatenkompassMappingField,
-    )
+    from mex.extractors.datenkompass.models.mapping import DatenkompassMappingField
 
 
 def fix_quotes(string: str) -> str:

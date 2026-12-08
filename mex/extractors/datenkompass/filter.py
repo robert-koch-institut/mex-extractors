@@ -19,9 +19,7 @@ if TYPE_CHECKING:
     from mex.common.types import (
         MergedOrganizationalUnitIdentifier,
     )
-    from mex.extractors.datenkompass.models.mapping import (
-        DatenkompassFilterMapping,
-    )
+    from mex.extractors.datenkompass.models.mapping import DatenkompassFilterMapping
 
 
 def filter_activities_by_organization(

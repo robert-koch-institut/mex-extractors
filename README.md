@@ -218,6 +218,10 @@ cosign verify-blob \
 
 - `uv run invenio` gets merged items from backend and publishes them into sink
 
+### datenkompass publisher
+
+- `uv run datenkompass` writes activities, resources and publications to S3 as xlsx
+
 ### downloadable files publisher
 
 - `uv run downloadable-files` writes publication CSVs and a datapackage.json to S3
