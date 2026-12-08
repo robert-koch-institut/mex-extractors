@@ -52,7 +52,7 @@ def build_monitor_jobs_sensor(publishing_group_names: list[str]) -> SensorDefini
         define_asset_job(
             group_name,
             AssetSelection.groups(group_name).upstream(),
-            tags={"job_category": "publishers"},
+            tags={"job_category": "publisher"},
         )
         for group_name in publishing_group_names
     ]

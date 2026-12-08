@@ -22,7 +22,7 @@ def test_publishing_jobs_are_registered_via_sensor() -> None:
     defs = load_job_definitions()
     for job_name in ["invenio", "downloadable_files", "datenkompass"]:
         job = defs.resolve_job_def(job_name)
-        assert job.tags["job_category"] == "publishers"
+        assert job.tags["job_category"] == "publisher"
 
 
 def make_get_run_records(

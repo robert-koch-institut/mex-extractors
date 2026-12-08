@@ -23,7 +23,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `MEX_EXTRACTORS_PUBLISHER__DEPARTMENTS_FOR_PUBLICATIONS_CSV` to
   `MEX_EXTRACTORS_DOWNLOADABLE_FILES__*`
 - split csv publishing out of `invenio` into its own `downloadable_files` module and job
-- publishing job tag changed from `job_category=publisher` to `job_category=publishers`
 - sensor triggers all publishing jobs: invenio, downloadable_files and datenkompass
 - schedule the locations extractor like every other extractor
 
