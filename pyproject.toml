@@ -79,7 +79,8 @@ sync-persons = "mex.extractors.ldap.main:run"
 synopse = "mex.extractors.synopse.main:run"
 voxco = "mex.extractors.voxco.main:run"
 datenkompass = "mex.extractors.datenkompass.main:run"
-publisher = "mex.extractors.publisher.main:run"
+downloadable-files = "mex.extractors.downloadable_files.main:run"
+invenio = "mex.extractors.invenio.main:run"
 mex-webserver = "mex.extractors.system.api:run_webserver"
 
 [tool.cruft]

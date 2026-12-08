@@ -5,75 +5,25 @@ from mex.common.exceptions import MExError
 from mex.common.models import ActivityFilter
 from mex.common.organigram.helpers import find_descendants
 from mex.extractors.assets.helpers import load_yaml
+from mex.extractors.invenio.extract import get_publishable_merged_items
 from mex.extractors.organigram.helpers import get_unit_merged_id_by_synonym
-from mex.extractors.publisher.extract import get_publishable_merged_items
 from mex.extractors.settings import ExtractorsSettings
 
 if TYPE_CHECKING:
     from mex.common.models import (
         MergedBibliographicResource,
-        MergedConsent,
         MergedOrganizationalUnit,
-        MergedPerson,
     )
-    from mex.common.types import (
-        MergedConsentIdentifier,
-        MergedOrganizationalUnitIdentifier,
-        MergedPersonIdentifier,
-    )
-
-
-def filter_persons_with_approving_unique_consent(
-    person_items: list[MergedPerson], consent_items: list[MergedConsent]
-) -> list[MergedPerson]:
-    """Filter for persons with approving consent. Fail if a person has > 1 consent.
-
-    Args:
-        person_items: list of persons
-        consent_items: list of consents
-
-    Raises:
-        MExError if any person has more than one consent. The error lists all concerned
-                persons and consents.
-
-    Returns:
-        list of filtered persons with approving consent.
-    """
-    person_items_by_id = {person.identifier: person for person in person_items}
-
-    seen_person_ids_with_consent_ids: dict[
-        MergedPersonIdentifier, list[MergedConsentIdentifier]
-    ] = defaultdict(list)
-    collected_persons_with_positive_consent: list[MergedPerson] = []
-
-    for consent in consent_items:
-        if person_id := consent.hasDataSubject:
-            seen_person_ids_with_consent_ids[person_id].append(consent.identifier)
-            if (
-                consent.hasConsentStatus
-                and consent.hasConsentStatus.name == "VALID_FOR_PROCESSING"
-                and (person := person_items_by_id.get(person_id)) is not None
-            ):
-                collected_persons_with_positive_consent.append(person)
-
-    persons_with_several_consents = {
-        p: c for p, c in seen_person_ids_with_consent_ids.items() if len(c) > 1
-    }
-    if persons_with_several_consents:
-        msg = (
-            f"The following Merged Persons are referenced by more than one "
-            f"Merged Consent: {persons_with_several_consents}."
-        )
-        raise MExError(msg)
-
-    return collected_persons_with_positive_consent
+    from mex.common.types import MergedOrganizationalUnitIdentifier
 
 
 def _get_forbidden_units(
     settings: ExtractorsSettings,
 ) -> set[MergedOrganizationalUnitIdentifier]:
     all_activity_filter_mapping = ActivityFilter.model_validate(
-        load_yaml(f"{settings.publisher.mapping_path}/__all__/activity_filter.yaml")
+        load_yaml(
+            f"{settings.downloadable_files.mapping_path}/__all__/activity_filter.yaml"
+        )
     )
     activity_filter_rule_by_field = {
         field.fieldInPrimarySource: field
@@ -154,7 +104,9 @@ def cluster_and_filter_bibliographic_resources_by_unit(
         MergedOrganizationalUnitIdentifier, list[MergedBibliographicResource]
     ] = defaultdict(list)
 
-    for department_unit_name in settings.publisher.departments_for_publications_csv:
+    for (
+        department_unit_name
+    ) in settings.downloadable_files.departments_for_publications_csv:
         if (
             not (
                 department_unit_ids := get_unit_merged_id_by_synonym(

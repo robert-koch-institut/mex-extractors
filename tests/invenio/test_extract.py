@@ -10,13 +10,13 @@ from mex.common.models import (
     PaginatedItemsContainer,
 )
 from mex.common.types import MergedPersonIdentifier
-from mex.extractors.publisher.extract import (
+from mex.extractors.invenio.extract import (
     get_publishable_merged_item,
     get_publishable_merged_items,
 )
 
 
-@pytest.mark.usefixtures("mocked_backend_publisher")
+@pytest.mark.usefixtures("mocked_backend_invenio")
 def test_get_publishable_merged_items_mocked() -> None:
     items = get_publishable_merged_items()
     assert len(items) == 6
@@ -40,7 +40,7 @@ def test_get_publishable_merged_item(
     )
 
     monkeypatch.setattr(
-        "mex.extractors.publisher.extract.BackendApiConnector.get",
+        "mex.extractors.invenio.extract.BackendApiConnector.get",
         MagicMock(return_value=backend),
     )
 
@@ -81,7 +81,7 @@ def test_get_publishable_merged_item_raises(
     )
 
     monkeypatch.setattr(
-        "mex.extractors.publisher.extract.BackendApiConnector.get",
+        "mex.extractors.invenio.extract.BackendApiConnector.get",
         MagicMock(return_value=backend),
     )
 

@@ -18,6 +18,7 @@ from dagster import (
     RunRequest,
     RunsFilter,
     ScheduleDefinition,
+    SensorDefinition,
     SensorEvaluationContext,
     SkipReason,
     asset_check,
@@ -41,15 +42,40 @@ def run_job_in_process(group_name: str) -> bool:
     return result.success
 
 
-@sensor(
-    job_name="publisher",
-    default_status=DefaultSensorStatus.RUNNING,
-    minimum_interval_seconds=60 * 5,
-)
-def monitor_jobs_sensor(
-    context: SensorEvaluationContext,  # noqa: ARG001
-) -> RunRequest | SkipReason:
-    """Sensor to monitor the completion of all extractors and trigger publisher."""
+def build_monitor_jobs_sensor(publishing_group_names: list[str]) -> SensorDefinition:
+    """Build a sensor that triggers the publishing jobs after extractors completed.
+
+    One job is defined per publishing group. Dagster registers jobs targeted by a
+    sensor automatically, so they need not be passed to `Definitions` separately.
+    """
+    publishing_jobs = [
+        define_asset_job(
+            group_name,
+            AssetSelection.groups(group_name).upstream(),
+            tags={"job_category": "publisher"},
+        )
+        for group_name in publishing_group_names
+    ]
+
+    @sensor(
+        name="monitor_jobs_sensor",
+        jobs=publishing_jobs,
+        default_status=DefaultSensorStatus.RUNNING,
+        minimum_interval_seconds=60 * 5,
+    )
+    def monitor_jobs_sensor(
+        context: SensorEvaluationContext,  # noqa: ARG001
+    ) -> list[RunRequest] | SkipReason:
+        """Monitor the completion of all extractors and trigger the publishing jobs."""
+        return evaluate_monitor_jobs(publishing_group_names)
+
+    return monitor_jobs_sensor
+
+
+def evaluate_monitor_jobs(
+    publishing_group_names: list[str],
+) -> list[RunRequest] | SkipReason:
+    """Request runs for publishing jobs that have not run since the newest extractor."""
     instance = DagsterInstance.get()
 
     if instance.get_run_records(
@@ -65,22 +91,6 @@ def monitor_jobs_sensor(
     ):
         return SkipReason("No publishing because jobs are running at the moment.")
 
-    publisher_runs = instance.get_run_records(
-        filters=RunsFilter(
-            statuses=[DagsterRunStatus.SUCCESS],
-            tags={"job_category": "publisher"},
-        )
-    )
-
-    newest_publisher_run_ts = max(
-        (
-            run.end_time  # given in unix time notation
-            for run in publisher_runs
-            if run.end_time
-        ),
-        default=0.0,  # unix time notation for 1970
-    )
-
     extractor_runs = instance.get_run_records(
         filters=RunsFilter(
             statuses=[DagsterRunStatus.SUCCESS],
@@ -89,17 +99,40 @@ def monitor_jobs_sensor(
     )
 
     newest_extractor_run_ts = max(
-        (run.end_time for run in extractor_runs if run.end_time),
-        default=0.0,
+        (
+            run.end_time  # given in unix time notation
+            for run in extractor_runs
+            if run.end_time
+        ),
+        default=0.0,  # unix time notation for 1970
     )
 
-    if newest_publisher_run_ts > newest_extractor_run_ts:
+    run_requests = []
+    for group_name in publishing_group_names:
+        newest_publishing_runs = instance.get_run_records(
+            filters=RunsFilter(
+                job_name=group_name,
+                statuses=[DagsterRunStatus.SUCCESS],
+            ),
+            limit=1,
+        )
+        newest_publishing_run_ts = max(
+            (run.end_time for run in newest_publishing_runs if run.end_time),
+            default=0.0,
+        )
+        if newest_publishing_run_ts < newest_extractor_run_ts:
+            run_requests.append(
+                RunRequest(
+                    job_name=group_name,
+                    run_key=f"{group_name}:{newest_extractor_run_ts}",
+                    run_config={},
+                )
+            )
+
+    if not run_requests:
         return SkipReason("No complete unpublished run for any extractor job yet.")
 
-    return RunRequest(
-        run_key=str(newest_extractor_run_ts),
-        run_config={},
-    )
+    return run_requests
 
 
 def create_asset_check(
@@ -171,6 +204,7 @@ def load_job_definitions() -> Definitions:
                 )
                 checks.append(created_check)
 
+    publishing_group_names = ["invenio", "downloadable_files", "datenkompass"]
     extractor_group_names = {
         group
         for asset in assets
@@ -178,9 +212,8 @@ def load_job_definitions() -> Definitions:
         if group
         not in [
             "default",
-            "publisher",
             "consent_mailer",
-            "datenkompass",
+            *publishing_group_names,
             *settings.skip_extractors,
         ]
     }
@@ -231,30 +264,8 @@ def load_job_definitions() -> Definitions:
             )
         )
 
-    # Define the extra datenkompass job based on schedule setting
-    datenkompass_job = define_asset_job(
-        "datenkompass",
-        AssetSelection.groups("datenkompass").upstream(),
-        tags={"job_category": "publisher"},
-    )
-    jobs.append(datenkompass_job)
-    if settings.schedule_enabled and settings.datenkompass.schedule:
-        schedules.append(
-            ScheduleDefinition(
-                job=datenkompass_job,
-                cron_schedule=settings.datenkompass.schedule,
-                default_status=DefaultScheduleStatus.RUNNING,
-            )
-        )
-
-    # Define the extra publisher job
-    publisher_job = define_asset_job(
-        "publisher",
-        AssetSelection.groups("publisher").upstream(),
-        tags={"job_category": "publisher"},
-    )
-    jobs.append(publisher_job)
-    sensors.append(monitor_jobs_sensor)
+    # Add the publishing jobs, defined by and triggered via the monitor sensor
+    sensors.append(build_monitor_jobs_sensor(publishing_group_names))
 
     # Define dagster code location
     return Definitions(
