@@ -214,7 +214,10 @@ cosign verify-blob \
 
 - `uv run voxco` extracts voxco data from voxco JSON files
 
-### publisher
+### invenio publisher
 
-- `uv run publisher` gets merged items from backend and publishes them into sink
+- `uv run invenio` gets merged items from backend and publishes them into sink
+
+### downloadable files publisher
+
 - `uv run downloadable-files` writes publication CSVs and a datapackage.json to S3

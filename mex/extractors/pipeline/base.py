@@ -52,7 +52,7 @@ def build_monitor_jobs_sensor(publishing_group_names: list[str]) -> SensorDefini
         define_asset_job(
             group_name,
             AssetSelection.groups(group_name).upstream(),
-            tags={"job_category": "publisher"},
+            tags={"job_category": "publishers"},
         )
         for group_name in publishing_group_names
     ]
@@ -91,17 +91,17 @@ def evaluate_monitor_jobs(
     ):
         return SkipReason("No publishing because jobs are running at the moment.")
 
-    publisher_runs = instance.get_run_records(
+    publishing_runs = instance.get_run_records(
         filters=RunsFilter(
             statuses=[DagsterRunStatus.SUCCESS],
-            tags={"job_category": "publisher"},
+            tags={"job_category": "publishers"},
         )
     )
 
-    newest_publisher_run_ts = max(
+    newest_publishing_run_ts = max(
         (
             run.end_time  # given in unix time notation
-            for run in publisher_runs
+            for run in publishing_runs
             if run.end_time
         ),
         default=0.0,  # unix time notation for 1970
@@ -119,7 +119,7 @@ def evaluate_monitor_jobs(
         default=0.0,
     )
 
-    if newest_publisher_run_ts > newest_extractor_run_ts:
+    if newest_publishing_run_ts > newest_extractor_run_ts:
         return SkipReason("No complete unpublished run for any extractor job yet.")
 
     return [
@@ -201,7 +201,7 @@ def load_job_definitions() -> Definitions:
                 )
                 checks.append(created_check)
 
-    publishing_group_names = ["publisher", "downloadable_files", "datenkompass"]
+    publishing_group_names = ["invenio", "downloadable_files", "datenkompass"]
     extractor_group_names = {
         group
         for asset in assets

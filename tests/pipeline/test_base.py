@@ -18,14 +18,14 @@ from mex.extractors.pipeline.checks.models.check import AssetCheck, AssetCheckRu
 
 def test_publishing_jobs_are_registered_via_sensor() -> None:
     defs = load_job_definitions()
-    for job_name in ["publisher", "downloadable_files", "datenkompass"]:
+    for job_name in ["invenio", "downloadable_files", "datenkompass"]:
         job = defs.resolve_job_def(job_name)
-        assert job.tags["job_category"] == "publisher"
+        assert job.tags["job_category"] == "publishers"
 
 
 def test_monitor_skip_if_jobs_are_running() -> None:
-    publisher_run = MagicMock(end_time=1000)  # unix time notation
-    extractor_run = MagicMock(end_time=1100)  # newer than publisher
+    publishing_run = MagicMock(end_time=1000)  # unix time notation
+    extractor_run = MagicMock(end_time=1100)  # newer than publishing run
 
     with instance_for_test() as test_instance:
         # First get_run_records returns a running job
@@ -33,7 +33,7 @@ def test_monitor_skip_if_jobs_are_running() -> None:
         test_instance.get_run_records = MagicMock(  # type: ignore[method-assign]
             side_effect=[
                 [running_job],  # Other jobs are still running
-                [publisher_run],  # Publisher run
+                [publishing_run],  # Publishing run
                 [extractor_run],  # Extractor run
             ]
         )
@@ -54,14 +54,14 @@ def test_monitor_skip_if_jobs_are_running() -> None:
 
 
 def test_monitor_skip_if_no_complete_run() -> None:
-    publisher_run = MagicMock(end_time=1000)
-    extractor_run = MagicMock(end_time=900)  # older than publisher
+    publishing_run = MagicMock(end_time=1000)
+    extractor_run = MagicMock(end_time=900)  # older than publishing run
 
     with instance_for_test() as test_instance:
         test_instance.get_run_records = MagicMock(  # type: ignore[method-assign]
             side_effect=[
                 [],  # No running jobs
-                [publisher_run],  # Publisher run
+                [publishing_run],  # Publishing run
                 [extractor_run],  # Extractor run
             ]
         )
@@ -80,14 +80,14 @@ def test_monitor_skip_if_no_complete_run() -> None:
 
 
 def test_monitor_triggers_if_new_jobs_finished() -> None:
-    publisher_run = MagicMock(end_time=1000)
-    extractor_run = MagicMock(end_time=1100)  # newer than publisher
+    publishing_run = MagicMock(end_time=1000)
+    extractor_run = MagicMock(end_time=1100)  # newer than publishing run
 
     with instance_for_test() as test_instance:
         test_instance.get_run_records = MagicMock(  # type: ignore[method-assign]
             side_effect=[
                 [],  # No running jobs
-                [publisher_run],  # Publisher run
+                [publishing_run],  # Publishing run
                 [extractor_run],  # Extractor run
             ]
         )
@@ -101,7 +101,7 @@ def test_monitor_triggers_if_new_jobs_finished() -> None:
             assert isinstance(result, list)
             assert all(isinstance(request, RunRequest) for request in result)
             assert {(r.job_name, r.run_key) for r in result} == {
-                ("publisher", "publisher:1100"),
+                ("invenio", "invenio:1100"),
                 ("downloadable_files", "downloadable_files:1100"),
                 ("datenkompass", "datenkompass:1100"),
             }

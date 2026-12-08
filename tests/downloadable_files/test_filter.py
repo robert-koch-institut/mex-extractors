@@ -1,16 +1,13 @@
-import re
 from typing import TYPE_CHECKING
 from unittest.mock import MagicMock
 
 import pytest
 
-from mex.common.exceptions import MExError
 from mex.common.types import MergedOrganizationalUnitIdentifier
-from mex.extractors.publisher.filter import (
+from mex.extractors.downloadable_files.filter import (
     _cluster_publications_by_department,
     _get_forbidden_units,
     cluster_and_filter_bibliographic_resources_by_unit,
-    filter_persons_with_approving_unique_consent,
 )
 from mex.extractors.settings import ExtractorsSettings
 
@@ -18,43 +15,8 @@ if TYPE_CHECKING:
     from mex.common.models import (
         ExtractedOrganizationalUnit,
         MergedBibliographicResource,
-        MergedConsent,
         MergedOrganizationalUnit,
-        MergedPerson,
     )
-
-
-def test_filter_persons_with_approving_unique_consent(
-    merged_person_list: list[MergedPerson],
-    merged_consent_list: list[MergedConsent],
-) -> None:
-    result = filter_persons_with_approving_unique_consent(
-        merged_person_list,
-        merged_consent_list[0:1],  # only consents referencing different persons
-    )
-    assert len(result) == 1
-    assert result[0].model_dump(exclude_defaults=True, mode="json") == {
-        "identifier": "PersonPositiveConsent",
-        "fullName": ["Person, with positive Consent"],
-        "memberOf": ["SomeUnitIdentifier"],
-    }
-
-
-def test_filter_persons_with_approving_unique_consent__raise(
-    merged_person_list: list[MergedPerson],
-    merged_consent_list: list[MergedConsent],
-) -> None:
-    expected = (
-        "MExError: The following Merged Persons are referenced by more than one "
-        'Merged Consent: {MergedPersonIdentifier("PersonHasTwoConsents"): '
-        '[MergedConsentIdentifier("Consent1SamePerson"),'
-        ' MergedConsentIdentifier("Consent2SamePerson")]}.'
-    )
-    with pytest.raises(MExError, match=re.escape(expected)):
-        filter_persons_with_approving_unique_consent(
-            merged_person_list,
-            merged_consent_list,  # all consents incl. those referencing the same person
-        )
 
 
 def test_get_forbidden_units(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -67,7 +29,7 @@ def test_get_forbidden_units(monkeypatch: pytest.MonkeyPatch) -> None:
         side_effect=unit_ids_by_synonym.get
     )
     monkeypatch.setattr(
-        "mex.extractors.publisher.filter.get_unit_merged_id_by_synonym",
+        "mex.extractors.downloadable_files.filter.get_unit_merged_id_by_synonym",
         mocked_get_unit_merged_id_by_synonym,
     )
 
@@ -100,7 +62,7 @@ def test_cluster_publications_by_department(
     mocked_find_descendants = MagicMock(return_value=[str(child_unit_id)])
 
     monkeypatch.setattr(
-        "mex.extractors.publisher.filter.find_descendants",
+        "mex.extractors.downloadable_files.filter.find_descendants",
         mocked_find_descendants,
     )
 
@@ -122,7 +84,7 @@ def test_cluster_publications_by_department(
     )
 
 
-@pytest.mark.usefixtures("mocked_backend_publisher", "mocked_wikidata")
+@pytest.mark.usefixtures("mocked_backend_invenio", "mocked_wikidata")
 def test_cluster_and_filter_bibliographic_resources_by_unit(
     monkeypatch: pytest.MonkeyPatch,
     merged_bibliographic_resource_list: list[MergedBibliographicResource],
@@ -133,7 +95,7 @@ def test_cluster_and_filter_bibliographic_resources_by_unit(
     mocked_find_descendants = MagicMock(return_value=[])
 
     monkeypatch.setattr(
-        "mex.extractors.publisher.filter.find_descendants",
+        "mex.extractors.downloadable_files.filter.find_descendants",
         mocked_find_descendants,
     )
 

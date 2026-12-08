@@ -11,7 +11,9 @@ import pytest
 
 from mex.common.testing import Joker
 from mex.common.transform import MExEncoder
-from mex.extractors.publisher.models import BibliographicResourceForCsv
+from mex.extractors.downloadable_files.models import (
+    BibliographicResourceForCsv,
+)
 from mex.extractors.sinks.s3 import S3CsvSink, S3Sink, S3XlsxSink
 
 if TYPE_CHECKING:
