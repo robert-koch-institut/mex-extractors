@@ -9,20 +9,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `downloadable-files` entrypoint and `downloadable_files` dagster job
+
 ### Changes
 
 - upgrade mex-model to 5.3
-- synopse: link resources to activities via `relatedActivity` instead of `wasGeneratedBy`
+- - synopse: link resources to activities via `relatedActivity` instead of `wasGeneratedBy`
 - synopse: map resource `spatial` to wikidata locations
 - synopse: link variables to resources via `SynopseID` in `datensatzuebersicht`
 - synopse: split funders and external partners of activities on `, `
 - synopse: skip items according to the updated mapping and items without
   description, keyword or resource creation method
+-
+- BREAKING: rename `publisher` to `invenio` (module, dagster job, asset names and
+  entrypoint)
+- rename `MEX_EXTRACTORS_PUBLISHER__SINK` and
+  `MEX_EXTRACTORS_PUBLISHER__SKIP_ENTITY_TYPES` to
+  `MEX_EXTRACTORS_INVENIO__*`
+- rename `MEX_EXTRACTORS_PUBLISHER__MAPPING_PATH` and
+  `MEX_EXTRACTORS_PUBLISHER__DEPARTMENTS_FOR_PUBLICATIONS_CSV` to
+  `MEX_EXTRACTORS_DOWNLOADABLE_FILES__*`
+- split csv publishing out of `invenio` into its own `downloadable_files` module and job
+- sensor triggers all publishing jobs: invenio, downloadable_files and datenkompass
+- schedule the locations extractor like every other extractor
 
 ### Deprecated
 
+- `MEX_EXTRACTORS_PUBLISHER__*` env vars, still read by the invenio and
+  downloadable_files settings, use the new names instead
+
 ### Removed
 
+- `MEX_EXTRACTORS_DATENKOMPASS__SCHEDULE` and the datenkompass cron schedule,
+  datenkompass is now triggered by the monitor sensor
 - datscha-web extractor
 - synopse: `succeeds` is no longer set for activities
 
@@ -32,6 +51,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   wikidata ids instead of raising an error
 
 ### Security
+
+## [2.1.0] - 2026-12-02
 
 ## [2.0.0] - 2026-11-24
 
@@ -46,6 +67,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changes
 
+- use new mex-common helper get_wikidata_organization_with_locations (instead of
+  get_wikidata_organization) to load organization, locations and wikidata primary source,
+  and to return the organization
 - update mex-common to 3.8 and mex-model to 5.2.2
 - model update v 5.2: update resources for biospecimen, grippeweb, ifsg, igs, kvis,
   odk, open-data, sumo, synopse, voxco

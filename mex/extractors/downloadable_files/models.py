@@ -1,16 +1,8 @@
 from datetime import date  # noqa: TC003
-from typing import Protocol, runtime_checkable
 
 from pydantic import Field
 
-from mex.common.models import AnyMergedModel, BaseModel
-
-
-@runtime_checkable
-class PublisherItemsLike(Protocol):
-    """Structural PublisherItem type to conform to Dagster asset boundaries."""
-
-    items: list[AnyMergedModel]
+from mex.common.models import BaseModel
 
 
 class BibliographicResourceForCsv(BaseModel):

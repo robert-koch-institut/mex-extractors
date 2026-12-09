@@ -27,15 +27,15 @@ def get_wikidata_organization_by_id(wikidata_id: str) -> ExtractedOrganization |
     Returns:
         extracted organization if found in wikidata
     """
-    wikidata_organization_with_location = get_wikidata_organization_with_locations(
+    result = get_wikidata_organization_with_locations(
         wikidata_id.rsplit("/", maxsplit=1)[-1]
     )
-    if wikidata_organization_with_location:
-        load([wikidata_organization_with_location.primary_source])
-        load(wikidata_organization_with_location.locations)
-        load([wikidata_organization_with_location.organization])
-        return wikidata_organization_with_location.organization
-    return None
+    if result is None:
+        return None
+
+    load([result.primary_source, *result.locations, result.organization])
+
+    return result.organization
 
 
 # TODO(ND): move this helper to mex-common

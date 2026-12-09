@@ -111,7 +111,7 @@ def merged_unit_contactpoint_container() -> ItemsContainer[AnyMergedModel]:
             ),
             MergedContactPoint(
                 # even if they have an email address, contact points should not
-                # be added to publisher_fallback_unit_identifiers_by_person,
+                # be added to invenio_fallback_unit_identifiers_by_person,
                 identifier="CPShouldBeIgnored",
                 email=["contactpoint@e.mail"],
             ),
@@ -154,7 +154,7 @@ def merged_bibliographic_resource_list(
 
 
 @pytest.fixture
-def mocked_publisher_fallback_unit_identifiers_by_person() -> dict[
+def mocked_invenio_fallback_unit_identifiers_by_person() -> dict[
     MergedPersonIdentifier, list[MergedOrganizationalUnitIdentifier]
 ]:
     return {
@@ -209,7 +209,7 @@ def fetch_all_publishable_merged_items(
 
 
 @pytest.fixture
-def mocked_backend_publisher(monkeypatch: MonkeyPatch) -> MagicMock:
+def mocked_backend_invenio(monkeypatch: MonkeyPatch) -> MagicMock:
     backend = MagicMock(
         fetch_all_publishable_merged_items=MagicMock(
             spec=BackendApiConnector.fetch_all_publishable_merged_items,

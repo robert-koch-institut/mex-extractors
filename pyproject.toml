@@ -1,6 +1,6 @@
 [project]
 name = "mex-extractors"
-version = "2.0.0"
+version = "2.1.0"
 description = "ETL pipelines for the RKI Metadata Exchange."
 authors = [{ name = "MEx Team", email = "mex@rki.de" }]
 readme = { file = "README.md", content-type = "text/markdown" }
@@ -17,7 +17,7 @@ dependencies = [
     "defusedxml>=0.7,<1",
     "jinja2>=3,<4",
     "mex-artificial>=3,<4",
-    "mex-common>=3",
+    "mex-common>=4",
     "mex-model>=5.3,<5.4",
     "networkx>=3,<4",
     "numpy>=2,<3",
@@ -78,7 +78,8 @@ sync-persons = "mex.extractors.ldap.main:run"
 synopse = "mex.extractors.synopse.main:run"
 voxco = "mex.extractors.voxco.main:run"
 datenkompass = "mex.extractors.datenkompass.main:run"
-publisher = "mex.extractors.publisher.main:run"
+downloadable-files = "mex.extractors.downloadable_files.main:run"
+invenio = "mex.extractors.invenio.main:run"
 mex-webserver = "mex.extractors.system.api:run_webserver"
 
 [tool.cruft]
