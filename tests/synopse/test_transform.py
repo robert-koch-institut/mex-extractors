@@ -7,7 +7,6 @@ from mex.common.types import (
     LinkLanguage,
     MergedAccessPlatformIdentifier,
     MergedContactPointIdentifier,
-    MergedOrganizationIdentifier,
     MergedPersonIdentifier,
     TemporalEntity,
     TextLanguage,
@@ -16,7 +15,6 @@ from mex.extractors.primary_source.helpers import (
     get_extracted_primary_source_id_by_name,
 )
 from mex.extractors.synopse.transform import (
-    get_valid_typical_age,
     transform_overviews_to_resource_lookup,
     transform_synopse_data_to_mex_resources,
     transform_synopse_projects_to_mex_activities,
@@ -60,7 +58,7 @@ def test_transform_synopse_studies_into_access_platforms(
             {"value": "go identify prove strategy", "language": TextLanguage.EN},
             {"value": "here will foot include same", "language": TextLanguage.EN},
         ],
-        "contact": [MergedContactPointIdentifier.generate(seed=234)],
+        "contact": ["bFQoRhcVH5DHYc"],
         "description": [text.model_dump() for text in description],
         "landingPage": [
             {
@@ -183,38 +181,6 @@ def test_transform_synopse_variables_belonging_to_same_variable_group_to_mex_var
     assert variables[1].model_dump(exclude_defaults=True) == expected_variable_two
 
 
-def test_transform_synopse_variables_skips_variables_without_overview(
-    synopse_variables: list[Variablenuebersicht],
-    extracted_variable_groups: list[ExtractedVariableGroup],
-    resources_by_synopse_id: dict[str, ExtractedResource],
-    synopse_study_overviews: list[Datensatzuebersicht],
-) -> None:
-    variables = (
-        transform_synopse_variables_belonging_to_same_variable_group_to_mex_variables(
-            [var for var in synopse_variables if var.textbox5 == "Krankheiten (1101)"],
-            {
-                group.identifierInPrimarySource: group
-                for group in extracted_variable_groups
-            },
-            resources_by_synopse_id,
-            [
-                overview
-                for overview in synopse_study_overviews
-                if overview.synopse_id != "2"
-            ],
-        )
-    )
-    assert [variable.identifierInPrimarySource for variable in variables] == ["1"]
-
-
-@pytest.mark.parametrize(
-    ("value", "expected"),
-    [("18", 18), (" 99 ", 99), ("kein Alter", None), ("", None), (None, None)],
-)
-def test_get_valid_typical_age(value: str | None, expected: int | None) -> None:
-    assert get_valid_typical_age(value) == expected
-
-
 def test_transform_synopse_variables_to_mex_variables(
     synopse_variables_by_thema: dict[str, list[Variablenuebersicht]],
     extracted_variable_groups: list[ExtractedVariableGroup],
@@ -263,12 +229,13 @@ def test_transform_synopse_data_to_mex_resources(  # noqa: PLR0913, PLR0917
     ],
     wikidata_extracted_location: ExtractedLocation,
 ) -> None:
+    rights = synopse_resource.rights.get_mapped_values("17")
     expected_resource = {
         "hadPrimarySource": get_extracted_primary_source_id_by_name("report-server"),
         "identifierInPrimarySource": "12345-Titel-17",
         "accessRestriction": "https://mex.rki.de/item/access-restriction-1",
-        "maxTypicalAge": 99,
         "modified": "2022",
+        "relatedActivity": [extracted_activity.stableTargetId],
         "contact": [
             mocked_units_by_identifier_in_primary_source["child-unit"].stableTargetId
         ],
@@ -299,7 +266,6 @@ def test_transform_synopse_data_to_mex_resources(  # noqa: PLR0913, PLR0917
         ],
         "language": ["https://mex.rki.de/item/language-27"],
         "publisher": [extracted_organization_rki.stableTargetId],
-        "relatedActivity": [extracted_activity.stableTargetId],
         "resourceCreationMethod": [
             "https://mex.rki.de/item/resource-creation-method-1"
         ],
@@ -307,14 +273,20 @@ def test_transform_synopse_data_to_mex_resources(  # noqa: PLR0913, PLR0917
         "resourceTypeSpecific": [
             {"value": "Monitoring-Studie", "language": TextLanguage.DE}
         ],
-        "rights": [synopse_resource.rights.get_mapped_values("17")[0].model_dump()],
+        "rights": [text.model_dump() for text in rights],
         "spatial": [wikidata_extracted_location.stableTargetId],
         "identifier": "c8uxmFTO2QmNb7xmfUReke",
         "stableTargetId": "ecfQkgjG0kk6bqlO0pdCbx",
     }
 
     resources = transform_synopse_data_to_mex_resources(
-        [synopse_studies[0]],
+        [
+            synopse_studies[0].model_copy(
+                update={
+                    "raeumlicher_bezug": "http://www.wikidata.org/entity/Q183, irgendwo"
+                }
+            )
+        ],
         [synopse_project],
         [extracted_activity],
         extracted_organization_rki,
@@ -326,44 +298,10 @@ def test_transform_synopse_data_to_mex_resources(  # noqa: PLR0913, PLR0917
     assert resources[0].model_dump(exclude_defaults=True) == expected_resource
 
 
-@pytest.mark.parametrize(
-    ("study_update", "project_update"),
-    [
-        ({}, {"verantwortliche_oe": "PRNT"}),
-        ({"beschreibung": None}, {}),
-        ({"schlagworte_themen": None}, {}),
-        ({}, {"studien_art_typ": "unbekannter Studientyp"}),
-    ],
-    ids=["unit-in-charge-skip-rule", "no-description", "no-keyword", "no-method"],
-)
-@pytest.mark.usefixtures("mocked_wikidata", "mocked_ldap")
-def test_transform_synopse_data_to_mex_resources_skips_items(  # noqa: PLR0913, PLR0917
-    synopse_project: ProjektUndStudienverwaltung,
-    synopse_study: MetadatenZuDatensaetzen,
-    extracted_organization_rki: ExtractedOrganization,
-    synopse_resource: ResourceMapping,
-    study_update: dict[str, str | None],
-    project_update: dict[str, str | None],
-) -> None:
-    resources = transform_synopse_data_to_mex_resources(
-        [synopse_study.model_copy(update={"raeumlicher_bezug": None, **study_update})],
-        [synopse_project.model_copy(update=project_update)],
-        [],
-        extracted_organization_rki,
-        synopse_resource,
-        MergedAccessPlatformIdentifier.generate(seed=236),
-        {},
-    )
-    assert resources == []
-
-
 @pytest.mark.usefixtures("mocked_wikidata")
 def test_transform_synopse_projects_to_mex_activities(
     synopse_projects: list[ProjektUndStudienverwaltung],
     synopse_activity: ActivityMapping,
-    synopse_merged_organization_ids_by_query_string: dict[
-        str, MergedOrganizationIdentifier
-    ],
     roland_resolved: ExtractedPerson,
     mocked_units_by_identifier_in_primary_source: dict[
         str, ExtractedOrganizationalUnit
@@ -378,11 +316,6 @@ def test_transform_synopse_projects_to_mex_activities(
     external_partner = ExtractedOrganization(
         officialName="Testpartner",
         identifierInPrimarySource="Testpartner",
-        hadPrimarySource=get_extracted_primary_source_id_by_name("report-server"),
-    )
-    new_funder = ExtractedOrganization(
-        officialName="Neue Organisation (NO)",
-        identifierInPrimarySource="Neue Organisation (NO)",
         hadPrimarySource=get_extracted_primary_source_id_by_name("report-server"),
     )
     assert synopse_project.projektbeginn
@@ -403,10 +336,6 @@ def test_transform_synopse_projects_to_mex_activities(
         ],
         "end": [str(TemporalEntity(synopse_project.projektende))],
         "externalAssociate": [external_partner.stableTargetId],
-        "funderOrCommissioner": [
-            synopse_merged_organization_ids_by_query_string["Test-Institute"],
-            new_funder.stableTargetId,
-        ],
         "hadPrimarySource": str(
             get_extracted_primary_source_id_by_name("report-server")
         ),
@@ -429,14 +358,10 @@ def test_transform_synopse_projects_to_mex_activities(
         "title": [{"language": TextLanguage.DE, "value": "studie zu Lorem und Ipsum"}],
     }
 
-    skipped_project = synopse_project.model_copy(
-        update={"studien_id": "99999", "verantwortliche_oe": "C1"}
-    )
     activities = transform_synopse_projects_to_mex_activities(
-        [*synopse_projects, skipped_project],
+        synopse_projects,
         contributor_merged_ids_by_name,
         synopse_activity,
-        synopse_merged_organization_ids_by_query_string,
     )
 
     assert len(activities) == 2

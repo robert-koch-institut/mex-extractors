@@ -1,4 +1,4 @@
-from pydantic import Field, HttpUrl, SecretStr
+from pydantic import AliasChoices, Field, HttpUrl, SecretStr
 from pydantic_settings import BaseSettings as PydanticBaseSettings
 from pydantic_settings import (
     NestedSecretsSettingsSource,
@@ -14,17 +14,20 @@ from mex.extractors.confluence_vvt.settings import ConfluenceVvtSettings
 from mex.extractors.consent_mailer.settings import ConsentMailerSettings
 from mex.extractors.contact_point.settings import ContactPointSettings
 from mex.extractors.datenkompass.settings import DatenkompassSettings
+from mex.extractors.downloadable_files.settings import (
+    DownloadableFilesSettings,
+)
 from mex.extractors.endnote.settings import EndnoteSettings
 from mex.extractors.ff_projects.settings import FFProjectsSettings
 from mex.extractors.grippeweb.settings import GrippewebSettings
 from mex.extractors.ifsg.settings import IFSGSettings
 from mex.extractors.igs.settings import IGSSettings
 from mex.extractors.international_projects.settings import InternationalProjectsSettings
+from mex.extractors.invenio.settings import InvenioSettings
 from mex.extractors.kvis.settings import KVISSettings
 from mex.extractors.locations.settings import LocationsSettings
 from mex.extractors.odk.settings import ODKSettings
 from mex.extractors.open_data.settings import OpenDataSettings
-from mex.extractors.publisher.settings import PublisherSettings
 from mex.extractors.seq_repo.settings import SeqRepoSettings
 from mex.extractors.sumo.settings import SumoSettings
 from mex.extractors.synopse.settings import SynopseSettings
@@ -130,11 +133,25 @@ class ExtractorsSettings(BaseSettings):
     consent_mailer: ConsentMailerSettings = ConsentMailerSettings()
     contact_point: ContactPointSettings = ContactPointSettings()
     datenkompass: DatenkompassSettings = DatenkompassSettings()
+    downloadable_files: DownloadableFilesSettings = Field(
+        DownloadableFilesSettings(),
+        validation_alias=AliasChoices(
+            "mex_extractors_downloadable_files",
+            "mex_extractors_publisher",  # bw-compat
+        ),
+    )
     endnote: EndnoteSettings = EndnoteSettings()
     ff_projects: FFProjectsSettings = FFProjectsSettings()
     grippeweb: GrippewebSettings = GrippewebSettings()
     ifsg: IFSGSettings = IFSGSettings()
     igs: IGSSettings = IGSSettings()
+    invenio: InvenioSettings = Field(
+        InvenioSettings(),
+        validation_alias=AliasChoices(
+            "mex_extractors_invenio",
+            "mex_extractors_publisher",  # bw-compat
+        ),
+    )
     international_projects: InternationalProjectsSettings = (
         InternationalProjectsSettings()
     )
@@ -142,7 +159,6 @@ class ExtractorsSettings(BaseSettings):
     locations: LocationsSettings = LocationsSettings()
     odk: ODKSettings = ODKSettings()
     open_data: OpenDataSettings = OpenDataSettings()
-    publisher: PublisherSettings = PublisherSettings()
     seq_repo: SeqRepoSettings = SeqRepoSettings()
     sumo: SumoSettings = SumoSettings()
     synopse: SynopseSettings = SynopseSettings()
