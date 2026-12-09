@@ -2,10 +2,10 @@ from functools import lru_cache
 from typing import TYPE_CHECKING
 
 from mex.common.models import ExtractedOrganization, OrganizationMapping
-from mex.common.wikidata.extract import get_wikidata_location, get_wikidata_organization
+from mex.common.wikidata.extract import get_wikidata_location
+from mex.common.wikidata.helpers import get_wikidata_organization_with_locations
 from mex.common.wikidata.transform import (
     transform_wikidata_location_to_extracted_location,
-    transform_wikidata_organization_to_extracted_organization,
 )
 from mex.extractors.assets import load_yaml
 from mex.extractors.primary_source.helpers import (
@@ -27,15 +27,14 @@ def get_wikidata_organization_by_id(wikidata_id: str) -> ExtractedOrganization |
     Returns:
         extracted organization if found in wikidata
     """
-    wikidata_organization = get_wikidata_organization(
+    wikidata_organization_with_location = get_wikidata_organization_with_locations(
         wikidata_id.rsplit("/", maxsplit=1)[-1]
     )
-    extracted_organization = transform_wikidata_organization_to_extracted_organization(
-        wikidata_organization, get_extracted_primary_source_id_by_name("wikidata")
-    )
-    if extracted_organization:
-        load([extracted_organization])
-        return extracted_organization
+    if wikidata_organization_with_location:
+        load([wikidata_organization_with_location.primary_source])
+        load(wikidata_organization_with_location.locations)
+        load([wikidata_organization_with_location.organization])
+        return wikidata_organization_with_location.organization
     return None
 
 
