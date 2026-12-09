@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changes
 
+- upgrade mex-model to 5.3
 - BREAKING: rename `publisher` to `invenio` (module, dagster job, asset names and
   entrypoint)
 - rename `MEX_EXTRACTORS_PUBLISHER__SINK` and
@@ -34,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `MEX_EXTRACTORS_DATENKOMPASS__SCHEDULE` and the datenkompass cron schedule,
   datenkompass is now triggered by the monitor sensor
+- datscha-web extractor
 
 ### Fixed
 

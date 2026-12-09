@@ -4,11 +4,15 @@ import pytest
 from pydantic import ValidationError
 
 from mex.common.models import BaseModel, ExtractedContactPoint, ExtractedResource
-from mex.common.types import MergedPrimarySourceIdentifier
+from mex.common.types import MergedPrimarySourceIdentifier, Text, TextLanguage
 from mex.extractors.utils import (
     collect_related_identifier_counts,
     get_dtypes_for_model,
     model_copy_validated,
+    text_de,
+    text_en,
+    texts_de,
+    texts_en,
 )
 
 
@@ -98,3 +102,41 @@ def test_model_copy_validated_validates_update() -> None:
 
     with pytest.raises(ValidationError, match="theme"):
         model_copy_validated(original, {"theme": []})
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        ("Probe", Text(value="Probe", language=TextLanguage.DE)),
+        ("", None),
+        (None, None),
+    ],
+)
+def test_text_de(value: str | None, expected: Text | None) -> None:
+    assert text_de(value) == expected
+
+
+def test_texts_de() -> None:
+    assert texts_de(["Probe", "", "Serum"]) == [
+        Text(value="Probe", language=TextLanguage.DE),
+        Text(value="Serum", language=TextLanguage.DE),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        ("sample", Text(value="sample", language=TextLanguage.EN)),
+        ("", None),
+        (None, None),
+    ],
+)
+def test_text_en(value: str | None, expected: Text | None) -> None:
+    assert text_en(value) == expected
+
+
+def test_texts_en() -> None:
+    assert texts_en(["sample", "", "serum"]) == [
+        Text(value="sample", language=TextLanguage.EN),
+        Text(value="serum", language=TextLanguage.EN),
+    ]

@@ -93,7 +93,7 @@ def transform_ff_projects_source_to_extracted_activity(
         activityType=ff_projects_activity.activityType.get_mapped_values(
             ff_projects_source.rki_az
         ),
-        contact=project_lead or responsible_unit,
+        contact=responsible_unit,
         involvedPerson=project_lead,
         start=start,
         end=end,

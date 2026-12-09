@@ -30,7 +30,7 @@ from mex.extractors.settings import ExtractorsSettings
 def grippeweb_merged_contact_point_id_by_email() -> dict[
     str, MergedContactPointIdentifier
 ]:
-    return {"contactc@rki.de": MergedContactPointIdentifier.generate(42)}
+    return {"fg@example.com": MergedContactPointIdentifier.generate(42)}
 
 
 @pytest.fixture
@@ -44,20 +44,19 @@ def grippeweb_merged_organization_ids_by_query_str() -> dict[
 def grippeweb_access_platform() -> AccessPlatformMapping:
     settings = ExtractorsSettings.get()
     return AccessPlatformMapping.model_validate(
-        load_yaml(f"{settings.grippeweb.mapping_path}/access-platform_mock.yaml")
+        load_yaml(f"{settings.grippeweb.mapping_path}/access-platform.yaml")
     )
 
 
 @pytest.fixture
 def grippeweb_resource_mappings() -> list[ResourceMapping]:
     settings = ExtractorsSettings.get()
-    resource_1 = ResourceMapping.model_validate(
-        load_yaml(f"{settings.grippeweb.mapping_path}/resource_mock1.yaml")
-    )
-    resource_2 = ResourceMapping.model_validate(
-        load_yaml(f"{settings.grippeweb.mapping_path}/resource_mock2.yaml")
-    )
-    return [resource_1, resource_2]
+    return [
+        ResourceMapping.model_validate(
+            load_yaml(f"{settings.grippeweb.mapping_path}/{file_name}")
+        )
+        for file_name in ("resource_grippeweb.yaml", "resource_grippeweb-plus.yaml")
+    ]
 
 
 @pytest.fixture
@@ -105,14 +104,16 @@ def mocked_grippeweb_sql_tables() -> dict[str, dict[str, list[str | None]]]:
                 "2024-01-01 00:00:00.0000000",
             ],
             "RepeatAfterDays": ["1", "2"],
+            "Title": ["COVID-19-Impfung", "Influenza-Impfung"],
         },
         "vWeeklyResponsesMEx": {
             "GuidTeilnehmer": [None, None],
-            "Haushalt_Registrierer": [None, None],
+            "Geschlecht": ["Female", None],
         },
         "vMasterDataMEx": {
             "GuidTeilnehmer": [None, None],
-            "Haushalt_Registrierer": [None, None],
+            "Geschlecht": ["Diverse", "Female"],
+            "Bundesland_TN": ["Berlin", None],
         },
     }
 
@@ -121,7 +122,7 @@ def mocked_grippeweb_sql_tables() -> dict[str, dict[str, list[str | None]]]:
 def grippeweb_variable_group() -> VariableGroupMapping:
     settings = ExtractorsSettings.get()
     return VariableGroupMapping.model_validate(
-        load_yaml(f"{settings.grippeweb.mapping_path}/variable-group_mock.yaml")
+        load_yaml(f"{settings.grippeweb.mapping_path}/variable-group.yaml")
     )
 
 
@@ -129,7 +130,7 @@ def grippeweb_variable_group() -> VariableGroupMapping:
 def grippeweb_variable() -> VariableMapping:
     settings = ExtractorsSettings.get()
     return VariableMapping.model_validate(
-        load_yaml(f"{settings.grippeweb.mapping_path}/variable_mock.yaml")
+        load_yaml(f"{settings.grippeweb.mapping_path}/variable.yaml")
     )
 
 
