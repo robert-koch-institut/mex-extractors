@@ -12,9 +12,11 @@ from mex.extractors.organigram.helpers import get_unit_merged_id_by_synonym
 from mex.extractors.primary_source.helpers import (
     get_extracted_primary_source_id_by_name,
 )
+from mex.extractors.wikidata.helpers import get_wikidata_location_id_by_qid_or_url
 
 if TYPE_CHECKING:
     from mex.common.types import (
+        MergedLocationIdentifier,
         MergedResourceIdentifier,
         Text,
     )
@@ -41,6 +43,11 @@ def transform_resource_parent_to_mex_resource(
     Returns:
         resource parent transformed to ExtractedResource
     """
+    spatial = [
+        location_id
+        for qid in resource_parent.spatial.get_mappable_values()
+        if (location_id := get_wikidata_location_id_by_qid_or_url(qid))
+    ]
     return ExtractedResource(
         accessRestriction=resource_parent.accessRestriction.get_static_values(),
         accrualPeriodicity=resource_parent.accrualPeriodicity.get_static_values(),
@@ -59,7 +66,7 @@ def transform_resource_parent_to_mex_resource(
         resourceCreationMethod=resource_parent.resourceCreationMethod.get_static_values(),
         resourceTypeGeneral=resource_parent.resourceTypeGeneral.get_static_values(),
         rights=resource_parent.rights.get_static_values(),
-        spatial=resource_parent.spatial.get_static_values(),
+        spatial=spatial,
         theme=resource_parent.theme.get_static_values(),
         title=resource_parent.title.get_static_values(),
         unitInCharge=get_unit_merged_id_by_synonym(
@@ -107,7 +114,11 @@ def transform_resource_state_to_mex_resource(
             resourceCreationMethod=resource_state.resourceCreationMethod.get_static_values(),
             resourceTypeGeneral=resource_state.resourceTypeGeneral.get_static_values(),
             rights=resource_state.rights.get_static_values(),
-            spatial=resource_state.spatial.get_mapped_values(id_bundesland),
+            spatial=[
+                location_id
+                for qid in resource_state.spatial.get_mapped_values(id_bundesland)
+                if (location_id := get_wikidata_location_id_by_qid_or_url(qid))
+            ],
             theme=resource_state.theme.get_static_values(),
             title=resource_state.title.get_mapped_values(id_bundesland),
             unitInCharge=unit_in_charge,
@@ -233,12 +244,18 @@ def transform_resource_disease_to_mex_resource_row(  # noqa: PLR0913, PLR0917
         if keyword
     ]
 
-    spatial: list[Text] = []
-    if meta_disease_row.ifsg_bundesland == 0:
-        spatial = resource_disease.spatial.get_static_values()  # type: ignore[assignment]
+    qids: list[MergedLocationIdentifier] = []
+    if meta_disease_row.ifsg_bundesland == 0 and meta_disease_row.in_bundesland:
+        for bundesland_id in meta_disease_row.in_bundesland.split(","):
+            qids = resource_disease.spatial.get_mapped_values(bundesland_id)
     elif meta_disease_row.ifsg_bundesland == 1 and meta_disease_row.in_bundesland:
         for bundesland_id in meta_disease_row.in_bundesland.split(","):
-            spatial.extend(resource_disease.spatial.get_mapped_values(bundesland_id))
+            qids.extend(resource_disease.spatial.get_mapped_values(bundesland_id))
+    spatial = [
+        location_id
+        for qid in qids
+        if (location_id := get_wikidata_location_id_by_qid_or_url(qid))
+    ]
 
     return ExtractedResource(
         accessRestriction=resource_disease.accessRestriction.get_static_values(),
@@ -248,6 +265,7 @@ def transform_resource_disease_to_mex_resource_row(  # noqa: PLR0913, PLR0917
             resource_disease.contact.get_mappable_values()[0]
         ),
         description=resource_disease.description.get_static_values(),
+        geopoliticalResolution=resource_disease.geopoliticalResolution.get_static_values(),
         hadPrimarySource=get_extracted_primary_source_id_by_name("ifsg"),
         hasCodeValues=[hcv for hcv in has_code_values if hcv],
         hasCodingSystem=resource_disease.hasCodingSystem.get_static_values(),

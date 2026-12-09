@@ -124,7 +124,7 @@ alternativeTitle:
 contact:
   - mappingRules:
       - forValues:
-          - c1
+          - C1
 description:
   - mappingRules:
       - setValues:
