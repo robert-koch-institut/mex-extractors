@@ -4,7 +4,7 @@ from pathlib import PureWindowsPath
 from types import NoneType
 from typing import TYPE_CHECKING, get_args
 
-from pydantic import TypeAdapter, ValidationError
+from pydantic import ValidationError
 
 from mex.common.models import (
     AccessPlatformMapping,
@@ -317,23 +317,6 @@ def transform_synopse_variables_to_mex_variable_groups(
     return variable_groups
 
 
-def get_valid_typical_age(value: str | None) -> int | None:
-    """Return the typical age as int, or None if the value does not validate.
-
-    Args:
-        value: raw typical age from the primary source
-
-    Returns:
-        typical age or None
-    """
-    if not value:
-        return None
-    try:
-        return TypeAdapter(int).validate_python(value)
-    except ValidationError:
-        return None
-
-
 def transform_synopse_data_to_mex_resources(  # noqa: C901, PLR0912, PLR0913, PLR0915, PLR0917
     synopse_studies: Iterable[MetadatenZuDatensaetzen],
     synopse_projects: Iterable[ProjektUndStudienverwaltung],
@@ -374,11 +357,6 @@ def transform_synopse_data_to_mex_resources(  # noqa: C901, PLR0912, PLR0913, PL
         if study.studien_id in synopse_projects_by_study_ids:
             project = synopse_projects_by_study_ids[study.studien_id]
         else:
-            continue
-        if (
-            project.verantwortliche_oe
-            in synopse_resource.unitInCharge.get_mappable_values()
-        ):
             continue
         access_platform: list[MergedAccessPlatformIdentifier] = []
         if str(study.dstyp_id) in synopse_resource.accessPlatform.get_mappable_values():
@@ -448,15 +426,7 @@ def transform_synopse_data_to_mex_resources(  # noqa: C901, PLR0912, PLR0913, PL
             if study.zweck_der_datenverarbeitung
             else []
         )
-        related_activity = (
-            [extracted_activity.stableTargetId]
-            if (
-                extracted_activity := extracted_activities_by_study_ids.get(
-                    study.studien_id
-                )
-            )
-            else []
-        )
+        related_activity = extracted_activities_by_study_ids.get(study.studien_id)
         modified = None
         for typ in get_args(ExtractedResource.model_fields["modified"].annotation):
             if study.datum_der_letzten_aenderung and typ is not NoneType:
@@ -480,8 +450,6 @@ def transform_synopse_data_to_mex_resources(  # noqa: C901, PLR0912, PLR0913, PL
                 project.studien_art_typ or ""
             )
         )
-        if not resource_creation_method:
-            continue
         resource_type_specific = (
             [Text(value=project.studien_art_typ, language=TextLanguage.DE)]
             if project.studien_art_typ
@@ -534,7 +502,9 @@ def transform_synopse_data_to_mex_resources(  # noqa: C901, PLR0912, PLR0913, PL
                 populationCoverage=population_coverage,
                 provenance=provenance,
                 publisher=[extracted_organization.stableTargetId],
-                relatedActivity=related_activity,
+                relatedActivity=(
+                    related_activity.stableTargetId if related_activity else None
+                ),
                 resourceCreationMethod=resource_creation_method,
                 resourceTypeGeneral=synopse_resource.resourceTypeGeneral.get_static_values(),
                 resourceTypeSpecific=resource_type_specific,
