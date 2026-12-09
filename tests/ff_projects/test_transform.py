@@ -6,7 +6,6 @@ from pytest import MonkeyPatch
 from mex.common.types import (
     MergedOrganizationIdentifier,
     MergedPersonIdentifier,
-    TextLanguage,
     YearMonthDay,
 )
 from mex.extractors.ff_projects.models.source import FFProjectsSource
@@ -14,24 +13,17 @@ from mex.extractors.ff_projects.transform import (
     get_or_create_organization,
     transform_ff_projects_source_to_extracted_activity,
 )
-from mex.extractors.primary_source.helpers import (
-    get_extracted_primary_source_id_by_name,
-)
 
 if TYPE_CHECKING:
     from mex.common.models import (
         ActivityMapping,
         ExtractedOrganization,
-        ExtractedOrganizationalUnit,
     )
 
 
 @pytest.mark.usefixtures("mocked_wikidata")
 def test_transform_ff_projects_source_to_extracted_activity(
     ff_projects_activity: ActivityMapping,
-    mocked_units_by_identifier_in_primary_source: dict[
-        str, ExtractedOrganizationalUnit
-    ],
 ) -> None:
     organization_id = MergedOrganizationIdentifier.generate(seed=44)
     organizations_stable_target_ids_by_synonym = {"Test-Institute": organization_id}
@@ -62,23 +54,19 @@ def test_transform_ff_projects_source_to_extracted_activity(
     )
 
     assert extracted_activity.model_dump(exclude_none=True, exclude_defaults=True) == {
-        "activityType": ["https://mex.rki.de/item/activity-type-1"],
-        "contact": [person_id],
-        "end": [laufzeit_bis],
-        "funderOrCommissioner": [organization_id],
-        "fundingProgram": ["Funding"],
-        "hadPrimarySource": get_extracted_primary_source_id_by_name("ff-projects"),
-        "identifier": "dW6K5AWMMeSD2PefYnYMOR",
+        "hadPrimarySource": "dfsMJ3IJIkWP35Ae5afonz",
         "identifierInPrimarySource": "19",
-        "involvedPerson": [person_id],
-        "responsibleUnit": [
-            mocked_units_by_identifier_in_primary_source["fg99"].stableTargetId
-        ],
+        "contact": ["cjna2jitPngp6yIV63cdi9"],
+        "responsibleUnit": ["cjna2jitPngp6yIV63cdi9"],
+        "title": [{"value": "This is a project with a topic.", "language": "en"}],
+        "activityType": ["https://mex.rki.de/item/activity-type-1"],
+        "end": ["2019-08-31"],
+        "funderOrCommissioner": ["bFQoRhcVH5DHU8"],
+        "fundingProgram": ["Funding"],
+        "involvedPerson": ["bFQoRhcVH5DHUU"],
+        "start": ["2017-12-31"],
+        "identifier": "dW6K5AWMMeSD2PefYnYMOR",
         "stableTargetId": "g1L5mzUchHfOmjAojIYI3L",
-        "start": [laufzeit_von],
-        "title": [
-            {"language": TextLanguage.EN, "value": "This is a project with a topic."}
-        ],
     }
 
 
