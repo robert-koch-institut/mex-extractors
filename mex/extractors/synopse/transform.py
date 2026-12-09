@@ -38,7 +38,10 @@ from mex.extractors.primary_source.helpers import (
 from mex.extractors.settings import ExtractorsSettings
 from mex.extractors.sinks import load
 from mex.extractors.utils import text_de
-from mex.extractors.wikidata.helpers import get_wikidata_location_id_by_qid_or_url
+from mex.extractors.wikidata.helpers import (
+    get_wikidata_extracted_organization_id_by_name,
+    get_wikidata_location_id_by_qid_or_url,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -550,9 +553,6 @@ def transform_synopse_projects_to_mex_activities(
     synopse_projects: Iterable[ProjektUndStudienverwaltung],
     contributor_merged_ids_by_name: dict[str, list[MergedPersonIdentifier]],
     synopse_activity: ActivityMapping,
-    synopse_merged_organization_ids_by_query_string: dict[
-        str, MergedOrganizationIdentifier
-    ],
 ) -> list[ExtractedActivity]:
     """Transform synopse projects into MEx activities.
 
@@ -560,8 +560,6 @@ def transform_synopse_projects_to_mex_activities(
         synopse_projects: Iterable of synopse projects
         contributor_merged_ids_by_name: Mapping from person names to contributor IDs
         synopse_activity: synopse activity default values
-        synopse_merged_organization_ids_by_query_string: merged organization ids by org
-                                                         name
 
     Returns:
         list of extracted activities
@@ -574,7 +572,6 @@ def transform_synopse_projects_to_mex_activities(
                 project,
                 contributor_merged_ids_by_name,
                 synopse_activity,
-                synopse_merged_organization_ids_by_query_string,
             )
         )
     ]
@@ -584,9 +581,6 @@ def transform_synopse_project_to_activity(  # noqa: C901, PLR0912
     synopse_project: ProjektUndStudienverwaltung,
     contributor_merged_ids_by_name: dict[str, list[MergedPersonIdentifier]],
     synopse_activity: ActivityMapping,
-    synopse_merged_organization_ids_by_query_string: dict[
-        str, MergedOrganizationIdentifier
-    ],
 ) -> ExtractedActivity | None:
     """Transform a synopse project into a MEx activity.
 
@@ -595,8 +589,6 @@ def transform_synopse_project_to_activity(  # noqa: C901, PLR0912
         contact_merged_ids_by_emails: Mapping from LDAP emails to contact IDs
         contributor_merged_ids_by_name: Mapping from person names to contributor IDs
         synopse_activity: synopse activity default values
-        synopse_merged_organization_ids_by_query_string: merged organization ids by org
-                                                         name
 
     Returns:
         extracted activity
@@ -639,15 +631,17 @@ def transform_synopse_project_to_activity(  # noqa: C901, PLR0912
         responsible_unit = fg21_ids or []
     external_associate = []
     if synopse_project.partner_extern:
-        for org in synopse_project.partner_extern.split(", "):
-            if org in synopse_merged_organization_ids_by_query_string:
-                external_associate.append(
-                    synopse_merged_organization_ids_by_query_string[org]
-                )
+        for org_name in synopse_project.partner_extern.split(","):
+            org_name_clean = org_name.split(":")[-1].strip()
+            org_name_cleaner = org_name.split("(")[0].strip()
+            if org_id := get_wikidata_extracted_organization_id_by_name(
+                org_name_cleaner
+            ):
+                external_associate.append(org_id)
             else:
                 extracted_organization = ExtractedOrganization(
-                    officialName=org,
-                    identifierInPrimarySource=org,
+                    officialName=org_name_clean,
+                    identifierInPrimarySource=org_name_clean,
                     hadPrimarySource=get_extracted_primary_source_id_by_name(
                         "report-server"
                     ),
@@ -659,23 +653,21 @@ def transform_synopse_project_to_activity(  # noqa: C901, PLR0912
 
     funder_or_commissioner = []
     if synopse_project.auftraggeber:
-        for org in synopse_project.auftraggeber.split(", "):
-            if org in synopse_merged_organization_ids_by_query_string:
-                funder_or_commissioner.append(
-                    synopse_merged_organization_ids_by_query_string[org]
-                )
-            else:
-                extracted_organization = ExtractedOrganization(
-                    officialName=org,
-                    identifierInPrimarySource=org,
-                    hadPrimarySource=get_extracted_primary_source_id_by_name(
-                        "report-server"
-                    ),
-                )
-                load([extracted_organization])
-                funder_or_commissioner.append(
-                    MergedOrganizationIdentifier(extracted_organization.stableTargetId)
-                )
+        org_name_clean = synopse_project.auftraggeber.split("(")[0].strip()
+        if org_id := get_wikidata_extracted_organization_id_by_name(org_name_clean):
+            funder_or_commissioner.append(org_id)
+        else:
+            extracted_organization = ExtractedOrganization(
+                officialName=synopse_project.auftraggeber,
+                identifierInPrimarySource=synopse_project.auftraggeber,
+                hadPrimarySource=get_extracted_primary_source_id_by_name(
+                    "report-server"
+                ),
+            )
+            load([extracted_organization])
+            funder_or_commissioner.append(
+                MergedOrganizationIdentifier(extracted_organization.stableTargetId)
+            )
     involved_person = []
     if synopse_project.beitragende:
         involved_person = (

@@ -20,9 +20,6 @@ from mex.extractors.synopse.models.study import MetadatenZuDatensaetzen
 from mex.extractors.synopse.models.study_overview import Datensatzuebersicht
 from mex.extractors.synopse.models.variable import Variablenuebersicht
 from mex.extractors.utils import get_dtypes_for_model
-from mex.extractors.wikidata.helpers import (
-    get_wikidata_extracted_organization_id_by_name,
-)
 
 if TYPE_CHECKING:
     from collections.abc import Generator, Iterable
@@ -30,7 +27,6 @@ if TYPE_CHECKING:
     from mex.common.models import AccessPlatformMapping
     from mex.common.types import (
         MergedContactPointIdentifier,
-        MergedOrganizationIdentifier,
         MergedPersonIdentifier,
     )
 
@@ -248,32 +244,3 @@ def extract_study_overviews() -> list[Datensatzuebersicht]:
             "extract_study_overviews",
         )
     )
-
-
-def extract_synopse_organizations(
-    synopse_projects: list[ProjektUndStudienverwaltung],
-) -> dict[str, MergedOrganizationIdentifier]:
-    """Search and extract organization from wikidata.
-
-    Args:
-        synopse_projects: list of synopse projects
-
-    Returns:
-        Dict with organization name and merged organization id
-    """
-    query_by_org_name = {
-        org_name: org_name
-        for project in synopse_projects
-        if project.partner_extern
-        for org_name in project.partner_extern.split(", ")
-    } | {
-        org_name: org_name.split("(")[0].strip()
-        for project in synopse_projects
-        if project.auftraggeber
-        for org_name in project.auftraggeber.split(", ")
-    }
-    return {
-        org_name: org_id
-        for org_name, query in query_by_org_name.items()
-        if query and (org_id := get_wikidata_extracted_organization_id_by_name(query))
-    }

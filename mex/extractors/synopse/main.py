@@ -17,7 +17,6 @@ from mex.common.models import (
 from mex.common.types import (
     MergedAccessPlatformIdentifier,
     MergedContactPointIdentifier,
-    MergedOrganizationIdentifier,
     MergedPersonIdentifier,
 )
 from mex.extractors.assets.helpers import load_yaml
@@ -29,7 +28,6 @@ from mex.extractors.synopse.extract import (
     extract_study_data,
     extract_study_overviews,
     extract_synopse_contact,
-    extract_synopse_organizations,
     extract_synopse_project_contributor_ids_by_query,
     extract_variables,
 )
@@ -109,14 +107,6 @@ def synopse_variables_by_thema(
         thema: list(variables)
         for thema, variables in groupby(sorted_variables, key=lambda v: v.textbox5)
     }
-
-
-@asset(group_name="synopse")
-def synopse_merged_organization_ids_by_query_string(
-    synopse_projects: list[ProjektUndStudienverwaltung],
-) -> dict[str, MergedOrganizationIdentifier]:
-    """Extract organizations for FF Projects from wikidata and group them by query."""
-    return extract_synopse_organizations(synopse_projects)
 
 
 @asset(group_name="synopse")
@@ -210,9 +200,6 @@ def synopse_extracted_activities(
     context: AssetExecutionContext,
     synopse_projects: list[ProjektUndStudienverwaltung],
     synopse_merged_person_ids_by_query_str: dict[str, list[MergedPersonIdentifier]],
-    synopse_merged_organization_ids_by_query_string: dict[
-        str, MergedOrganizationIdentifier
-    ],
     synopse_activity: dict[str, Any],
 ) -> list[ExtractedActivity]:
     """Transforms Synopse data to extracted activities and load result."""
@@ -220,7 +207,6 @@ def synopse_extracted_activities(
         synopse_projects,
         synopse_merged_person_ids_by_query_str,
         ActivityMapping.model_validate(synopse_activity),
-        synopse_merged_organization_ids_by_query_string,
     )
     load(extracted_activities)
     context.add_output_metadata({"num_items": len(extracted_activities)})

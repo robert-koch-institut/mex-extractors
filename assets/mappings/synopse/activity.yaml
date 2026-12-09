@@ -63,9 +63,8 @@ funderOrCommissioner:
     examplesInPrimarySource:
       - Bundesministerium für Gesundheit (BMG)
     mappingRules:
-      - rule: Use ', ' as marker to separate organizations. Match values using wikidata
-          extractor. If wikidata match fails (no match), create new organization with
-          value as officialName.
+      - rule: Match values using wikidata extractor. If wikidata match fails (no match),
+          create new organization with value as officialName.
 hadPrimarySource:
   - mappingRules:
       - rule: Assign stableTargetId of primary source with identifier 'report-server' in
