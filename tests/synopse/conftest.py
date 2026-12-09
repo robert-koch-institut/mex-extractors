@@ -14,7 +14,6 @@ from mex.common.types import (
     AccessRestriction,
     Identifier,
     Link,
-    MergedOrganizationIdentifier,
     TemporalEntity,
     Text,
     TextLanguage,
@@ -206,9 +205,6 @@ def synopse_studies() -> list[MetadatenZuDatensaetzen]:
             rechte="Niemand darf irgendwas.",
             zugangsbeschraenkung="protected",
             datum_der_letzten_aenderung="2022",
-            typisches_alter_max="99",
-            typisches_alter_min="kein Alter",
-            raeumlicher_bezug="http://www.wikidata.org/entity/Q183, irgendwo",
         ),
         MetadatenZuDatensaetzen(
             studien_id="123456",
@@ -301,20 +297,12 @@ def synopse_study(
 
 
 @pytest.fixture
-def synopse_merged_organization_ids_by_query_string() -> dict[
-    str, MergedOrganizationIdentifier
-]:
-    """Return merged organizations id by org name."""
-    organization_id = MergedOrganizationIdentifier.generate(seed=44)
-    return {"Test-Institute": organization_id}
-
-
-@pytest.fixture
 def synopse_projects() -> list[ProjektUndStudienverwaltung]:
     """Return a list of Synopse Projects."""
     return [
         ProjektUndStudienverwaltung(
             studie="BBCCDD_00",
+            anschlussprojekt="BBCCDD",
             beitragende="Roland Resolved",
             BeschreibungStudie="BBCCDD-Basiserhebung am RKI.",
             partner_extern="Testpartner",
@@ -328,9 +316,8 @@ def synopse_projects() -> list[ProjektUndStudienverwaltung]:
             projektende="2000",
             studien_id="12345",
             studien_art_typ="Monitoring-Studie",
-            verantwortliche_oe="CHLD",
+            verantwortliche_oe="C1",
             partner_intern="fg99, C1",
-            auftraggeber="Test-Institute, Neue Organisation (NO)",
         ),
         ProjektUndStudienverwaltung(
             studie="BBCCDD",
@@ -345,8 +332,8 @@ def synopse_projects() -> list[ProjektUndStudienverwaltung]:
 - Labor""",
             projektende="2000",
             studien_id="12346",
-            studien_art_typ="Monitoring-Studie",
-            verantwortliche_oe="CHLD",
+            studien_art_typ="Monitoring-studie",
+            verantwortliche_oe="C1",
         ),
     ]
 
