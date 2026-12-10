@@ -27,9 +27,8 @@ def get_wikidata_organization_by_id(wikidata_id: str) -> ExtractedOrganization |
     Returns:
         extracted organization if found in wikidata
     """
-    result = get_wikidata_organization_with_locations(
-        wikidata_id.rsplit("/", maxsplit=1)[-1]
-    )
+    result = get_wikidata_organization_with_locations(wikidata_id)
+
     if result is None:
         return None
 
