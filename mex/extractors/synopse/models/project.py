@@ -27,7 +27,6 @@ class ProjektUndStudienverwaltung(BaseRawData):
     projektende: str | None = Field(None, alias="Projektende", ge="1891")
     auftraggeber: str | None = Field(None, alias="Auftraggeber")
     projektdokumentation: str | None = Field(None, alias="Projektdokumentation")
-    anschlussprojekt: str | None = Field(None, alias="Anschlussprojekt")
 
     def get_partners(self) -> Sequence[str | None]:
         """Return partners from extractor."""

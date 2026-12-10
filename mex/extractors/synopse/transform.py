@@ -2,7 +2,7 @@ import re
 from itertools import groupby
 from pathlib import PureWindowsPath
 from types import NoneType
-from typing import TYPE_CHECKING, cast, get_args
+from typing import TYPE_CHECKING, get_args
 
 from pydantic import ValidationError
 
@@ -18,10 +18,8 @@ from mex.common.models import (
     ResourceMapping,
 )
 from mex.common.types import (
-    Identifier,
     Link,
     MergedAccessPlatformIdentifier,
-    MergedActivityIdentifier,
     MergedContactPointIdentifier,
     MergedOrganizationalUnitIdentifier,
     MergedOrganizationIdentifier,
@@ -39,7 +37,11 @@ from mex.extractors.primary_source.helpers import (
 )
 from mex.extractors.settings import ExtractorsSettings
 from mex.extractors.sinks import load
-from mex.extractors.utils import model_copy_validated
+from mex.extractors.utils import text_de
+from mex.extractors.wikidata.helpers import (
+    get_wikidata_extracted_organization_id_by_name,
+    get_wikidata_location_id_by_qid_or_url,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -138,7 +140,11 @@ def transform_synopse_variables_belonging_to_same_variable_group_to_mex_variable
     Returns:
         List of ExtractedVariable
     """
-    study_by_studien_id = {study.studien_id: study for study in study_overviews}
+    resource_identifiers_by_synopse_id: dict[str, list[str]] = {}
+    for study in study_overviews:
+        resource_identifiers_by_synopse_id.setdefault(study.synopse_id, []).append(
+            f"{study.studien_id}-{study.titel_datenset}-{study.dstyp_id}"
+        )
     # groupby requires sorted iterable
     variables = sorted(variables, key=lambda x: x.symopse_id)
 
@@ -149,33 +155,33 @@ def transform_synopse_variables_belonging_to_same_variable_group_to_mex_variable
     ):
         levels = list(levels_iter)
         variable = levels[0]
-        if str(variable.studie_id2) in study_by_studien_id:
-            study = study_by_studien_id[str(variable.studie_id2)]
-        else:
-            continue
-        resource_identifier = (
-            f"{study.studien_id}-{study.titel_datenset}-{study.dstyp_id}"
-        )
-        variable_group_identifier = f"{variable.textbox5}-{resource_identifier}"
-        belongs_to: list[MergedVariableGroupIdentifier] = []
-        if (
-            variable_group_identifier
-            in synopse_variable_groups_by_identifier_in_primary_source
-        ):
-            belongs_to = [
-                synopse_variable_groups_by_identifier_in_primary_source[
-                    variable_group_identifier
-                ].stableTargetId
-            ]
-        if (
+        resource_identifiers = [
             resource_identifier
+            for resource_identifier in resource_identifiers_by_synopse_id.get(
+                symopse_id, []
+            )
+            if resource_identifier
             in synopse_extracted_resources_by_identifier_in_primary_source
-        ):
-            used_in = synopse_extracted_resources_by_identifier_in_primary_source[
+        ]
+        if not resource_identifiers:
+            continue
+        used_in = [
+            synopse_extracted_resources_by_identifier_in_primary_source[
                 resource_identifier
             ].stableTargetId
-        else:
-            continue
+            for resource_identifier in resource_identifiers
+        ]
+        belongs_to: list[MergedVariableGroupIdentifier] = [
+            synopse_variable_groups_by_identifier_in_primary_source[
+                variable_group_identifier
+            ].stableTargetId
+            for resource_identifier in resource_identifiers
+            if (
+                variable_group_identifier
+                := f"{variable.textbox5}-{resource_identifier}"
+            )
+            in synopse_variable_groups_by_identifier_in_primary_source
+        ]
 
         extracted_variables.append(
             ExtractedVariable(
@@ -191,7 +197,7 @@ def transform_synopse_variables_belonging_to_same_variable_group_to_mex_variable
                     "report-server"
                 ),
                 identifierInPrimarySource=symopse_id,
-                label=variable.textbox21 or variable.textbox24,
+                label=text_de(variable.textbox21 or variable.textbox24),
                 usedIn=used_in,
                 valueSet=sorted(
                     {level.textbox51 for level in levels if level.textbox51}
@@ -396,6 +402,8 @@ def transform_synopse_data_to_mex_resources(  # noqa: C901, PLR0912, PLR0913, PL
         keyword = [
             Text(value=word, language=TextLanguage.DE) for word in keywords_plain
         ]
+        if not keyword:
+            continue
         identifier_in_primary_source_by_study_id[study.studien_id] = (
             f"{study.studien_id}-{study.titel_datenset}-{study.dstyp_id}"
         )
@@ -407,6 +415,8 @@ def transform_synopse_data_to_mex_resources(  # noqa: C901, PLR0912, PLR0913, PL
             if study.beschreibung
             else []
         )
+        if not description:
+            continue
         end = TemporalEntity(study.feldende) if study.feldende else None
         has_legal_basis = (
             [Text(value=study.rechte, language=TextLanguage.DE)] if study.rechte else []
@@ -416,7 +426,7 @@ def transform_synopse_data_to_mex_resources(  # noqa: C901, PLR0912, PLR0913, PL
             if study.zweck_der_datenverarbeitung
             else []
         )
-        extracted_activity = extracted_activities_by_study_ids.get(study.studien_id)
+        related_activity = extracted_activities_by_study_ids.get(study.studien_id)
         modified = None
         for typ in get_args(ExtractedResource.model_fields["modified"].annotation):
             if study.datum_der_letzten_aenderung and typ is not NoneType:
@@ -447,6 +457,15 @@ def transform_synopse_data_to_mex_resources(  # noqa: C901, PLR0912, PLR0913, PL
         )
         rights = synopse_resource.rights.get_mapped_values(str(study.dstyp_id))
 
+        spatial = (
+            [
+                location_id
+                for url in study.raeumlicher_bezug.split(", ")
+                if (location_id := get_wikidata_location_id_by_qid_or_url(url))
+            ]
+            if study.raeumlicher_bezug
+            else []
+        )
         start = TemporalEntity(study.feldstart) if study.feldstart else None
 
         theme = (
@@ -483,18 +502,18 @@ def transform_synopse_data_to_mex_resources(  # noqa: C901, PLR0912, PLR0913, PL
                 populationCoverage=population_coverage,
                 provenance=provenance,
                 publisher=[extracted_organization.stableTargetId],
+                relatedActivity=(
+                    related_activity.stableTargetId if related_activity else None
+                ),
                 resourceCreationMethod=resource_creation_method,
                 resourceTypeGeneral=synopse_resource.resourceTypeGeneral.get_static_values(),
                 resourceTypeSpecific=resource_type_specific,
                 rights=rights,
-                spatial=study.raeumlicher_bezug,
+                spatial=spatial,
                 start=start,
                 theme=theme,
                 title=title_by_study_id[study.studien_id],
                 unitInCharge=unit_in_charge,
-                wasGeneratedBy=(
-                    extracted_activity.stableTargetId if extracted_activity else None
-                ),
             )
         )
     return extracted_resources
@@ -504,78 +523,34 @@ def transform_synopse_projects_to_mex_activities(
     synopse_projects: Iterable[ProjektUndStudienverwaltung],
     contributor_merged_ids_by_name: dict[str, list[MergedPersonIdentifier]],
     synopse_activity: ActivityMapping,
-    synopse_merged_organization_ids_by_query_string: dict[
-        str, MergedOrganizationIdentifier
-    ],
-) -> tuple[list[ExtractedActivity], list[ExtractedActivity]]:
+) -> list[ExtractedActivity]:
     """Transform synopse projects into MEx activities.
 
     Args:
         synopse_projects: Iterable of synopse projects
-        contact_merged_ids_by_emails: Mapping from LDAP emails to contact IDs
         contributor_merged_ids_by_name: Mapping from person names to contributor IDs
         synopse_activity: synopse activity default values
-        synopse_merged_organization_ids_by_query_string: merged organization ids by org
-                                                         name
 
     Returns:
-        tuple of non-child and child extracted activities
+        list of extracted activities
     """
-    activity_stable_target_id_by_short_name: dict[str, Identifier] = {}
-    anschlussprojekt_by_activity_stable_target_id: dict[Identifier, str] = {}
-    activities = []
-
-    # transform without setting succeeds because the activity that is referenced might
-    # not yet be transformed
-    for project in synopse_projects:
-        anschlussprojekt = (
-            project.anschlussprojekt.removesuffix("-Basiserhebung")
-            if project.anschlussprojekt == "KiGGS-Basiserhebung"
-            else project.anschlussprojekt
-        )
-        activity = transform_synopse_project_to_activity(
-            project,
-            contributor_merged_ids_by_name,
-            synopse_activity,
-            synopse_merged_organization_ids_by_query_string,
-        )
-        if not activity:
-            continue
-        if anschlussprojekt:
-            anschlussprojekt_by_activity_stable_target_id[activity.stableTargetId] = (
-                anschlussprojekt
+    return [
+        activity
+        for project in synopse_projects
+        if (
+            activity := transform_synopse_project_to_activity(
+                project,
+                contributor_merged_ids_by_name,
+                synopse_activity,
             )
-        activity_stable_target_id_by_short_name[activity.shortName[0].value] = (
-            activity.stableTargetId
         )
-        activities.append(activity)
-
-    # set succeeds
-    non_child_activities: list[ExtractedActivity] = []
-    child_activities: list[ExtractedActivity] = []
-    for activity in activities:
-        if anschlussprojekt := anschlussprojekt_by_activity_stable_target_id.get(
-            activity.stableTargetId
-        ):
-            succeeds = cast(
-                "MergedActivityIdentifier",
-                activity_stable_target_id_by_short_name[anschlussprojekt],
-            )
-            child_activities.append(
-                model_copy_validated(activity, {"succeeds": [succeeds]})
-            )
-        else:
-            non_child_activities.append(activity)
-    return non_child_activities, child_activities
+    ]
 
 
 def transform_synopse_project_to_activity(  # noqa: C901, PLR0912
     synopse_project: ProjektUndStudienverwaltung,
     contributor_merged_ids_by_name: dict[str, list[MergedPersonIdentifier]],
     synopse_activity: ActivityMapping,
-    synopse_merged_organization_ids_by_query_string: dict[
-        str, MergedOrganizationIdentifier
-    ],
 ) -> ExtractedActivity | None:
     """Transform a synopse project into a MEx activity.
 
@@ -584,8 +559,6 @@ def transform_synopse_project_to_activity(  # noqa: C901, PLR0912
         contact_merged_ids_by_emails: Mapping from LDAP emails to contact IDs
         contributor_merged_ids_by_name: Mapping from person names to contributor IDs
         synopse_activity: synopse activity default values
-        synopse_merged_organization_ids_by_query_string: merged organization ids by org
-                                                         name
 
     Returns:
         extracted activity
@@ -628,15 +601,17 @@ def transform_synopse_project_to_activity(  # noqa: C901, PLR0912
         responsible_unit = fg21_ids or []
     external_associate = []
     if synopse_project.partner_extern:
-        for org in synopse_project.partner_extern.split(", "):
-            if org in synopse_merged_organization_ids_by_query_string:
-                external_associate.append(
-                    synopse_merged_organization_ids_by_query_string[org]
-                )
+        for org_name in synopse_project.partner_extern.split(","):
+            org_name_clean = org_name.split(":")[-1].strip()
+            org_name_cleaner = org_name.split("(")[0].strip()
+            if org_id := get_wikidata_extracted_organization_id_by_name(
+                org_name_cleaner
+            ):
+                external_associate.append(org_id)
             else:
                 extracted_organization = ExtractedOrganization(
-                    officialName=org,
-                    identifierInPrimarySource=org,
+                    officialName=org_name_clean,
+                    identifierInPrimarySource=org_name_clean,
                     hadPrimarySource=get_extracted_primary_source_id_by_name(
                         "report-server"
                     ),
@@ -646,24 +621,23 @@ def transform_synopse_project_to_activity(  # noqa: C901, PLR0912
                     MergedOrganizationIdentifier(extracted_organization.stableTargetId)
                 )
 
-    if synopse_project.auftraggeber in synopse_merged_organization_ids_by_query_string:
-        funder_or_commissioner = [
-            synopse_merged_organization_ids_by_query_string[
-                synopse_project.auftraggeber
-            ]
-        ]
-    elif synopse_project.auftraggeber:
-        extracted_organization = ExtractedOrganization(
-            officialName=synopse_project.auftraggeber,
-            identifierInPrimarySource=synopse_project.auftraggeber,
-            hadPrimarySource=get_extracted_primary_source_id_by_name("report-server"),
-        )
-        load([extracted_organization])
-        funder_or_commissioner = [
-            MergedOrganizationIdentifier(extracted_organization.stableTargetId)
-        ]
-    else:
-        funder_or_commissioner = []
+    funder_or_commissioner = []
+    if synopse_project.auftraggeber:
+        org_name_clean = synopse_project.auftraggeber.split("(")[0].strip()
+        if org_id := get_wikidata_extracted_organization_id_by_name(org_name_clean):
+            funder_or_commissioner.append(org_id)
+        else:
+            extracted_organization = ExtractedOrganization(
+                officialName=synopse_project.auftraggeber,
+                identifierInPrimarySource=synopse_project.auftraggeber,
+                hadPrimarySource=get_extracted_primary_source_id_by_name(
+                    "report-server"
+                ),
+            )
+            load([extracted_organization])
+            funder_or_commissioner.append(
+                MergedOrganizationIdentifier(extracted_organization.stableTargetId)
+            )
     involved_person = []
     if synopse_project.beitragende:
         involved_person = (
@@ -675,7 +649,7 @@ def transform_synopse_project_to_activity(  # noqa: C901, PLR0912
     )
 
     return ExtractedActivity(
-        abstract=synopse_project.beschreibung_studie,
+        abstract=text_de(synopse_project.beschreibung_studie),
         activityType=synopse_activity.activityType.get_static_values(),
         contact=contact,
         documentation=documentation,
@@ -698,5 +672,5 @@ def transform_synopse_project_to_activity(  # noqa: C901, PLR0912
             else None
         ),
         theme=theme,
-        title=synopse_project.projekt_studientitel or synopse_project.studie,
+        title=text_de(synopse_project.projekt_studientitel or synopse_project.studie),
     )

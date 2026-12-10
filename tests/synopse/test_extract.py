@@ -73,6 +73,8 @@ def test_extract_projects() -> None:
         "studien_art_typ": "Monitoring-Studie",
         "projekt_studientitel": "Mit der BBCCDD-Basiserhebung hat das Robert Koch-Institut umfassende Daten zur Gesundheit der in Deutschland lebenden Lorems gesammelt. Das Studienprogramm umfasste neben Befragungen auch Ipsumalysen.",
         "beschreibung_studie": "fg@example.com",
+        "partner_intern": "CHLD, FG99",
+        "auftraggeber": "Bundesministerium für Gesundheit (BMG)",
     }
     projects = extract_projects()
     assert len(projects) == 4
@@ -98,7 +100,7 @@ def test_extract_synopse_contact(
     actor = extract_synopse_contact(synopse_access_platform)
 
     assert actor == {
-        "contactc@rki.de": contact_point.stableTargetId,
+        "pu@example.com": contact_point.stableTargetId,
     }
 
 

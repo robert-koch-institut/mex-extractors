@@ -23,7 +23,10 @@ from mex.common.types import (
     Text,
     Validation,
 )
+from mex.common.wikidata.extract import get_wikidata_location
+from mex.common.wikidata.models import WikidataLocation
 from mex.common.wikidata.transform import (
+    transform_wikidata_location_to_extracted_location,
     transform_wikidata_organization_to_extracted_organization,
 )
 from mex.extractors.ldap.helpers import (
@@ -105,6 +108,7 @@ def isolate_caches() -> None:
     get_wikidata_extracted_organization_id_by_name.cache_clear()
     get_wikidata_organization_mapping.cache_clear()
     get_wikidata_location_id_by_qid_or_url.cache_clear()
+    get_wikidata_location.cache_clear()
 
 
 @pytest.fixture
@@ -126,6 +130,19 @@ def wikidata_extracted_organization(
     )
     assert extracted_organization
     return extracted_organization
+
+
+@pytest.fixture
+def wikidata_extracted_location(
+    wikidata_location_raw: dict[str, Any],
+) -> ExtractedLocation:
+    """Return the extracted location for the mocked wikidata location (Germany)."""
+    extracted_location = transform_wikidata_location_to_extracted_location(
+        WikidataLocation.model_validate(wikidata_location_raw),
+        get_extracted_primary_source_id_by_name("wikidata"),
+    )
+    assert extracted_location
+    return extracted_location
 
 
 @pytest.fixture

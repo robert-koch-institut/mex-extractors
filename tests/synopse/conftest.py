@@ -14,7 +14,6 @@ from mex.common.types import (
     AccessRestriction,
     Identifier,
     Link,
-    MergedOrganizationIdentifier,
     TemporalEntity,
     Text,
     TextLanguage,
@@ -93,7 +92,13 @@ def synopse_study_overviews() -> list[Datensatzuebersicht]:
             studien_id="12345",
             dstyp_id=17,
             titel_datenset="set1",
-            synopse_id="synopse1",
+            synopse_id="1",
+        ),
+        Datensatzuebersicht(
+            studien_id="12345",
+            dstyp_id=17,
+            titel_datenset="set1",
+            synopse_id="2",
         ),
         Datensatzuebersicht(
             studien_id="studie1",
@@ -120,6 +125,8 @@ def synopse_resources() -> list[ExtractedResource]:
             hadPrimarySource=Identifier.generate(),
             accessRestriction=AccessRestriction["OPEN"],
             contact=[Identifier.generate()],
+            description="Beschreibung",
+            keyword="Schlagwort",
             resourceCreationMethod="https://mex.rki.de/item/resource-creation-method-2",
             unitInCharge=[Identifier.generate()],
             theme="https://mex.rki.de/item/theme-36",
@@ -130,6 +137,8 @@ def synopse_resources() -> list[ExtractedResource]:
             hadPrimarySource=Identifier.generate(),
             accessRestriction=AccessRestriction["OPEN"],
             contact=[Identifier.generate()],
+            description="Beschreibung",
+            keyword="Schlagwort",
             resourceCreationMethod="https://mex.rki.de/item/resource-creation-method-2",
             unitInCharge=[Identifier.generate()],
             theme="https://mex.rki.de/item/theme-36",
@@ -140,6 +149,8 @@ def synopse_resources() -> list[ExtractedResource]:
             hadPrimarySource=Identifier.generate(),
             accessRestriction=AccessRestriction["OPEN"],
             contact=[Identifier.generate()],
+            description="Beschreibung",
+            keyword="Schlagwort",
             resourceCreationMethod="https://mex.rki.de/item/resource-creation-method-2",
             unitInCharge=[Identifier.generate()],
             theme="https://mex.rki.de/item/theme-36",
@@ -286,15 +297,6 @@ def synopse_study(
 
 
 @pytest.fixture
-def synopse_merged_organization_ids_by_query_string() -> dict[
-    str, MergedOrganizationIdentifier
-]:
-    """Return merged organizations id by org name."""
-    organization_id = MergedOrganizationIdentifier.generate(seed=44)
-    return {"Test-Institute": organization_id}
-
-
-@pytest.fixture
 def synopse_projects() -> list[ProjektUndStudienverwaltung]:
     """Return a list of Synopse Projects."""
     return [
@@ -313,7 +315,7 @@ def synopse_projects() -> list[ProjektUndStudienverwaltung]:
 - Labor""",
             projektende="2000",
             studien_id="12345",
-            studien_art_typ="Monitoring-studie",
+            studien_art_typ="Monitoring-Studie",
             verantwortliche_oe="C1",
             partner_intern="fg99, C1",
         ),
@@ -399,7 +401,7 @@ def extracted_variable_groups(
 def synopse_activity(settings: ExtractorsSettings) -> ActivityMapping:
     """Return a mapping model with activity default values."""
     return ActivityMapping.model_validate(
-        load_yaml(f"{settings.synopse.mapping_path}/activity_mock.yaml")
+        load_yaml(f"{settings.synopse.mapping_path}/activity.yaml")
     )
 
 
@@ -407,5 +409,5 @@ def synopse_activity(settings: ExtractorsSettings) -> ActivityMapping:
 def synopse_resource(settings: ExtractorsSettings) -> ResourceMapping:
     """Return a mapping model with resource default values."""
     return ResourceMapping.model_validate(
-        load_yaml(f"{settings.synopse.mapping_path}/resource_mock.yaml")
+        load_yaml(f"{settings.synopse.mapping_path}/resource.yaml")
     )

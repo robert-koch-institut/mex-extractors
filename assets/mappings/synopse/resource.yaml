@@ -1,157 +1,328 @@
-# yaml-language-server: $schema=../../../../mex-assets/mappings/__schema__/ResourceMapping.json
-
 accessPlatform:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: DStypID
+    locationInPrimarySource: metadaten_zu_datensaetzen.csv
     examplesInPrimarySource:
+      - '17'
+      - '74'
     mappingRules:
       - forValues:
-        - "17"
-        rule:
+          - '74'
+        rule: Assign stableTargetId of access platform item described by synopse
+          access-platform mapping
 accessRestriction:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: Zugangsbeschraenkung
+    locationInPrimarySource: metadaten_zu_datensaetzen.csv
+    examplesInPrimarySource:
+      - 'protected:kann beantragt werden unter: https://www.example.org/DE/Content/Lorem/FGS/FGS_exam.html,
+        info@rki.de'
+      - 'protected: kann im Rahmen der erweiterten Datennutzung beantragt werden'
     mappingRules:
       - forValues:
-          - "protected"
+          - protected
+          - sensitive
+        setValues: https://mex.rki.de/item/access-restriction-1
+        rule: Set value as indicated for values with prefixes as described in forValues
+          as values in the primary source may contain additional text to the given
+          prefix.
+      - forValues:
+          - open
         setValues: https://mex.rki.de/item/access-restriction-2
 contact:
-  - mappingRules:
+  - fieldInPrimarySource: DStypID
+    locationInPrimarySource: metadaten_zu_datensaetzen.csv
+    mappingRules:
       - forValues:
-          - contactc@rki.de
-      - rule:
+          - FG99
+        rule: Get ContactPoint item with email "contactC@rki.de" and assign its
+          stableTargetId as value.
+  - fieldInPrimarySource: VerantwortlicheOE
+    locationInPrimarySource: projekt_und_studienverwaltung.csv
+    mappingRules:
+      - rule: Use the field 'StudienID' to identify the correct study in
+          'projekt_und_studienverwaltung.csv'. Then use the value of field
+          'Verantwortliche OE' given in projekt_und_studienverwaltung.csv. Use value to
+          match with either ldap or identifier in
+          /raw-data/organigram/organizational-units.json.
+      - forValues:
+        rule: Do not extract item.
 contributingUnit:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: Partner_intern
+    locationInPrimarySource: projekt_und_studienverwaltung.csv
+    examplesInPrimarySource:
+      - FG99
+      - FG99, FG99, FG99
+      - FG99, Abt. 9
     mappingRules:
-      - rule:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
-    mappingRules:
-      - rule:
+      - rule: Use the field 'StudienID' to identify the correct study in
+          'projekt_und_studienverwaltung.csv'. Then use the field 'Partner_intern' given
+          in projekt_und_studienverwaltung.csv. Use value to match with identifier in
+          /raw-data/organigram/organizational-units.json. If match fails, leave field
+          empty.
 contributor:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: Beitragende
+    locationInPrimarySource: projekt_und_studienverwaltung.csv
+    examplesInPrimarySource:
+      - Jane Doe
+      - Dr. Jane Doe
     mappingRules:
-      - rule:
-end:
-  - mappingRules:
-      - rule:
+      - rule: Use the field 'StudienID' to identify the correct study in
+          'projekt_und_studienverwaltung.csv'. Then use the field 'Beitragende' in
+          'projekt_und_studienverwaltung.csv'. Use value to match using ldap extractor.
+          If match fails, leave field empty.
 description:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: Beschreibung
+    locationInPrimarySource: metadaten_zu_datensaetzen.csv
+    examplesInPrimarySource:
+      - Culpa sunt eiusmod dolor enim cupidatat
+      - Commodo do ipsum nostrud culpa,
     mappingRules:
-      - rule:
-documentation:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+      - rule: Extract original value as value for text object. Assign 'de' as default
+          for language property of the text object.
+end:
+  - fieldInPrimarySource: Feldende
+    locationInPrimarySource: metadaten_zu_datensaetzen.csv
+    examplesInPrimarySource:
+      - 2011-11
+      - 2022-05
     mappingRules:
-      - rule:
+      - rule: Extract value and transform to a date with the precision 'month'
+          (YYYY-MM).
 hasLegalBasis:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: Rechte
+    locationInPrimarySource: metadaten_zu_datensaetzen.csv
+    examplesInPrimarySource:
+      - Einwilligungserklärung
     mappingRules:
-      - rule:
-hasPersonalData:
+      - rule: Extract original value as value for text object. Assign 'de' as default
+          for language property of the text object.
+hasPurpose:
   - mappingRules:
-      - setValues: https://mex.rki.de/item/personal-data-1
+      - setValues:
+          - https://mex.rki.de/item/purpose-4
+          - https://mex.rki.de/item/purpose-32
 hadPrimarySource:
   - mappingRules:
-      - rule:
+      - rule: Assign stableTargetId of primary source with identifier 'report-server' in
+          /raw-data/primary-sources/primary-sources.json.
+hasPurposeDescription:
+  - fieldInPrimarySource: Zweck der Datenverarbeitung
+    locationInPrimarySource: metadaten_zu-datensaetzen.csv
+    examplesInPrimarySource:
+      - Die Daten wurden im Rahmen des Gesundheitsmonitorings am RKI systematisch
+        erhoben.
+    mappingRules:
+      - rule: Extract original value as value for text object. Assign 'de' as language
+          for text object.
 healthCategory:
   - mappingRules:
       - setValues:
+          - https://mex.rki.de/item/health-category-4
 identifierInPrimarySource:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: StudienID + Titel_Datenset + DStypID
+    locationInPrimarySource: metadaten_zu_datensaetzen.csv
+    examplesInPrimarySource:
+      - 1120031-IiPPS_QS-17
+      - 1120091-IiPPS1-74
+      - 1120141-IiPPS_Kohorte-17
+      - 2220082-GEDA2009-74
     mappingRules:
-      - rule:
+      - rule: Join the values given in each field using '-' as separator, e.g.
+          '1120091-15'.
 keyword:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: SchlagworteThemen
+    locationInPrimarySource: metadaten_zu_datensaetzen.csv
+    examplesInPrimarySource:
+      - Alter und Geschlecht, Psychische Krankh./Auffälligkeiten
     mappingRules:
-      - rule:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
-    mappingRules:
-      - rule:
+      - rule: Extract each text separated by comma ',' as separate value. Assign 'de' as
+          default language of the text object.
+        exampleOutputs:
+          - value: Alter und Geschlecht
+          - value: Psychische Krankh./Auffälligkeiten
 language:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/language-1 # German
-publication:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+          - https://mex.rki.de/item/language-27
+maxTypicalAge:
+  - fieldInPrimarySource: TypischesAlterMax
+    locationInPrimarySource: metadaten_zu_datensaetzen.csv
+    examplesInPrimarySource:
+      - '18'
+      - '99'
     mappingRules:
-      - rule:
-    comment:
+      - rule: Extract original value. If value does not validate, don't extract the
+          value. Still extract the item.
+minTypicalAge:
+  - fieldInPrimarySource: TypischesAlterMin
+    locationInPrimarySource: metadaten_zu_datensaetzen.csv
+    examplesInPrimarySource:
+      - '15'
+      - '18'
+    mappingRules:
+      - rule: Extract original value. If value does not validate, don't extract the
+          value. Still extract the item.
+modified:
+  - fieldInPrimarySource: DatumDerLetztenAenderung
+    locationInPrimarySource: metadaten_zu_datensaetzen.csv
+    examplesInPrimarySource:
+      - '2023'
+    mappingRules:
+      - rule: Extract original value. If value does not validate, don't extract the
+          value. Still extract the item.
+populationCoverage:
+  - fieldInPrimarySource: Bevoelkerungsabdeckung
+    locationInPrimarySource: metadaten_zu_datensaetzen.csv
+    examplesInPrimarySource:
+      - erwachsene Bevölkerung mit ausgewählten Staatsangehörigkeiten (italienisch,
+        kroatisch, polnisch, syrisch, türkisch)
+    mappingRules:
+      - rule: Extract original value as value of text object. Assign 'de' as language.
+provenance:
+  - fieldInPrimarySource: HerkunftDerDaten
+    locationInPrimarySource: metadaten_zu_datensaetzen.csv
+    examplesInPrimarySource:
+      - Lorem exercitation dolore ex sit ex non; 18-79 Lorems; Eu qui ullamco et nisi et
+        (Elit fugiat sint commodo est et ullamco eiusmod amet)
+      - Excepteur in magna dolor cillum.
+    mappingRules:
+      - rule: Extract original value as value of text object. Assign 'de' as language.
 publisher:
   - mappingRules:
       - forValues:
           - Robert Koch-Institut
-      - rule:
+        rule: Use value to find the organization item with official name as given in the
+          value. Assign the stableTargetId of the item.
 relatedActivity:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: StudienID
+    locationInPrimarySource: metadaten_zu_datensaetzen.csv
+    examplesInPrimarySource:
+      - '1120031'
+      - '1120091'
     mappingRules:
-      - rule:
+      - rule: Use 'StudienID' in 'variablenuebersicht.csv' to identify the study. Match
+          with 'identifierInPrimarySource' from the respective activity.
 resourceCreationMethod:
+  - fieldInPrimarySource: StudienArtTyp
+    locationInPrimarySource: projekt-und-studienverwaltung.csv
     mappingRules:
-    - forValues:
-          - Monitoring-studie
-      setValues:
-          - https://mex.rki.de/item/resource-creation-method-2
+      - rule: Use value in column 'StudienID' to match the resource to its corresponding
+          study. Use value in column StudienArtTyp to extract and transform according to
+          rules laid out in forValues & setValues.
+      - forValues:
+          - ''
+          - Ad-on-Studie
+          - Add-on Studie
+          - Ad-hoc Studie
+          - Ad-hoc-Studie
+        setValues:
+          - https://mex.rki.de/item/resource-creation-method-8
+      - forValues:
+          - Monitoring-Studie
+        setValues:
+          - https://mex.rki.de/item/resource-creation-method-1
+      - forValues:
+          - Panel
+        setValues:
+          - https://mex.rki.de/item/resource-creation-method-22
 resourceTypeGeneral:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/resource-type-general-13 # Data collection
+          - https://mex.rki.de/item/resource-type-general-13
 resourceTypeSpecific:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: StudienArtTyp
+    locationInPrimarySource: projekt_und_studienverwaltung.csv
     mappingRules:
-      - rule:
+      - rule: Use the field 'StudienID' to identify the correct study in
+          'projekt_und_studienverwaltung.csv'. Then look in the field 'StudienArtTyp'.
+          Extract value as value of text object. Assign 'de' as language.
 rights:
-  - mappingRules:
+  - fieldInPrimarySource: DStypID
+    mappingRules:
       - forValues:
-          - "17"
+          - '17'
         setValues:
           - language: de
-            value:
-              Lorem
+            value: suchen viel gern schlafen schnell wie werfen noch kommen nimmt freuen
+              tief Erde Minute Bein Platz Mama zu oder zu Name später Auge beißen ihm
+              Zeit richtig weiter offen Ball schicken also Pferd endlich endlich Bruder
+              für endlich klein sofort Wetter Tag müssen gern allein suchen wissen
+              nächste glauben Junge nach Straße fehlen Minutenmir aus Stadt zusammen
+              Monate Seite rechnen Geld verstehen Weg Essen nämlich zum ein man Mama man
+              einige später Sache baden so leicht schwer sieben natürlich kochen zum
+              weit andere Tier machen Leben merken sollen richtig setzen wird halbe sie
+              Musik Tag müssen rechnen Frau Freude Bein schwimmen dauern Wohnung Baum
+              weiß dumm Geschenk tun Bett Eltern Katze Wort Mensch unser Frage warm Ball
+              Monat dich jeder Haare nun sehen
       - forValues:
-          - "74"
+          - '74'
         setValues:
           - language: de
-            value:
-              Ipsum
-spatial:
-  - mappingRules:
-      - setValues:
-          - language: de
-            value: Deutschland
+            value: jung ganz sind Zug Ding bauen Papa krank gut heute Beispiel erzählen
+              halbe rufen Schiff Rad nie Freude sehen Essen Eltern dein laut hinter
+              nämlich jetzt Monat Frage doch fallen Schüler verkaufen glauben hoch ohne
+              Ende Teller Spaß zehn ohne Winter in wirklich doch sehen lachen oft Schuh
+              Opa gestern auch antworten Mensch nie Eltern Polizei kam Geld Spaß Woche
+              zeigen Milch Geschenk stehen hören Wald hart fangen Wetter gelb Weg Katze
+              nass heute ziehen Pferd heute denn ohne turnen Fußball Spaß so fest Himmel
+              traurig schwimmen bis Kopf schreiben Abend groß bis vergessen wird Fuß
+              Lehrer Mama tun neun wenn hinein den Arzt Vogel Woche Leute nass Herz
+              endlich plötzlich kein dafür schaffen finden gehen bald Lehrer Straße
+              sehen essen Hand Meer ging Winter Fußball Nase zu Brot schlagen
 start:
-  - mappingRules:
-      - rule:
+  - fieldInPrimarySource: Feldstart
+    locationInPrimarySource: metadaten_zu_datensaetzen.csv
+    examplesInPrimarySource:
+      - 2011-11
+      - 2022-05
+    mappingRules:
+      - rule: Extract value and transform to a date with the precision 'month'
+          (YYYY-MM).
+spatial:
+  - fieldInPrimarySource: RaeumlicherBezug
+    locationInPrimarySource: metadaten_zu_datensaetzen.csv
+    examplesInPrimarySource:
+      - http://www.wikidata.org/entity/Q183
+      - http://www.wikidata.org/entity/Q522430, http://www.wikidata.org/entity/Q547357,
+        http://www.wikidata.org/entity/Q64, http://www.wikidata.org/entity/Q7027
+      - Ullamco non mollit irure amet irure fugiat exercitation.
+    mappingRules:
+      - rule: Use value to match with 'identifierInPrimarySource' of location item using
+          the location extractor. Assign stableTargetId of the respective location item.
+          If the value does not match, skip extraction of the field.
 theme:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: StudienID
+    locationInPrimarySource: projekt_und_studienverwaltung.csv
     mappingRules:
       - forValues:
-          - "7202001"
-          - "7202002"
-          - "7202003"
-          - "7202004"
+          - '7202001'
+          - '7202002'
+          - '7202003'
+          - '7202004'
         setValues:
-          - https://mex.rki.de/item/theme-36 # Non-Communicable Diseases and Health Surveillance
-      - rule:
+          - https://mex.rki.de/item/theme-36
+      - rule: For all other StudienID set value as mentioned below in "setValues".
         setValues:
-          - https://mex.rki.de/item/theme-11 # Infectious Diseases and Epidemiology
+          - https://mex.rki.de/item/theme-36
 title:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: Titel_Datenset
+    locationInPrimarySource: metadaten_zu_datensaetzen.csv
+    examplesInPrimarySource:
+      - IiPPS_QS
+      - IiPPS1
+      - IPSM99
     mappingRules:
-      - rule:
-unitInCharge:
-  - mappingRules:
+      - rule: Assign 'de' as default for the language property of the text object.
       - forValues:
-          - C1
-      - rule:
+          - ''
+        rule: Do not extract item.
+unitInCharge:
+  - fieldInPrimarySource: VerantwortlicheOE
+    locationInPrimarySource: projekt_und_studienverwaltung.csv
+    mappingRules:
+      - rule: Use the field 'StudienID' to identify the correct study in
+          'projekt_und_studienverwaltung.csv'. Then use the field 'VerantwortlicheOE'
+          given in projekt_und_studienverwaltung.csv. Use value to match with identifier
+          in /raw-data/organigram/organizational-units.json.
+      - forValues:
+          - PRNT
+        rule: Do not extract item.
