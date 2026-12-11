@@ -1,121 +1,177 @@
-# yaml-language-server: $schema=../../__schema__/ResourceMapping.json
-
 accessRestriction:
-- mappingRules:
-  - setValues: https://mex.rki.de/item/access-restriction-2
+  - mappingRules:
+      - setValues: https://mex.rki.de/item/access-restriction-1
 accrualPeriodicity:
-- mappingRules:
-  - setValues:
+  - mappingRules:
+      - setValues: https://mex.rki.de/item/frequency-17
 alternativeTitle:
-- mappingRules:
-  - setValues:
-    - value: KVIS
-      language: de
+  - mappingRules:
+      - setValues:
+          - value: wie Geld
+            language: de
 contact:
-- mappingRules:
-  - forValues:
-    - contactc@rki.de
+  - mappingRules:
+      - forValues:
+          - fg@example.com
+        rule: Use value to match with ldap connector.
 contributingUnit:
-- mappingRules:
-  - forValues:
-    - C1
+  - mappingRules:
+      - forValues:
+          - fg99
+        rule: Use value to match with identifier in organigram connector.
 contributor:
-- mappingRules:
-  - forValues:
-    - FelicitasJ@rki.de
-    - FictitiousF@rki.de
+  - mappingRules:
+      - forValues:
+          - fictitiousf@rki.de
+          - resolvedr@rki.de
+        rule: Match value with ldap connector.
 description:
-- mappingRules:
-  - setValues:
-    - value: "Wörter"
-      language: de
+  - mappingRules:
+      - setValues:
+          - value: unser halbe neun danach Kopf Fisch zehn dumm suchen viel gern
+              schlafen schnell wie werfen noch kommen nimmt freuen tief Erde Minute Bein
+              Platz Mama zu oder zu Name später Auge beißen ihm Zeit richtig weiter
+              offen Ball schicken also Pferd endlich endlich Bruder für endlich klein
+              sofort Wetter Tag müssen gern allein suchen wissen nächste glauben Junge
+              nach Straße fehlen Minutenmir aus Stadt zusammen Monate Seite rechnen Geld
+              verstehen Weg Essen nämlich zum ein man Mama man einige später Sache baden
+              so leicht schwer sieben natürlich kochen
+            language: de
+          - value: zum weit andere Tier machen Leben merken sollen richtig setzen wird
+              halbe sie Musik Tag müssen rechnen Frau Freude Bein schwimmen dauern
+              Wohnung Baum weiß dumm Geschenk tun Bett Eltern Katze Wort Mensch unser
+              Frage warm Ball Monat dich jeder Haare nun sehen warum wenig wir auf jung
+              ganz sind Zug Ding bauen Papa krank gut heute Beispiel erzählen halbe
+              rufen Schiff Rad nie Freude sehen Essen Eltern dein laut hinter nämlich
+              jetzt Monat Frage doch fallen Schüler verkaufen
+            language: de
 documentation:
-- mappingRules:
-  - setValues:
-    - language: de
-      title: a
-      url: http://www.a.b
-    - language: de
-      title: c
-      url: http://www.c.d
+  - mappingRules:
+      - setValues:
+          - language: de
+            title: Schuh Opa gestern
+            url: https://www.noble.org/
+          - language: de
+            title: Geschenk stehen hören Wald hart
+            url: http://www.greene.net/
 externalPartner:
-- mappingRules:
-  - forValues:
-    - RKI
+  - mappingRules:
+      - forValues:
+          - Robert Koch-Institut
+        rule: Use value to match with wikidata connector.
 geopoliticalResolution:
   - mappingRules:
-    - setValues:
-      - https://mex.rki.de/item/geopolitical-resolution-4 # Landkreis
+      - setValues:
+          - https://mex.rki.de/item/geopolitical-resolution-7
 hadPrimarySource:
-- mappingRules:
-  - rule: 'kvis'
+  - mappingRules:
+      - rule: Assign stableTargetId of primary source with identifier 'kvis' in
+          /raw-data/primary-sources/primary-sources.json.
 hasCodingSystem:
-- mappingRules:
-  - setValues:
-        - https://mex.rki.de/item/coding-system-1
+  - mappingRules:
+      - setValues:
+          - https://mex.rki.de/item/coding-system-18
 hasLegalBasis:
-- mappingRules:
-  - setValues:
+  - mappingRules:
+      - setValues:
+          - language: de
+            title: vergessen wird
+            url: https://www.tasche.com/
 hasPurposeDescription:
-- mappingRules:
-  - setValues:
+  - mappingRules:
+      - setValues:
+          - value: Lehrer Mama tun neun wenn hinein den Arzt Vogel Woche Leute nass Herz
+              endlich plötzlich
+            language: de
+hasPurpose:
+  - mappingRules:
+      - setValues:
+          - https://mex.rki.de/item/purpose-11
+          - https://mex.rki.de/item/purpose-32
+          - https://mex.rki.de/item/purpose-13
+          - https://mex.rki.de/item/purpose-2
+          - https://mex.rki.de/item/purpose-1
 healthCategory:
   - mappingRules:
       - setValues:
-        - https://mex.rki.de/item/health-category-1
+          - https://mex.rki.de/item/health-category-7
 identifierInPrimarySource:
-- mappingRules:
-  - setValues: kvis_resource
+  - mappingRules:
+      - setValues: D4/x9/zz.final1
 keyword:
-- mappingRules:
-  - setValues:
-    - value: Schlüsselwort
-      language: de
+  - mappingRules:
+      - setValues:
+          - value: Leute springen
+            language: de
+          - value: nennen scheinen
+            language: de
+          - value: Rad Auge
+            language: de
+          - value: Polizei Mutter leise Geburtstag
+            language: de
 language:
-- mappingRules:
-  - setValues:
-    - https://mex.rki.de/item/language-1
+  - mappingRules:
+      - setValues:
+          - https://mex.rki.de/item/language-5
 method:
-- mappingRules:
-  - setValues:
+  - mappingRules:
+      - setValues:
+          - value: können zurück Bild werfen
+            language: de
+          - value: Wald reiten sicher oben legen
+            language: de
 populationCoverage:
-- mappingRules:
-  - setValues:
+  - mappingRules:
+      - setValues:
+          - value: sie sein am durch Straße Eltern dort fest Sohn
+            language: de
+          - value: Familie reich auf schön packen Tante
+            language: de
 provenance:
-- mappingRules:
-  - setValues:
+  - mappingRules:
+      - setValues:
+          - value: krank Schüler Tier ich schenken Geld sollen gern andere schnell jeder
+              halbe Stunde Opa Brot Stein drei Bild sehen als wenig gegen Opa ruhig
+              Vogel
+            language: de
 publisher:
-- mappingRules:
-  - forValues:
-    - Robert Koch-Institut
-    rule: Match value with wikidata connector.
+  - mappingRules:
+      - forValues:
+          - Robert Koch-Institut
+        rule: Match value with wikidata connector.
 resourceCreationMethod:
-- mappingRules:
-  - setValues:
-    - https://mex.rki.de/item/resource-creation-method-3
+  - mappingRules:
+      - setValues:
+          - https://mex.rki.de/item/resource-creation-method-21
 resourceTypeGeneral:
-- mappingRules:
-  - setValues:
+  - mappingRules:
+      - setValues:
+          - https://mex.rki.de/item/resource-type-general-16
 resourceTypeSpecific:
-- mappingRules:
-  - setValues:
+  - mappingRules:
+      - setValues:
+          - value: Name neun Finger
+            language: de
 spatial:
-- mappingRules:
-  - forValues:
-    - "http://www.wikidata.org/entity/Q183" # Deutschland
+  - mappingRules:
+      - forValues:
+          - http://www.wikidata.org/entity/Q183
+        rule: Use value to match with 'identifierInPrimarySource' of location item using
+          the location extractor. Assign stableTargetId of the respective location item.
 start:
-- mappingRules:
-  - setValues: "1999"
+  - mappingRules:
+      - setValues: '2010'
 theme:
-- mappingRules:
-  - setValues:
-    - https://mex.rki.de/item/theme-11
+  - mappingRules:
+      - setValues:
+          - https://mex.rki.de/item/theme-23
 title:
-- mappingRules:
-  - setValues:
-    - value: Titel
-      language: de
+  - mappingRules:
+      - setValues:
+          - value: lange sitzen Ende bekommen
+            language: de
 unitInCharge:
-- mappingRules:
-  - forValues:
-    - fg99
+  - mappingRules:
+      - forValues:
+          - c1
+        rule: Use value to match with organigramm connector.
