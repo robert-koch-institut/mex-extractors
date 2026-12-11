@@ -962,7 +962,7 @@ wheels = [
 [[package]]
 name = "mex-common"
 version = "4.0.0"
-source = { git = "https://github.com/robert-koch-institut/mex-common.git?rev=refs%2Fpull%2F930%2Fhead#b31bbd68a4e9cfdb1139da9e7b03db5a18897f88" }
+source = { git = "https://github.com/robert-koch-institut/mex-common.git?rev=refs%2Fpull%2F941%2Fhead#2c00a6df45824286328a5a7a016e6efda613271d" }
 dependencies = [
     { name = "backoff" },
     { name = "click" },
@@ -1039,7 +1039,7 @@ requires-dist = [
     { name = "defusedxml", specifier = ">=0.7,<1" },
     { name = "jinja2", specifier = ">=3,<4" },
     { name = "mex-artificial", specifier = ">=3,<4" },
-    { name = "mex-common", git = "https://github.com/robert-koch-institut/mex-common.git?rev=refs%2Fpull%2F930%2Fhead" },
+    { name = "mex-common", git = "https://github.com/robert-koch-institut/mex-common.git?rev=refs%2Fpull%2F941%2Fhead" },
     { name = "mex-model", specifier = ">=5.3,<5.4" },
     { name = "networkx", specifier = ">=3,<4" },
     { name = "numpy", specifier = ">=2,<3" },

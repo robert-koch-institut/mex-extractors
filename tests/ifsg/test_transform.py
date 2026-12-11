@@ -21,7 +21,6 @@ from mex.extractors.primary_source.helpers import (
 if TYPE_CHECKING:
     from mex.common.models import (
         ExtractedOrganization,
-        ExtractedOrganizationalUnit,
         ExtractedResource,
         ExtractedVariableGroup,
         ResourceMapping,
@@ -42,58 +41,67 @@ if TYPE_CHECKING:
 @pytest.mark.usefixtures("mocked_wikidata")
 def test_transform_resource_parent_to_mex_resource(
     resource_parent: ResourceMapping,
-    mocked_units_by_identifier_in_primary_source: dict[
-        str, ExtractedOrganizationalUnit
-    ],
 ) -> None:
     extracted_resource = transform_resource_parent_to_mex_resource(resource_parent)
     expected = {
-        "identifier": "dOJvdpBF6MzHwksxQzSvKA",
-        "hadPrimarySource": str(get_extracted_primary_source_id_by_name("ifsg")),
-        "identifierInPrimarySource": "ifsg-parent",
-        "stableTargetId": "hx19mZMrxa85VBJzDZRmqA",
-        "accessRestriction": "https://mex.rki.de/item/access-restriction-2",
-        "accrualPeriodicity": "https://mex.rki.de/item/frequency-15",
-        "alternativeTitle": [{"value": "IfSG Meldedaten", "language": TextLanguage.DE}],
-        "contact": [
-            mocked_units_by_identifier_in_primary_source["fg99"].stableTargetId
-        ],
+        "hadPrimarySource": "SSgZx0Ae3fmiWIGB8ZhYu",
+        "identifierInPrimarySource": "item-960",
+        "accessRestriction": "https://mex.rki.de/item/access-restriction-1",
+        "accrualPeriodicity": "https://mex.rki.de/item/frequency-17",
+        "hasPersonalData": "https://mex.rki.de/item/personal-data-1",
+        "contact": ["cjna2jitPngp6yIV63cdi9"],
         "description": [
-            {"value": "Das Infektionsschutzgesetz", "language": TextLanguage.DE}
+            {
+                "value": "weit beim Leute Schuh schauen Haare Wasser hören hören Teller sieben Tante gerade Sache alt unser halbe neun danach Kopf Fisch zehn dumm suchen viel gern schlafen schnell wie werfen noch kommen nimmt freuen tief Erde Minute Bein Platz Mama zu oder zu Name später Auge beißen ihm Zeit richtig weiter offen Ball schicken also Pferd endlich endlich Bruder für endlich klein sofort Wetter Tag müssen gern allein suchen wissen nächste glauben Junge nach Straße fehlen Minutenmir aus Stadt zusammen Monate Seite rechnen Geld verstehen Weg Essen nämlich zum ein man Mama man einige später Sache baden so leicht schwer sieben natürlich kochen zum weit andere Tier machen Leben merken sollen richtig setzen wird halbe sie Musik Tag müssen rechnen Frau Freude Bein schwimmen dauern Wohnung Baum weiß dumm Geschenk tun Bett Eltern Katze Wort Mensch unser Frage warm Ball Monat dich jeder Haare nun sehen warum wenig wir auf jung ganz sind Zug Ding bauen Papa krank gut heute Beispiel erzählen halbe rufen Schiff Rad nie Freude sehen Essen Eltern dein laut hinter nämlich jetzt Monat Frage doch fallen Schüler verkaufen glauben hoch ohne Ende Teller Spaß zehn ohne Winter in wirklich doch sehen lachen oft Schuh Opa gestern auch antworten Mensch nie Eltern Polizei kam Geld Spaß Woche zeigen Milch Geschenk stehen hören Wald hart fangen Wetter gelb Weg Katze nass heute ziehen Pferd heute denn ohne turnen Fußball Spaß so fest Himmel traurig schwimmen bis Kopf schreiben Abend groß bis vergessen wird Fuß Lehrer Mama tun neun wenn hinein den Arzt Vogel Woche Leute nass Herz endlich plötzlich kein dafür schaffen finden gehen bald Lehrer Straße sehen essen Hand Meer ging Winter Fußball Nase zu Brot schlagen vier schenken wollen die Leute springen nennen scheinen Rad Auge Polizei Mutter leise Geburtstag also dich deshalb können zurück Bild werfen Wald reiten sicher oben legen wir kommen sie sein am durch Straße Eltern dort fest Sohn Familie reich auf schön packen Tante Katze krank Schüler Tier ich schenken Geld sollen gern andere schnell jeder halbe Stunde Opa Brot Stein drei Bild sehen als wenig gegen Opa ruhig Vogel Ende dir schlimm endlich",
+                "language": "de",
+            }
+        ],
+        "keyword": [
+            {"value": "Baum Mensch Minutenmir", "language": "de"},
+            {"value": "wird dafür verlieren", "language": "de"},
+        ],
+        "resourceCreationMethod": [
+            "https://mex.rki.de/item/resource-creation-method-23"
+        ],
+        "theme": ["https://mex.rki.de/item/theme-24"],
+        "title": [
+            {
+                "value": "glücklich Beispiel heraus oder etwas dort Uhr",
+                "language": "de",
+            },
+            {
+                "value": "plan understand marriage exist summer now suffer",
+                "language": "en",
+            },
+        ],
+        "unitInCharge": ["cjna2jitPngp6yIV63cdi9"],
+        "alternativeTitle": [
+            {"value": "wie Geld hinter", "language": "de"},
+            {"value": "same democratic sort realize treat", "language": "en"},
         ],
         "hasLegalBasis": [
             {
-                "language": TextLanguage.DE,
-                "value": "Infektionsschutzgesetz (IfSG)",
+                "language": "de",
+                "title": "Name neun Finger wieder werfen",
+                "url": "http://www.segebahn.biz/",
             },
             {
-                "language": TextLanguage.EN,
-                "value": "German Federal Law on the Prevention of Infectious Diseases "
-                "(IfSG)",
+                "value": "want artist law dream response story just get today ok main material",
+                "language": "en",
             },
         ],
-        "hasPersonalData": "https://mex.rki.de/item/personal-data-1",
-        "keyword": [
-            {"value": "Infektionsschutzgesetz", "language": TextLanguage.DE},
-            {"value": "Infektionsschutz", "language": TextLanguage.DE},
-        ],
-        "language": ["https://mex.rki.de/item/language-1"],
-        "resourceCreationMethod": [
-            "https://mex.rki.de/item/resource-creation-method-3"
-        ],
-        "resourceTypeGeneral": ["https://mex.rki.de/item/resource-type-general-13"],
-        "rights": [{"value": "Gesundheitsdaten.", "language": TextLanguage.DE}],
-        "spatial": [{"value": "Deutschland", "language": TextLanguage.DE}],
-        "theme": ["https://mex.rki.de/item/theme-11"],
-        "title": [
+        "hasPurpose": ["https://mex.rki.de/item/purpose-11"],
+        "language": ["https://mex.rki.de/item/language-9"],
+        "resourceTypeGeneral": ["https://mex.rki.de/item/resource-type-general-18"],
+        "rights": [
             {
-                "value": "Meldedaten nach Infektionsschutzgesetz (IfSG)",
-                "language": TextLanguage.DE,
+                "value": "gegen leben her Arzt spielen sagen gesund allein Sonne nimmt bauen bleiben Sonntag Stunde Ball tun Spaß heraus Teller kam ohne ist Hund lange dunkel allein leise Zimmer schicken viel einige Eis bekommen Jahr einmal bleiben ziehen Minutenmir plötzlich machen Stein Tisch dir in fallen waschen nimmt vergessen Bild Zahl Familie lesen einigen kam am Jahr zeigen wollen machen Milch Sonne gelb Bruder sechs Wiese Papa gestern fünf bald schön warm Lehrer heiß um gewinnen andere Stadt Hase neben nennen Glas werden Schuh etwas Brot weil mein anfangen schreien wollen bei hängen Schnee man Hund zusammen Arzt Teller Hunger ab zusammen Rad auch schlafen ob zu kalt sein kochen bin gestern nicht mal ob Kind Mädchen liegen Zahl Essen bleiben Kopf zwei neben schenken vier spät hat sitzen her Apfel der der böse fast Teller offen ihn dort dein erklären",
+                "language": "de",
             }
         ],
-        "unitInCharge": [
-            mocked_units_by_identifier_in_primary_source["fg99"].stableTargetId
-        ],
+        "spatial": ["ga6xh6pgMwgq7DC7r6Wjqg"],
+        "identifier": "UwkLipbZwzKOu31l0ielS",
+        "stableTargetId": "gZDVtuIIEFKzQoiy9ybsr2",
     }
     assert extracted_resource.model_dump(exclude_defaults=True) == expected
 
@@ -102,9 +110,6 @@ def test_transform_resource_parent_to_mex_resource(
 def test_transform_resource_state_to_mex_resource(
     resource_states: list[ResourceMapping],
     ifsg_extracted_resource_parent: ExtractedResource,
-    mocked_units_by_identifier_in_primary_source: dict[
-        str, ExtractedOrganizationalUnit
-    ],
 ) -> None:
     extracted_resources = [
         transform_resource_state_to_mex_resource(
@@ -114,50 +119,71 @@ def test_transform_resource_state_to_mex_resource(
         for resource_state in resource_states
     ]
     expected = {
-        "identifier": "L1t28UtnwFZnbjA1amAFA",
-        "hadPrimarySource": str(get_extracted_primary_source_id_by_name("ifsg")),
+        "hadPrimarySource": "SSgZx0Ae3fmiWIGB8ZhYu",
         "identifierInPrimarySource": "01",
-        "stableTargetId": "ezyCT9U2ZhjReYg56DJ83k",
-        "accessRestriction": "https://mex.rki.de/item/access-restriction-2",
+        "accessRestriction": "https://mex.rki.de/item/access-restriction-1",
         "accrualPeriodicity": "https://mex.rki.de/item/frequency-17",
-        "alternativeTitle": [
-            {"value": "Meldedaten Schleswig-Holstein", "language": TextLanguage.DE}
-        ],
-        "contact": [
-            mocked_units_by_identifier_in_primary_source["fg99"].stableTargetId
-        ],
+        "hasPersonalData": "https://mex.rki.de/item/personal-data-2",
+        "contact": ["6rqNvZSApUHlz8GkkVP48"],
         "description": [
-            {"language": TextLanguage.DE, "value": "Das Infektionsschutzgesetz"}
+            {
+                "value": "endlich plötzlich kein dafür schaffen finden gehen bald Lehrer Straße sehen essen Hand Meer ging Winter Fußball Nase zu Brot schlagen vier schenken wollen die Leute springen nennen scheinen Rad Auge Polizei Mutter leise Geburtstag also dich deshalb können zurück Bild werfen Wald reiten sicher oben legen wir kommen sie sein am durch Straße Eltern dort fest Sohn Familie reich auf schön packen Tante Katze krank Schüler Tier ich schenken Geld sollen gern andere schnell jeder halbe Stunde Opa Brot Stein drei Bild sehen als wenig gegen Opa ruhig Vogel Ende dir schlimm endlich Buch Bett doch Minutenmir Polizei wer ich Name neun Finger wieder werfen weil Baum jung fast schlagen stellen immer ging versuchen mit krank lange sitzen Ende bekommen bekommen Bein verstehen reiten rund dein Hase früher nass Herz Angst ab wissen",
+                "language": "de",
+            }
+        ],
+        "keyword": [
+            {"value": "jetzt andere jung schon", "language": "de"},
+            {"value": "Weihnachten Eltern", "language": "de"},
+            {"value": "Wagen wer Fußball", "language": "de"},
+            {"value": "lernen Geld Schnee", "language": "de"},
+            {"value": "wahr treffen", "language": "de"},
+            {"value": "everything western whether risk hundred", "language": "en"},
+            {"value": "buy pressure open trouble", "language": "en"},
+            {"value": "network even trade", "language": "en"},
+            {"value": "tell court", "language": "en"},
+        ],
+        "resourceCreationMethod": [
+            "https://mex.rki.de/item/resource-creation-method-11"
+        ],
+        "theme": ["https://mex.rki.de/item/theme-11"],
+        "title": [
+            {
+                "value": "Hund Vater arbeiten kochen Fuß laut ins Geschichte Teller",
+                "language": "de",
+            },
+            {
+                "value": "five represent do situation care matter fish prevent late natural",
+                "language": "en",
+            },
+        ],
+        "unitInCharge": ["cjna2jitPngp6yIV63cdi9"],
+        "alternativeTitle": [
+            {"value": "wie Geld hinter schreien erschrecken", "language": "de"},
+            {
+                "value": "sort realize treat while his boy large tend prove inside we attention",
+                "language": "en",
+            },
         ],
         "hasLegalBasis": [
             {
-                "language": TextLanguage.DE,
-                "value": "Infektionsschutzgesetz (IfSG)",
-            },
-            {
-                "language": TextLanguage.EN,
-                "value": "German Federal Law on the Prevention of Infectious Diseases "
-                "(IfSG)",
-            },
+                "language": "de",
+                "title": "besser fressen Glas dauern fliegen",
+                "url": "https://vargas.com/",
+            }
         ],
-        "hasPersonalData": "https://mex.rki.de/item/personal-data-1",
-        "keyword": [
-            {"value": "Infektionsschutzgesetz", "language": TextLanguage.DE},
-            {"value": "Infektionsschutz", "language": TextLanguage.DE},
-        ],
-        "language": ["https://mex.rki.de/item/language-1"],
-        "relatedResource": [str(ifsg_extracted_resource_parent.stableTargetId)],
-        "resourceCreationMethod": [
-            "https://mex.rki.de/item/resource-creation-method-3"
-        ],
+        "hasPurpose": ["https://mex.rki.de/item/purpose-11"],
+        "language": ["https://mex.rki.de/item/language-17"],
+        "relatedResource": ["dqZiZjhC5Q6Apv0z0kyGBW"],
         "resourceTypeGeneral": ["https://mex.rki.de/item/resource-type-general-13"],
-        "rights": [{"value": "Gesundheitsdaten.", "language": TextLanguage.DE}],
-        "spatial": [{"value": "Schleswig-Holstein", "language": TextLanguage.DE}],
-        "theme": ["https://mex.rki.de/item/theme-11"],
-        "title": [{"value": "Schleswig-Holstein", "language": TextLanguage.DE}],
-        "unitInCharge": [
-            mocked_units_by_identifier_in_primary_source["fg99"].stableTargetId
+        "rights": [
+            {
+                "value": "sitzen führen kann schicken reiten wo müde davon Loch gab heißen Stelle Ball plötzlich neben nächste gern leben sollen besser Freund Minute oben denken Sonne genau unter gefährlich springen wo Stelle drei vier Tag fröhlich Herz sitzen Mutter sehr einige uns packen gleich fiel Haare Vogel gesund Meer nur als sollen her Klasse wahr Fenster voll stehen plötzlich Mama gleich Winter Oma lassen neben ihn Fenster das singen fehlen zu Hand Frau war erschrecken denn schlafen gegen schlafen Mutter von lassen Sache ich ruhig Stadt baden Frau packen Geburtstag Schiff gibt anfangen dumm Luft Gesicht springen dann Wasser gibt See bald Onkel dick Blume Wetter Wiese plötzlich lieb es zum Tante lernen Eis See wichtig vielleicht Monate heraus ihr dumm Ferien Essen Finger am wo nah Meer haben über Wagen einigen nah Lehrer Straße warm gleich voll damit",
+                "language": "de",
+            }
         ],
+        "spatial": ["ga6xh6pgMwgq7DC7r6Wjqg"],
+        "identifier": "L1t28UtnwFZnbjA1amAFA",
+        "stableTargetId": "ezyCT9U2ZhjReYg56DJ83k",
     }
     assert extracted_resources[0][0].model_dump(exclude_defaults=True) == expected
 
@@ -171,8 +197,8 @@ def test_get_instrument_tool_or_apparatus(
     )
 
     assert instrument_tool_or_apparatus == [
-        Text(value="Falldefinition B", language=TextLanguage.DE),
-        Text(value="Falldefinition C", language=TextLanguage.DE),
+        Text(value="doch fallen Schüler", language="de"),
+        Text(value="hoch ohne Ende Teller", language="de"),
     ]
 
 
@@ -184,9 +210,6 @@ def test_transform_resource_disease_to_mex_resource(  # noqa: PLR0913, PLR0917
     meta_type: list[MetaType],
     meta_disease: list[MetaDisease],
     extracted_organization_rki: ExtractedOrganization,
-    mocked_units_by_identifier_in_primary_source: dict[
-        str, ExtractedOrganizationalUnit
-    ],
 ) -> None:
     extracted_resource = [
         transform_resource_disease_to_mex_resource(
@@ -201,75 +224,77 @@ def test_transform_resource_disease_to_mex_resource(  # noqa: PLR0913, PLR0917
         for resource_disease in resource_diseases
     ]
     expected = {
-        "identifier": "dQxBvVZWlL5pUrEh7U2oIn",
-        "hadPrimarySource": str(get_extracted_primary_source_id_by_name("ifsg")),
+        "hadPrimarySource": "SSgZx0Ae3fmiWIGB8ZhYu",
         "identifierInPrimarySource": "resource_disease_101_1",
-        "stableTargetId": "dv4MYrpFnn1akbYp4zdwvf",
-        "accessRestriction": "https://mex.rki.de/item/access-restriction-2",
+        "accessRestriction": "https://mex.rki.de/item/access-restriction-1",
         "accrualPeriodicity": "https://mex.rki.de/item/frequency-17",
-        "alternativeTitle": [{"value": "ABC"}],
-        "contact": [
-            mocked_units_by_identifier_in_primary_source["fg99"].stableTargetId
-        ],
-        "description": [
-            {"value": "Das Infektionsschutzgesetz", "language": TextLanguage.DE}
-        ],
-        "hasCodeValues": [{"value": "A1"}],
-        "hasCodingSystem": ["https://mex.rki.de/item/coding-system-1"],
-        "hasLegalBasis": [
-            {
-                "language": "de",
-                "title": "Infektionsschutzgesetz (IfSG)",
-                "url": "https://www.gesetze-im-internet.de/ifsg/index.html",
-            },
-            {
-                "value": "German Federal Law on the Prevention of Infectious Diseases (IfSG)",
-                "language": "en",
-            },
-        ],
         "hasPersonalData": "https://mex.rki.de/item/personal-data-1",
-        "instrumentToolOrApparatus": [
-            {"value": "Falldefinition B", "language": TextLanguage.DE},
-            {"value": "Falldefinition C", "language": TextLanguage.DE},
+        "contact": ["cjna2jitPngp6yIV63cdi9"],
+        "description": [
+            {
+                "value": "sonst rufen von werden Haus böse Jahr turnen Pferd Hunger weit beim Leute Schuh schauen Haare Wasser hören hören Teller sieben Tante gerade Sache alt unser halbe neun danach Kopf Fisch zehn dumm suchen viel gern schlafen schnell wie werfen noch kommen nimmt freuen tief Erde Minute Bein Platz Mama zu oder zu Name später Auge beißen ihm Zeit richtig weiter offen Ball schicken also Pferd endlich endlich Bruder für endlich klein sofort Wetter Tag müssen gern allein suchen wissen nächste glauben Junge nach Straße fehlen Minutenmir aus Stadt zusammen Monate Seite rechnen Geld verstehen Weg Essen nämlich zum ein man Mama man einige später Sache baden so leicht schwer sieben natürlich kochen zum weit andere Tier machen Leben merken sollen richtig setzen wird halbe sie Musik Tag müssen rechnen Frau Freude Bein schwimmen dauern",
+                "language": "de",
+            }
         ],
         "keyword": [
             {"value": "virus"},
             {"value": "Epidemic"},
             {"value": "virus"},
-            {
-                "language": TextLanguage.DE,
-                "value": "Infektionsschutzgesetz",
-            },
-            {
-                "language": TextLanguage.DE,
-                "value": "Infektionsschutz",
-            },
-        ],
-        "language": ["https://mex.rki.de/item/language-1"],
-        "publisher": [str(extracted_organization_rki.stableTargetId)],
-        "relatedResource": [
-            str(ifsg_extracted_resource_parent.stableTargetId),
-            str(ifsg_extracted_resources_state[0].stableTargetId),
-            str(ifsg_extracted_resources_state[1].stableTargetId),
+            {"value": "antworten Mensch nie Eltern", "language": "de"},
+            {"value": "Polizei kam Geld", "language": "de"},
         ],
         "resourceCreationMethod": [
-            "https://mex.rki.de/item/resource-creation-method-3"
+            "https://mex.rki.de/item/resource-creation-method-7"
         ],
-        "resourceTypeGeneral": ["https://mex.rki.de/item/resource-type-general-13"],
-        "rights": [{"value": "Gesundheitsdaten.", "language": TextLanguage.DE}],
-        "spatial": [{"value": "Deutschland", "language": TextLanguage.DE}],
-        "theme": [
-            "https://mex.rki.de/item/theme-11",
-        ],
+        "theme": ["https://mex.rki.de/item/theme-1"],
         "title": [
             {
-                "language": TextLanguage.DE,
                 "value": "Meldedaten nach Infektionsschutzgesetz (IfSG) zu virus (SurvNet Schema 1)",
+                "language": "de",
             }
         ],
-        "unitInCharge": [
-            mocked_units_by_identifier_in_primary_source["fg99"].stableTargetId
+        "unitInCharge": ["cjna2jitPngp6yIV63cdi9"],
+        "alternativeTitle": [{"value": "ABC"}],
+        "geopoliticalResolution": [
+            "https://mex.rki.de/item/geopolitical-resolution-3",
+            "https://mex.rki.de/item/geopolitical-resolution-6",
+            "https://mex.rki.de/item/geopolitical-resolution-2",
         ],
+        "hasCodeValues": [{"value": "A1"}],
+        "hasCodingSystem": ["https://mex.rki.de/item/coding-system-29"],
+        "hasLegalBasis": [
+            {
+                "language": "de",
+                "title": "jung ganz sind Zug Ding bauen",
+                "url": "http://www.bailey-love.com/",
+            },
+            {
+                "value": "protect main hand husband authority detail he realize research quickly",
+                "language": "en",
+            },
+        ],
+        "hasPurpose": ["https://mex.rki.de/item/purpose-12"],
+        "instrumentToolOrApparatus": [
+            {"value": "doch fallen Schüler", "language": "de"},
+            {"value": "hoch ohne Ende Teller", "language": "de"},
+        ],
+        "language": ["https://mex.rki.de/item/language-25"],
+        "publisher": ["fxIeF3TWocUZoMGmBftJ6x"],
+        "relatedResource": [
+            "dqZiZjhC5Q6Apv0z0kyGBW",
+            "eWegJFG4tGeHEpEbR0NZZI",
+            "ezEtTZ6A3jRjuqwmJ8P77v",
+        ],
+        "resourceTypeGeneral": ["https://mex.rki.de/item/resource-type-general-14"],
+        "rights": [
+            {
+                "value": "nass heute ziehen Pferd heute denn ohne turnen Fußball Spaß so fest Himmel traurig schwimmen bis Kopf schreiben Abend groß bis vergessen wird Fuß Lehrer Mama tun neun wenn hinein den Arzt Vogel Woche Leute nass Herz endlich plötzlich kein dafür schaffen finden gehen bald Lehrer Straße sehen essen Hand Meer ging Winter Fußball Nase zu Brot schlagen vier schenken wollen die Leute springen nennen scheinen Rad Auge Polizei Mutter leise Geburtstag also dich deshalb können zurück Bild werfen Wald reiten sicher oben legen wir kommen sie sein am durch Straße Eltern dort fest Sohn Familie reich auf schön packen Tante Katze krank Schüler Tier ich schenken Geld sollen gern andere schnell jeder halbe Stunde Opa Brot Stein drei Bild sehen als wenig gegen Opa ruhig Vogel Ende dir schlimm endlich Buch Bett doch Minutenmir Polizei wer ich Name neun",
+                "language": "de",
+            }
+        ],
+        "spatial": ["ga6xh6pgMwgq7DC7r6Wjqg"],
+        "identifier": "dQxBvVZWlL5pUrEh7U2oIn",
+        "stableTargetId": "dv4MYrpFnn1akbYp4zdwvf",
     }
     assert extracted_resource[0][0].model_dump(exclude_defaults=True) == expected
 
@@ -286,14 +311,12 @@ def test_transform_ifsg_data_to_mex_variable_group(
         [101],
     )
     expected = {
-        "identifier": "dy76Pr7t5xk1AN9q1VrPze",
-        "hadPrimarySource": get_extracted_primary_source_id_by_name("ifsg"),
+        "hadPrimarySource": "SSgZx0Ae3fmiWIGB8ZhYu",
         "identifierInPrimarySource": "101_Epi",
+        "containedBy": ["c4jJkPVajqvN4gdtplDXYn"],
+        "label": [{"value": "nach neben sich draußen später", "language": "de"}],
+        "identifier": "dy76Pr7t5xk1AN9q1VrPze",
         "stableTargetId": "cp53EWTlPaIwyReswGti1B",
-        "containedBy": [ifsg_extracted_resources_disease[0].stableTargetId],
-        "label": [
-            {"value": "Epidemiologische Informationen", "language": TextLanguage.DE}
-        ],
     }
     assert extracted_variable_group[0].model_dump(exclude_defaults=True) == expected
 

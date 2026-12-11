@@ -1,0 +1,14 @@
+fields:
+  - fieldInPrimarySource:
+      StatementAreaGroup="Epi|Technical|Clinical|Outbreak|Patient|AdditionalAttributes|NULL|Event|General|Labor|Address"
+    locationInPrimarySource: Meta.Field
+    filterRules:
+      - forValues:
+          - 'NULL'
+          - AdditionalAttributes
+        rule: Do not extract the variable-group.
+  - fieldInPrimarySource: IdType
+    locationInPrimarySource: Meta.Field
+    filterRules:
+      - rule: 'Variable groups must be unique for each IdType. Example: IdType=101 (Adenovirus)
+          has variable groups with identifierInPrimarySource 101_Clinical and 101_Labor.'

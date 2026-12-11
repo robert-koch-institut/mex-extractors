@@ -1,0 +1,14 @@
+fields:
+  - fieldInPrimarySource: IdType + SqlTableName
+    locationInPrimarySource: Meta.Type
+    examplesInPrimarySource:
+      - 0 + All
+      - 11 + Disease71
+      - 101 + Disease71ADV
+      - 702 + Notification73
+      - 10006 + ContactPersonGeneral
+    filterRules:
+      - rule: Extract only IdTypes that are diseases. For each a resource must be
+          created. To identify these IdTypes, match the value in column SqlTableName to
+          which the following rule applies (Disease71|Disease73)([A-Z]{3}). And the
+          string must have exactly 12 characters.
