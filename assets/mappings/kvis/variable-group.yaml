@@ -1,0 +1,23 @@
+containedBy:
+  - mappingRules:
+      - rule: Use identifierInPrimarySource of resource item as described in kvis
+          resource mapping. Assign stableTargetId.
+hadPrimarySource:
+  - mappingRules:
+      - rule: Assign stableTargetId of primary source with identifier 'kvis' in
+          /raw-data/primary-sources/primary-sources.json.
+identifierInPrimarySource:
+  - fieldInPrimarySource: "'kvis' + '_' + 'FileType'"
+    locationInPrimarySource: Mex.vKVISVariables
+    examplesInPrimarySource:
+      - Common
+      - Arztkontakt
+      - Diagnose
+    mappingRules:
+      - rule: Extract value as it is. Set "kvis" as prefix and use '_' as separator.
+label:
+  - fieldInPrimarySource: FileType
+    locationInPrimarySource: Mex.vKVISVariables
+    mappingRules:
+      - rule: Extract original value. Assign 'de' as default for language if text
+          object.

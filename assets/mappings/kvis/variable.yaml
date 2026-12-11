@@ -1,21 +1,86 @@
+belongsTo:
+  - mappingRules:
+      - rule: Use identifierInPrimarySource of variable-group item to assign
+          stableTargetId.
+dataType:
+  - fieldInPrimarySource: DatatypeDescription
+    locationInPrimarySource: Mex.vKVISVariables
+    examplesInPrimarySource:
+      - Globally Unique Identifier
+      - Datumswert (Datum + Uhrzeit) nach XML Spezifikation
+      - Integer (Ganzzahl)
+      - Datum (Format DD.MM.YYYY)
+    mappingRules:
+      - rule: Extract original value.
+description:
+  - fieldInPrimarySource: FieldDescription
+    locationInPrimarySource: Mex.vKVISVariables
+    examplesInPrimarySource:
+      - Cupidatat esse non voluptate laborum excepteur.
+      - Sunt fugiat nostrud sunt cupidatat (eiusmod aliqua est velit)
+    mappingRules:
+      - rule: Extract original value. Assign 'de' as language for text object.
 hadPrimarySource:
   - mappingRules:
-    - forValues:
+      - rule: Assign stableTargetId of primary source with identifier 'kvis' in
+          /raw-data/primary-sources/primary-sources.json.
 identifierInPrimarySource:
-  - mappingRules:
-    - forValues:
+  - fieldInPrimarySource: "'kvis' + '_' + 'FieldNameShort'"
+    locationInPrimarySource: Mex.vKVISVariables
+    examplesInPrimarySource:
+      - filehash
+      - psn
+      - sex
+      - ldat
+    mappingRules:
+      - rule: Extract value as it is. Set "kvis" as prefix and use '_' as separator.
 label:
-  - mappingRules:
-    - forValues:
+  - fieldInPrimarySource: FieldNameLong
+    locationInPrimarySource: Mex.vKVISVariables
+    examplesInPrimarySource:
+      - FileHash
+      - Pseudonym
+      - Geschlecht
+      - Leistungsdatum
+    mappingRules:
+      - rule: Extract original value. Assign 'de' as language for text object.
 usedIn:
   - mappingRules:
-    - forValues:
+      - rule: Use identifierInPrimarySource of resource item as described in kvis
+          resource mapping. Assign stableTargetId.
 valueSet:
   - fieldInPrimarySource: FieldValue
+    locationInPrimarySource: Mex.vKVISFieldValues
+    examplesInPrimarySource:
+      - 'NULL'
+      - KreisFV > LK Ahnweiler; SK Bielefeld
+      - ICDFV > J80.01; D47.; J44.1
     mappingRules:
-    - forValues:
-      - STRING
+      - forValues:
+          - KreisFV
+          - ICDFV
+        rule: For each row in Mex.vKVISVariables check the column FVListName. If this
+          matches one of the two values in forValues, then go to Mex.vKVISFieldValues
+          and search for matching rows for each value separately. Get the values from
+          the column FieldValue and put them in an array, as in the expected output
+          example above.
   - fieldInPrimarySource: FieldValueLongText
+    locationInPrimarySource: Mex.vKVISFieldValues
+    examplesInPrimarySource:
+      - 'NULL'
+      - SexFV > unbestimmt
+      - EBMFV > U1
+      - DTFV > Dauerdiagnose
     mappingRules:
-    - forValues:
-      - BOOL
+      - forValues:
+          - KVFV
+          - SexFV
+          - FachgebietFV
+          - DSFV
+          - DTFV
+          - EBMFV
+        rule: For each row in Mex.vKVISVariables check the column FVListName. If this
+          matches one of the two values in forValues, then go to Mex.vKVISFieldValues
+          and search for matching rows for each value separately. Now get the values
+          from FieldValueLongText and put them in an array, as in the expected output
+          example above.
