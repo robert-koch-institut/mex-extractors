@@ -14,7 +14,7 @@ class MetaDisease(BaseModel):
     reference_def_c: bool = Field(..., alias="ReferenceDefC")
     reference_def_d: bool = Field(..., alias="ReferenceDefD")
     reference_def_e: bool = Field(..., alias="ReferenceDefE")
-    ifsg_bundesland: bool = Field(..., alias="IfSGBundesland")
+    ifsg_bundesland: int = Field(..., alias="IfSGBundesland")
     in_bundesland: str | None = Field(..., alias="InBundesland")
     disease_name: str | None = Field(..., alias="DiseaseName")
     disease_name_en: str | None = Field(..., alias="DiseaseNameEN")

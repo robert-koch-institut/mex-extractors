@@ -99,6 +99,7 @@ def test_transform_resource_parent_to_mex_resource(
                 "language": "de",
             }
         ],
+        "spatial": ["ga6xh6pgMwgq7DC7r6Wjqg"],
         "identifier": "UwkLipbZwzKOu31l0ielS",
         "stableTargetId": "gZDVtuIIEFKzQoiy9ybsr2",
     }
@@ -180,6 +181,7 @@ def test_transform_resource_state_to_mex_resource(
                 "language": "de",
             }
         ],
+        "spatial": ["ga6xh6pgMwgq7DC7r6Wjqg"],
         "identifier": "L1t28UtnwFZnbjA1amAFA",
         "stableTargetId": "ezyCT9U2ZhjReYg56DJ83k",
     }
@@ -290,6 +292,7 @@ def test_transform_resource_disease_to_mex_resource(  # noqa: PLR0913, PLR0917
                 "language": "de",
             }
         ],
+        "spatial": ["ga6xh6pgMwgq7DC7r6Wjqg"],
         "identifier": "dQxBvVZWlL5pUrEh7U2oIn",
         "stableTargetId": "dv4MYrpFnn1akbYp4zdwvf",
     }
