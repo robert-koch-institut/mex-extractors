@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changes
 
+- new template https://github.com/robert-koch-institut/mex-template/releases/tag/2.2.0
 - BREAKING: rename `publisher` to `invenio` (module, dagster job, asset names and
   entrypoint)
 - rename `MEX_EXTRACTORS_PUBLISHER__SINK` and
