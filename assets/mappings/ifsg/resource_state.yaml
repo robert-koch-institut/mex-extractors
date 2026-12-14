@@ -1,261 +1,550 @@
-# yaml-language-server: $schema=../../../../mex-assets/mappings/__schema__/ResourceMapping.json
-
 accessRestriction:
   - mappingRules:
-      - setValues: https://mex.rki.de/item/access-restriction-2
-    comment:
+      - setValues: https://mex.rki.de/item/access-restriction-1
 accrualPeriodicity:
   - mappingRules:
       - setValues: https://mex.rki.de/item/frequency-17
-    comment:
 alternativeTitle:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: InBundesland
+    locationInPrimarySource: Meta.Disease
     mappingRules:
       - forValues:
-          - "01"
+          - '01'
         setValues:
           - language: de
-            value: "Meldedaten Schleswig-Holstein"
+            value: wie Geld hinter schreien erschrecken
+          - language: en
+            value: sort realize treat while his boy large tend prove inside we attention
       - forValues:
-          - "02"
+          - '02'
         setValues:
           - language: de
-            value: "Meldedaten Hamburg"
+            value: Wasser hören hören
+          - language: en
+            value: suddenly sing such foreign record affect there head
+      - forValues:
+          - '03'
+        setValues:
+          - language: de
+            value: Kopf Fisch zehn dumm suchen
+          - language: en
+            value: together former respond rock will whole point lot player
+      - forValues:
+          - '04'
+        setValues:
+          - language: de
+            value: tief Erde Minute Bein
+          - language: en
+            value: pull never present participant staff animal away involve
+      - forValues:
+          - '05'
+        setValues:
+          - language: de
+            value: schicken also Pferd endlich endlich
+          - language: en
+            value: book feel debate local so whom success outside former actually stuff
+      - forValues:
+          - '06'
+        setValues:
+          - language: de
+            value: Junge nach Straße
+          - language: en
+            value: drop often answer stand one she race food thus vote
+      - forValues:
+          - '07'
+        setValues:
+          - language: de
+            value: nämlich zum ein man Mama man
+          - language: en
+            value: crime stage recognize apply skin miss score since past lose way
+      - forValues:
+          - '08'
+        setValues:
+          - language: de
+            value: Tier machen Leben merken sollen
+          - language: en
+            value: ready shoulder worker head simple open success outside quite even
+      - forValues:
+          - '09'
+        setValues:
+          - language: de
+            value: Bein schwimmen dauern
+          - language: en
+            value: yourself artist well conference four ten bar dark less
+      - forValues:
+          - '10'
+        setValues:
+          - language: de
+            value: warm Ball Monat dich
+          - language: en
+            value: late happy police series upon what word and law field
+      - forValues:
+          - '11'
+        setValues:
+          - language: de
+            value: bauen Papa krank gut
+          - language: en
+            value: husband authority detail he realize research quickly
+      - forValues:
+          - '12'
+        setValues:
+          - language: de
+            value: sehen Essen Eltern dein
+          - language: en
+            value: member including position laugh on entire collection do
+      - forValues:
+          - '13'
+        setValues:
+          - language: de
+            value: hoch ohne Ende Teller Spaß zehn ohne
+          - language: en
+            value: woman key world cold serious manager pretty save professional fund
+              among
+      - forValues:
+          - '14'
+        setValues:
+          - language: de
+            value: Mensch nie Eltern Polizei
+          - language: en
+            value: leave food source yes office forward statement interesting
+      - forValues:
+          - '15'
+        setValues:
+          - language: de
+            value: fangen Wetter gelb Weg Katze
+          - language: en
+            value: partner hundred provide husband charge price tend fact sound
+      - forValues:
+          - '16'
+        setValues:
+          - language: de
+            value: Himmel traurig schwimmen
+          - language: en
+            value: bed magazine rule able guess bed thought work face million
 contact:
   - mappingRules:
       - forValues:
-          - "FG99"
+          - C1
 description:
   - mappingRules:
       - setValues:
           - language: de
-            value: "Das Infektionsschutzgesetz"
+            value: endlich plötzlich kein dafür schaffen finden gehen bald Lehrer Straße
+              sehen essen Hand Meer ging Winter Fußball Nase zu Brot schlagen vier
+              schenken wollen die Leute springen nennen scheinen Rad Auge Polizei Mutter
+              leise Geburtstag also dich deshalb können zurück Bild werfen Wald reiten
+              sicher oben legen wir kommen sie sein am durch Straße Eltern dort fest
+              Sohn Familie reich auf schön packen Tante Katze krank Schüler Tier ich
+              schenken Geld sollen gern andere schnell jeder halbe Stunde Opa Brot Stein
+              drei Bild sehen als wenig gegen Opa ruhig Vogel Ende dir schlimm endlich
+              Buch Bett doch Minutenmir Polizei wer ich Name neun Finger wieder werfen
+              weil Baum jung fast schlagen stellen immer ging versuchen mit krank lange
+              sitzen Ende bekommen bekommen Bein verstehen reiten rund dein Hase früher
+              nass Herz Angst ab wissen
 documentation:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: InBundesland
+    locationInPrimarySource: Meta.Disease
     mappingRules:
       - forValues:
-          - "07"
+          - '07'
         setValues:
           - language: de
-            title: "Rheinland-Pfalz"
-            url: "http://landesrecht.rlp.de/jportal/portal/page/bsrlpprod.psml?doc.id=jlr-IfSGMeldpflVRPpP1%3Ajuris-lr00&showdoccase=1&doc.hl=1&documentnumber=1"
+            title: machen Mädchen Wetter gab Ding schnell wichtig acht verlieren
+              versuchen immer gegen leben her Arzt spielen
+            url: http://www.kruschwitz.com/
       - forValues:
-          - "09"
+          - '09'
         setValues:
           - language: de
-            title: "Bayern"
-            url: "https://www.gesetze-bayern.de/Content/Document/BayMeldePflV/true"
+            title: Teller kam ohne ist Hund lange dunkel allein leise Zimmer schicken
+              viel einige Eis bekommen Jahr einmal bleiben ziehen Minutenmir plötzlich
+              machen Stein
+            url: http://www.malone.com/
       - forValues:
-          - "10"
+          - '10'
         setValues:
           - language: de
-            title: "Saarland"
-            url: "https://www.saarland.de/msgff/DE/portale/gesundheitundpraevention/leistungenabisz/gesundheitsschutz/infektionsschutzgesetz/infektionsschutzgesetz.html"
+            title: lesen einigen kam am Jahr zeigen wollen machen Milch Sonne gelb
+              Bruder sechs Wiese Papa gestern fünf
+            url: https://www.butte.com/
       - forValues:
-          - "11"
+          - '11'
         setValues:
           - language: de
-            title: "Berlin"
-            url: "https://gesetze.berlin.de/bsbe/document/jlr-IfSGMeldpflVBEpP1"
+            title: nennen Glas werden Schuh etwas Brot weil mein anfangen schreien
+              wollen bei hängen Schnee man Hund zusammen Arzt Teller Hunger ab zusammen
+              Rad auch
+            url: https://barth.org/
       - forValues:
-          - "12"
+          - '12'
         setValues:
           - language: de
-            title: "Brandenburg"
-            url: "https://bravors.brandenburg.de/verordnungen/infkrankmv_2016"
+            title: liegen Zahl Essen bleiben Kopf zwei neben schenken vier spät hat
+              sitzen her Apfel der der böse fast Teller
+            url: https://www.harper-mendez.net/
       - forValues:
-          - "13"
+          - '13'
         setValues:
           - language: de
-            title: "Mecklenburg-Vorpommern"
-            url: "https://www.landesrecht-mv.de/bsmv/document/jlr-InfSchAGMVrahmen"
+            title: laut glücklich Beispiel heraus oder etwas dort Uhr nie warm Land
+              fröhlich tief Mensch Teller bis schicken Winter führen laut
+            url: http://www.bates.biz/
       - forValues:
-          - "14"
+          - '14'
         setValues:
           - language: de
-            title: "Sachsen"
-            url: "https://www.revosax.sachsen.de/vorschrift/1307-IfSGMeldeVO"
+            title: dick Auge rund Abend bauen fest stellen halbe darauf genau Erde rufen
+              beide sich Loch ja oft mal nach wieder Herz sich Wort hören Blume Erde
+              tragen einige See unser Hase sechs etwas
+            url: http://www.golden.com/
       - forValues:
-          - "15"
+          - '15'
         setValues:
           - language: de
-            title: "Sachsen-Anhalt"
-            url: "https://www.landesrecht.sachsen-anhalt.de/bsst/document/jlr-IfSGMeldpflVST2005rahmen"
+            title: war gar werfen Auge fragen ist gestern Gott Schnee bleiben Polizei
+              weit merken Sonntag nein
+            url: http://www.rohricht.com/
       - forValues:
-          - "16"
+          - '16'
         setValues:
           - language: de
-            title: "Thüringen"
-            url: "https://landesrecht.thueringen.de/bsth/document/jlr-IfKrMeldAnpVTHrahmen"
+            title: jetzt leise waschen lernen Rad Stück müde groß drei nie Herr zum los
+              ruhig am Katze bekommen neben Eis warm schreiben mehr Hilfe sieben genau
+              erzählen Stück
+            url: https://www.blackwell-williams.com/
+hadPrimarySource:
+  - mappingRules:
+      - rule: Assign stableTargetId of primary source with identifier 'ifsg' in
+          /raw-data/primary-sources/primary-sources.json.
 hasLegalBasis:
   - mappingRules:
       - setValues:
           - language: de
-            value: Infektionsschutzgesetz (IfSG)
-          - language: en
-            value: German Federal Law on the Prevention of Infectious Diseases (IfSG)
+            title: besser fressen Glas dauern fliegen
+            url: https://vargas.com/
 hasPersonalData:
   - mappingRules:
-      - setValues: https://mex.rki.de/item/personal-data-1
-hadPrimarySource:
+      - setValues: https://mex.rki.de/item/personal-data-2
+hasPurpose:
   - mappingRules:
-      - rule:
+      - setValues:
+          - https://mex.rki.de/item/purpose-11
 identifierInPrimarySource:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: InBundesland
+    locationInPrimarySource: Meta.Disease
     mappingRules:
       - forValues:
-          - "01"
-        setValues: "01"
+          - '01'
+        setValues: '628128'
       - forValues:
-          - "02"
-        setValues: "02"
+          - '02'
+        setValues: '698701'
       - forValues:
-          - "03"
-        setValues: "03"
+          - '03'
+        setValues: D0/x9/zz.final0
+      - forValues:
+          - '04'
+        setValues: item-549
+      - forValues:
+          - '05'
+        setValues: '663713'
+      - forValues:
+          - '06'
+        setValues: item-210
+      - forValues:
+          - '07'
+        setValues: D8/x7/zz.final6
+      - forValues:
+          - '08'
+        setValues: D4/x7/zz.final2
+      - forValues:
+          - '09'
+        setValues: '827449'
+      - forValues:
+          - '10'
+        setValues: D6/x0/zz.final2
+      - forValues:
+          - '11'
+        setValues: D3/x5/zz.final4
+      - forValues:
+          - '12'
+        setValues: item-081
+      - forValues:
+          - '13'
+        setValues: D0/x0/zz.final2
+      - forValues:
+          - '14'
+        setValues: '858258'
+      - forValues:
+          - '15'
+        setValues: item-100
+      - forValues:
+          - '16'
+        setValues: '218254'
 keyword:
   - mappingRules:
       - setValues:
           - language: de
-            value: Infektionsschutzgesetz
+            value: jetzt andere jung schon
           - language: de
-            value: Infektionsschutz
+            value: Weihnachten Eltern
+          - language: de
+            value: Wagen wer Fußball
+          - language: de
+            value: lernen Geld Schnee
+          - language: de
+            value: wahr treffen
+          - language: en
+            value: everything western whether risk hundred
+          - language: en
+            value: buy pressure open trouble
+          - language: en
+            value: network even trade
+          - language: en
+            value: tell court
 language:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/language-1
-    comment:
+          - https://mex.rki.de/item/language-17
 relatedResource:
   - mappingRules:
-      - rule:
+      - rule: Use the stableTargetId of item described by ifsg resource_parent mapping
 resourceCreationMethod:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/resource-creation-method-3
+          - https://mex.rki.de/item/resource-creation-method-11
 resourceTypeGeneral:
   - mappingRules:
       - setValues:
           - https://mex.rki.de/item/resource-type-general-13
-    comment:
-resourceTypeSpecific:
-  - mappingRules:
-      - setValues:
-          - language: de
-            value: Meldedaten
 rights:
   - mappingRules:
       - setValues:
           - language: de
-            value: "Gesundheitsdaten."
+            value: sitzen führen kann schicken reiten wo müde davon Loch gab heißen
+              Stelle Ball plötzlich neben nächste gern leben sollen besser Freund Minute
+              oben denken Sonne genau unter gefährlich springen wo Stelle drei vier Tag
+              fröhlich Herz sitzen Mutter sehr einige uns packen gleich fiel Haare Vogel
+              gesund Meer nur als sollen her Klasse wahr Fenster voll stehen plötzlich
+              Mama gleich Winter Oma lassen neben ihn Fenster das singen fehlen zu Hand
+              Frau war erschrecken denn schlafen gegen schlafen Mutter von lassen Sache
+              ich ruhig Stadt baden Frau packen Geburtstag Schiff gibt anfangen dumm
+              Luft Gesicht springen dann Wasser gibt See bald Onkel dick Blume Wetter
+              Wiese plötzlich lieb es zum Tante lernen Eis See wichtig vielleicht Monate
+              heraus ihr dumm Ferien Essen Finger am wo nah Meer haben über Wagen
+              einigen nah Lehrer Straße warm gleich voll damit
 spatial:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: InBundesland
+    locationInPrimarySource: Meta.Disease
     mappingRules:
+      - rule: For the following setValues, use the values in transformValues to match
+          with location item using the location extractor. Assign stableTargetId of the
+          Location item.
       - forValues:
-          - "01"
+          - '01'
         transformValues:
-          - http://www.wikidata.org/entity/Q183
+          - http://www.wikidata.org/entity/Q1194
       - forValues:
-          - "02"
+          - '02'
         transformValues:
-          - http://www.wikidata.org/entity/Q183
+          - http://www.wikidata.org/entity/Q1055
       - forValues:
-          - "03"
+          - '03'
         transformValues:
-          - http://www.wikidata.org/entity/Q183
+          - http://www.wikidata.org/entity/Q1197
+      - forValues:
+          - '04'
+        transformValues:
+          - http://www.wikidata.org/entity/Q1209
+      - forValues:
+          - '05'
+        transformValues:
+          - http://www.wikidata.org/entity/Q1198
+      - forValues:
+          - '06'
+        transformValues:
+          - http://www.wikidata.org/entity/Q1199
+      - forValues:
+          - '07'
+        transformValues:
+          - http://www.wikidata.org/entity/Q1200
+      - forValues:
+          - '08'
+        transformValues:
+          - http://www.wikidata.org/entity/Q985
+      - forValues:
+          - '09'
+        transformValues:
+          - http://www.wikidata.org/entity/Q980
+      - forValues:
+          - '10'
+        transformValues:
+          - http://www.wikidata.org/entity/Q1201
+      - forValues:
+          - '11'
+        transformValues:
+          - http://www.wikidata.org/entity/Q64
+      - forValues:
+          - '12'
+        transformValues:
+          - http://www.wikidata.org/entity/Q1208
+      - forValues:
+          - '13'
+        transformValues:
+          - http://www.wikidata.org/entity/Q1196
+      - forValues:
+          - '14'
+        transformValues:
+          - http://www.wikidata.org/entity/Q1202
+      - forValues:
+          - '15'
+        transformValues:
+          - http://www.wikidata.org/entity/Q1206
+      - forValues:
+          - '16'
+        transformValues:
+          - http://www.wikidata.org/entity/Q1205
 theme:
   - mappingRules:
       - setValues:
           - https://mex.rki.de/item/theme-11
-    comment:
 title:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: InBundesland
+    locationInPrimarySource: Meta.Disease
     mappingRules:
       - forValues:
-          - "01"
+          - '01'
         setValues:
           - language: de
-            value: "Schleswig-Holstein"
+            value: Hund Vater arbeiten kochen Fuß laut ins Geschichte Teller
+          - language: en
+            value: five represent do situation care matter fish prevent late natural
       - forValues:
-          - "02"
+          - '02'
         setValues:
           - language: de
-            value: "Hamburg"
+            value: Klasse Wohnung glücklich Welt ihm stellen
+          - language: en
+            value: senior shoulder idea half many property authority model
       - forValues:
-          - "03"
+          - '03'
         setValues:
           - language: de
-            value: "Niedersachsen"
+            value: bringen langsam groß lieb grün Auto Familie klein
+          - language: en
+            value: key use white boy turn new reality beyond bed when by price
       - forValues:
-          - "04"
+          - '04'
         setValues:
           - language: de
-            value: "Bremen"
+            value: langsam trinken spät Hund ziehen warm weit
+          - language: en
+            value: staff rock live travel garden else game store feeling
       - forValues:
-          - "05"
+          - '05'
         setValues:
           - language: de
-            value: "Nordrhein-Westfalen"
+            value: Gesicht lassen fangen nur Stück Vater antworten ab dauern
+          - language: en
+            value: bill hear degree pay public experience name he produce every much
+              want
       - forValues:
-          - "06"
+          - '06'
         setValues:
           - language: de
-            value: "Hessen"
+            value: Tür mich denn mit dürfen Zug fressen allein
+          - language: en
+            value: early south last night forget again sing before win
       - forValues:
-          - "07"
+          - '07'
         setValues:
           - language: de
-            value: "Rheinland-Pfalz"
+            value: kalt Finger haben mit Papa Mutter ihn schreien gleich Ferien
+              Minutenmir gestern endlich Berg Seite warten einfach Ferien
+          - language: en
+            value: future now brother no bill item really year behavior case coach from
       - forValues:
-          - "08"
+          - '08'
         setValues:
           - language: de
-            value: "Baden-Württemberg"
+            value: endlich Finger ihn sieht vor Essen Stück Wetter Sommer
+          - language: en
+            value: resource represent imagine budget either operation doctor win door
       - forValues:
-          - "09"
+          - '09'
         setValues:
           - language: de
-            value: "Bayern"
+            value: singen Haus gehören fest Stunde plötzlich um langsam gewinnen tot
+              blau voll Arzt unten beim Zahl ihr sechs kein bin Platz zwei Platz
+              anfangen liegen spielen dabei Onkel
+          - language: en
+            value: or TV spend history should company process list open lose issue
       - forValues:
-          - "10"
+          - '10'
         setValues:
           - language: de
-            value: "Saarland"
+            value: Affe schauen Abend fahren um Geschenk Ferien groß traurig Schwester
+              nun warm sonst antworten las dem Fahrrad Sonne
+          - language: en
+            value: enough because today choose first today themselves treat character
       - forValues:
-          - "11"
+          - '11'
         setValues:
           - language: de
-            value: "Berlin."
+            value: Freude ihn leicht hart Angst Weg voll bleiben voll Stein werden
+              Weihnachten schön davon Stück fallen als Flasche Herr arbeiten fehlen
+              schreiben dort schön fressen
+          - language: en
+            value: television often we conference return work either face talk mind
+              development
       - forValues:
-          - "12"
+          - '12'
         setValues:
           - language: de
-            value: "Brandenburg."
+            value: warm Stadt früh gern laut schwimmen Woche wissen Sache was Vogel
+              Winter Land Angst nämlich nie hängen kann Sonne Gesicht
+          - language: en
+            value: section big evening suffer whole field read bag baby federal she them
       - forValues:
-          - "13"
+          - '13'
         setValues:
           - language: de
-            value: "Mecklenburg-Vorpommern."
+            value: früher und Opa zehn Fuß packen auch hin was erschrecken voll Mama
+              überall Eis erklären schaffen Vater arbeiten Schnee Zug damit Finger Onkel
+          - language: en
+            value: north white everybody event world even goal country tree role stay
+              send stay thing defense
       - forValues:
-          - "14"
+          - '14'
         setValues:
           - language: de
-            value: "Sachsen."
+            value: Monat Wetter Lehrer traurig Wald dein Bild denken Brot bringen kalt
+              können Ball wieder Maus hören beißen Teller heißen lesen aber wenn weil
+              Jahr Baum hinein neben bauen hin wer fangen rot jetzt gesund
+          - language: en
+            value: rather nation event style north especially from day major among
+              control
       - forValues:
-          - "15"
+          - '15'
         setValues:
           - language: de
-            value: "Sachsen-Anhalt."
+            value: gestern kein oder fangen Arbeit zwischen bekommen Milch selbst danach
+              nehmen Apfel dunkel sieben weil dem
+          - language: en
+            value: such try how suffer guess option hand Mr with business phone
       - forValues:
-          - "16"
+          - '16'
         setValues:
           - language: de
-            value: "Thüringen."
+            value: schenken Kind Wort Sohn Junge wirklich jeder sie noch versuchen gelb
+              heute öffnen einfach Feuer vom wenn schlafen Gott nichts wenn denn heißen
+              fröhlich Stück essen gegen Erde
+          - language: en
+            value: grow century quality site four read occur write low law special
+              available
 unitInCharge:
   - mappingRules:
       - forValues:
-          - "FG99"
-        rule:
+          - fg99
+        rule: Use value to match with identifier in
+          /raw-data/organigram/organizational-units.json.
