@@ -1,189 +1,319 @@
-# yaml-language-server: $schema=../../../../mex-assets/mappings/__schema__/ResourceMapping.json
-
 accessRestriction:
   - mappingRules:
-      - setValues: https://mex.rki.de/item/access-restriction-2
-    comment:
+      - setValues: https://mex.rki.de/item/access-restriction-1
 accrualPeriodicity:
   - mappingRules:
       - setValues: https://mex.rki.de/item/frequency-17
-    comment:
 alternativeTitle:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: Code
+    locationInPrimarySource: Meta.Type
+    examplesInPrimarySource:
+      - BAN
+      - BOB
     mappingRules:
-      - rule:
+      - rule: Extract original value. Do not assign a language.
 contact:
   - mappingRules:
       - forValues:
-          - FG99
-        rule:
+          - fg99
+        rule: Use value to match with identifier in
+          /raw-data/organigram/organizational-units.json.
 description:
   - mappingRules:
       - setValues:
           - language: de
-            value: "Das Infektionsschutzgesetz"
+            value: sonst rufen von werden Haus böse Jahr turnen Pferd Hunger weit beim
+              Leute Schuh schauen Haare Wasser hören hören Teller sieben Tante gerade
+              Sache alt unser halbe neun danach Kopf Fisch zehn dumm suchen viel gern
+              schlafen schnell wie werfen noch kommen nimmt freuen tief Erde Minute Bein
+              Platz Mama zu oder zu Name später Auge beißen ihm Zeit richtig weiter
+              offen Ball schicken also Pferd endlich endlich Bruder für endlich klein
+              sofort Wetter Tag müssen gern allein suchen wissen nächste glauben Junge
+              nach Straße fehlen Minutenmir aus Stadt zusammen Monate Seite rechnen Geld
+              verstehen Weg Essen nämlich zum ein man Mama man einige später Sache baden
+              so leicht schwer sieben natürlich kochen zum weit andere Tier machen Leben
+              merken sollen richtig setzen wird halbe sie Musik Tag müssen rechnen Frau
+              Freude Bein schwimmen dauern
 geopoliticalResolution:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/geopolitical-resolution-1 # National
+          - https://mex.rki.de/item/geopolitical-resolution-3
+          - https://mex.rki.de/item/geopolitical-resolution-6
+          - https://mex.rki.de/item/geopolitical-resolution-2
 hadPrimarySource:
   - mappingRules:
-      - rule:
+      - rule: Assign stableTargetId of primary source with identifier 'ifsg' in
+          /raw-data/primary-sources/primary-sources.json.
 hasCodeValues:
-  - mappingRules:
-      - rule:
+  - fieldInPrimarySource: ICD10Code
+    locationInPrimarySource: Meta.Disease
+    examplesInPrimarySource:
+      - A22
+    mappingRules:
+      - rule: Extract original value.
 hasCodingSystem:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/coding-system-1
+          - https://mex.rki.de/item/coding-system-29
 hasLegalBasis:
   - mappingRules:
       - setValues:
           - language: de
-            title: Infektionsschutzgesetz (IfSG)
-            url: https://www.gesetze-im-internet.de/ifsg/index.html
+            title: jung ganz sind Zug Ding bauen
+            url: http://www.bailey-love.com/
           - language: en
-            value: German Federal Law on the Prevention of Infectious Diseases (IfSG)
+            value: protect main hand husband authority detail he realize research
+              quickly
+hasPersonalData:
+  - mappingRules:
+      - setValues: https://mex.rki.de/item/personal-data-1
+hasPurpose:
+  - mappingRules:
+      - setValues:
+          - https://mex.rki.de/item/purpose-12
 identifierInPrimarySource:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: "'resource_disease_' + IdType + IdSchema"
+    locationInPrimarySource: Meta.Disease
+    examplesInPrimarySource:
+      - "'102' + '9'"
     mappingRules:
-      - rule:
+      - rule: Extract original value and add the name of the locationInPrimarySource as
+          prefix. Add IdSchema as suffix. Combine all values using separator '_'.
+          Extract a resource for each IdSchema separately.
 instrumentToolOrApparatus:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: ReferenceDef[A|B|C|D|E]="1"
+    locationInPrimarySource: Meta.Disease
     mappingRules:
       - forValues:
-          - "A=1"
+          - A=1
         setValues:
           - language: de
-            value: Falldefinition A
+            value: hinter nämlich jetzt
       - forValues:
-          - "B=1"
+          - B=1
         setValues:
           - language: de
-            value: Falldefinition B
+            value: doch fallen Schüler
       - forValues:
-          - "C=1"
+          - C=1
         setValues:
           - language: de
-            value: Falldefinition C
+            value: hoch ohne Ende Teller
       - forValues:
-          - "D=1"
+          - D=1
         setValues:
           - language: de
-            value: Falldefinition D
+            value: wirklich doch sehen
       - forValues:
-          - "E=1"
+          - E=1
         setValues:
           - language: de
-            value: Falldefinition E
-  - fieldInPrimarySource:
-    locationInPrimarySource:
-    mappingRules:
-      - forValues:
-          - "07"
-        rule:
-      - forValues:
-          - "09"
-        rule:
-      - forValues:
-          - "10"
-        rule:
-      - forValues:
-          - "11"
-        rule:
-      - forValues:
-          - "12"
-        rule:
-      - forValues:
-          - "13"
-        rule:
-      - forValues:
-          - "14"
-        rule:
-      - forValues:
-          - "15"
-        rule:
-      - forValues:
-          - "16"
-        rule:
+            value: oft Schuh Opa gestern
 keyword:
   - mappingRules:
       - setValues:
           - language: de
-            value: Infektionsschutzgesetz
+            value: antworten Mensch nie Eltern
           - language: de
-            value: Infektionsschutz
+            value: Polizei kam Geld
+  - fieldInPrimarySource: DiseaseName
+    locationInPrimarySource: Meta.Disease
+    examplesInPrimarySource:
+      - Milzbrand
+      - Borreliose
+    mappingRules:
+      - rule: Assign 'de' as default for the language property of the text object.
+  - fieldInPrimarySource: DiseaseNameEN
+    locationInPrimarySource: Meta.Disease
+    examplesInPrimarySource:
+      - Anthrax
+      - Lyme disease
+    mappingRules:
+      - rule: Assign 'en' as default for the language property of the text object.
+  - fieldInPrimarySource: SpecimenName
+    locationInPrimarySource: Meta.Disease
+    examplesInPrimarySource:
+      - Bacillus anthracis
+      - Borelia burgdorferi
+    mappingRules:
+      - rule: Extract original value.
 language:
   - mappingRules:
       - setValues:
-          - "https://mex.rki.de/item/language-1"
-    comment:
+          - https://mex.rki.de/item/language-25
 publisher:
   - mappingRules:
-      - rule:
+      - rule: Set a default by using the stableTargetId of the organization-item with
+          the name 'Robert Koch-Institut'.
 relatedResource:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: IfSGBundesland
+    locationInPrimarySource: Meta.Disease
     mappingRules:
       - forValues:
-          - "0"
-        rule:
+          - '0'
+      - rule: Assign stableTargetId of the item described by ifsg resource_parent
+          mapping.
+  - fieldInPrimarySource: IfSGBundesland="1" and InBundesland
+    locationInPrimarySource: Meta.Disease
+    mappingRules:
+      - forValues:
+          - '07'
+        rule: Assign 'stable target id' of the item with identifierInPrimarySource='07'
+          as described by ifsg resource_state mapping
+      - forValues:
+          - '09'
+        rule: Assign stableTargetId of the item with identifierInPrimarySource='09' as
+          described by ifsg resource_state mapping
+      - forValues:
+          - '10'
+        rule: Assign stableTargetId of the item with identifierInPrimarySource='10' as
+          described by ifsg resource_state mapping
+      - forValues:
+          - '11'
+        rule: Assign stableTargetId of the item with identifierInPrimarySource='11' as
+          described by ifsg resource_state mapping
+      - forValues:
+          - '12'
+        rule: Assign stableTargetId of the item with identifierInPrimarySource='12' as
+          described by ifsg resource_state mapping
+      - forValues:
+          - '13'
+        rule: Assign stableTargetId of the item with identifierInPrimarySource='13' as
+          described by ifsg resource_state mapping
+      - forValues:
+          - '14'
+        rule: Assign stableTargetId of the item with identifierInPrimarySource='14' as
+          described by ifsg resource_state mapping
+      - forValues:
+          - '15'
+        rule: Assign stableTargetId of the item with identifierInPrimarySource='15' as
+          described by ifsg resource_state mapping
+      - forValues:
+          - '16'
+        rule: Assign stableTargetId of the item with identifierInPrimarySource='16' as
+          described by ifsg resource_state mapping
 resourceCreationMethod:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/resource-creation-method-3
+          - https://mex.rki.de/item/resource-creation-method-7
 resourceTypeGeneral:
   - mappingRules:
       - setValues:
-          - "https://mex.rki.de/item/resource-type-general-13"
-    comment:
-resourceTypeSpecific:
-  - mappingRules:
-      - setValues:
-          - language: de
-            value: "Meldedaten"
+          - https://mex.rki.de/item/resource-type-general-14
 rights:
   - mappingRules:
       - setValues:
           - language: de
-            value: "Gesundheitsdaten."
+            value: nass heute ziehen Pferd heute denn ohne turnen Fußball Spaß so fest
+              Himmel traurig schwimmen bis Kopf schreiben Abend groß bis vergessen wird
+              Fuß Lehrer Mama tun neun wenn hinein den Arzt Vogel Woche Leute nass Herz
+              endlich plötzlich kein dafür schaffen finden gehen bald Lehrer Straße
+              sehen essen Hand Meer ging Winter Fußball Nase zu Brot schlagen vier
+              schenken wollen die Leute springen nennen scheinen Rad Auge Polizei Mutter
+              leise Geburtstag also dich deshalb können zurück Bild werfen Wald reiten
+              sicher oben legen wir kommen sie sein am durch Straße Eltern dort fest
+              Sohn Familie reich auf schön packen Tante Katze krank Schüler Tier ich
+              schenken Geld sollen gern andere schnell jeder halbe Stunde Opa Brot Stein
+              drei Bild sehen als wenig gegen Opa ruhig Vogel Ende dir schlimm endlich
+              Buch Bett doch Minutenmir Polizei wer ich Name neun
 spatial:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: IfSGBundesland="0"
+    locationInPrimarySource: Meta.Disease
     mappingRules:
-      - setValues:
-          - language: de
-            value: "Deutschland"
-  - fieldInPrimarySource:
-    locationInPrimarySource:
-    mappingRules:
+      - rule: For the following setValues, use the values in transfromValues to match
+          with location item using the location extractor. Assign stableTargetId of the
+          Location item.
       - forValues:
-          - "01"
-        transformValues:
-            - http://www.wikidata.org/entity/Q183
-      - forValues:
-          - "02"
+          - '0'
         transformValues:
           - http://www.wikidata.org/entity/Q183
+  - fieldInPrimarySource: IfSGBundesland="1" and InBundesland
+    locationInPrimarySource: Meta.Disease
+    mappingRules:
+      - rule: For the following setValues, use the values in transformValues to match
+          with location item using the location extractor. Assign stableTargetId of the
+          Location item.
       - forValues:
-          - "03"
+          - '01'
         transformValues:
-          - http://www.wikidata.org/entity/Q183
+          - http://www.wikidata.org/entity/Q1194
+      - forValues:
+          - '02'
+        transformValues:
+          - http://www.wikidata.org/entity/Q1055
+      - forValues:
+          - '03'
+        transformValues:
+          - http://www.wikidata.org/entity/Q1197
+      - forValues:
+          - '04'
+        transformValues:
+          - http://www.wikidata.org/entity/Q1209
+      - forValues:
+          - '05'
+        transformValues:
+          - http://www.wikidata.org/entity/Q1198
+      - forValues:
+          - '06'
+        transformValues:
+          - http://www.wikidata.org/entity/Q1199
+      - forValues:
+          - '07'
+        transformValues:
+          - http://www.wikidata.org/entity/Q1200
+      - forValues:
+          - '08'
+        transformValues:
+          - http://www.wikidata.org/entity/Q985
+      - forValues:
+          - '09'
+        transformValues:
+          - http://www.wikidata.org/entity/Q980
+      - forValues:
+          - '10'
+        transformValues:
+          - http://www.wikidata.org/entity/Q1201
+      - forValues:
+          - '11'
+        transformValues:
+          - http://www.wikidata.org/entity/Q64
+      - forValues:
+          - '12'
+        transformValues:
+          - http://www.wikidata.org/entity/Q1208
+      - forValues:
+          - '13'
+        transformValues:
+          - http://www.wikidata.org/entity/Q1196
+      - forValues:
+          - '14'
+        transformValues:
+          - http://www.wikidata.org/entity/Q1202
+      - forValues:
+          - '15'
+        transformValues:
+          - http://www.wikidata.org/entity/Q1206
+      - forValues:
+          - '16'
+        transformValues:
+          - http://www.wikidata.org/entity/Q1205
 theme:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/theme-11
-    comment:
+          - https://mex.rki.de/item/theme-1
 title:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: DiseaseName + IdSchema
+    locationInPrimarySource: Meta.Disease
+    examplesInPrimarySource:
+      - Adenovirus-K(eratok)onjunktivitis + 2
+      - Milzbrand + 10
     mappingRules:
-      - rule:
+      - rule: "Construct the title after the following schema: Meldedaten nach Infektionsschutzgesetz
+          (IfSG) zu [DiseaseName] (SurvNet Schema [IdSchema]). Assign 'de' as default for
+          the language property of the text object."
 unitInCharge:
   - mappingRules:
       - forValues:
-          - "FG99"
-        rule:
+          - fg99
+        rule: Use value to match with identifier from
+          /raw-data/organigram/organizational-units.json.

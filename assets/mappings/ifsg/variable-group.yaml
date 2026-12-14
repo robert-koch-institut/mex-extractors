@@ -1,73 +1,76 @@
-# yaml-language-server: $schema=../../../../mex-assets/mappings/__schema__/VariableGroupMapping.json
-
+containedBy:
+  - fieldInPrimarySource: IdType
+    locationInPrimarySource: Meta.Field
+    mappingRules:
+      - rule: Use 'IdType' to find the respective item as described by ifsg
+          resource_disease mapping. Assign stableTargetId of the resource.
 hadPrimarySource:
   - mappingRules:
-      - rule:
+      - rule: Assign stableTargetId of primary source with identifier 'ifsg' in
+          /raw-data/primary-sources/primary-sources.json.
 identifierInPrimarySource:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: IdType+"_"+StatementAreaGroup
+    locationInPrimarySource: Meta.Field
     mappingRules:
-      - rule:
-    comment:
+      - rule: 'Construct identifier according to following schema: IdType_StatementAreaGroup,
+          e.g. 101_Clinical.'
   - fieldInPrimarySource:
-    locationInPrimarySource:
+      StatementAreaGroup="Epi|Technical|Clinical|Outbreak|Patient|AdditionalAttributes|NULL|Event|General|Labor|Address"
+    locationInPrimarySource: Meta.Field
     mappingRules:
-      - rule:
+      - rule: 'Construct identifier according to following schema: IdType_StatementAreaGroup,
+          e.g. 101_Clinical.'
       - forValues:
-          - "NULL"
-          - "AdditionalAttributes"
-      - rule:
-containedBy:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
-    mappingRules:
-      - rule:
+          - 'NULL'
+          - AdditionalAttributes
+        rule: See ifsg variable-group_entity-filter mapping.
 label:
   - fieldInPrimarySource:
-    locationInPrimarySource:
+      StatementAreaGroup="Epi|Technical|Clinical|Outbreak|Patient|AdditionalAttributes|NULL|Event|General|Labor|Address"'
+    locationInPrimarySource: Meta.Field
     mappingRules:
       - forValues:
           - Epi
         setValues:
-          - value: Epidemiologische Informationen
+          - value: nach neben sich draußen später
             language: de
       - forValues:
           - Technical
         setValues:
-          - value: Technische Angaben
+          - value: Hilfe Pferd Straße
             language: de
       - forValues:
           - Clinical
         setValues:
-          - value: Klinische Informationen
+          - value: wie Geld hinter schreien
             language: de
       - forValues:
           - Outbreak
         setValues:
-          - value: Informationen zum Ausbruch
+          - value: sonst rufen von werden Haus
             language: de
       - forValues:
           - Patient
         setValues:
-          - value: Patienteninformationen
+          - value: Jahr turnen Pferd Hunger
             language: de
       - forValues:
           - Event
         setValues:
-          - value: Informationen zum Ereignis
+          - value: Leute Schuh schauen Haare Wasser
             language: de
       - forValues:
           - General
         setValues:
-          - value: Administrative Angaben
+          - value: hören Teller sieben Tante
             language: de
       - forValues:
           - Labor
         setValues:
-          - value: Laborinformationen
+          - value: Sache alt unser halbe
             language: de
       - forValues:
           - Address
         setValues:
-          - value: Adressinformationen
+          - value: Kopf Fisch zehn dumm
             language: de
