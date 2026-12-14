@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changes
 
+- mock the wikidata location lookup centrally as `mocked_wikidata_locations` fixture
 - upgrade mex-model to 5.3
 - BREAKING: rename `publisher` to `invenio` (module, dagster job, asset names and
   entrypoint)
@@ -25,11 +26,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - split csv publishing out of `invenio` into its own `downloadable_files` module and job
 - sensor triggers all publishing jobs: invenio, downloadable_files and datenkompass
 - schedule the locations extractor like every other extractor
-- kvis: update resource to new mapping, add `geopoliticalResolution` and match
-  `spatial` with wikidata locations
-- tests: mock the wikidata location lookup centrally in the `mocked_wikidata_locations`
-  fixture and use the shared `extracted_locations` fixture in the biospecimen,
-  grippeweb and kvis tests
 
 ### Deprecated
 
