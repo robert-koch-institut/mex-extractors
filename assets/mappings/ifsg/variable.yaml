@@ -1,76 +1,93 @@
-# yaml-language-server: $schema=../../../../mex-assets/mappings/__schema__/VariableMapping.json
-
 belongsTo:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: IdType+"_"+StatementAreaGroup
+    locationInPrimarySource: Meta.Field
     mappingRules:
-        rule:
+      - rule: Use 'IdType_StatementAreaGroup' to identify the respective variable-group
+          item described by ifsg variable-group mapping.
 dataType:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: IdDataType="0|1|2|3|4|5|6|7|8|9|10|11|20|21|22"
+    locationInPrimarySource: Meta.Field
     mappingRules:
-      - forValues:
-          - "0"
-          - "20"
-          - "22"
-        rule:
-      - forValues:
-          - "1"
-          - "4"
-          - "5"
-          - "6"
-          - "7"
-          - "9"
-          - "10"
-          - "11"
-        setValues: https://mex.rki.de/item/data-type-2
-      - forValues:
-          - "2"
-          - "21"
-        setValues: https://mex.rki.de/item/data-type-1
-      - forValues:
-          - "3"
-        setValues: https://mex.rki.de/item/data-type-4
-      - forValues:
-          - "8"
-        setValues: https://mex.rki.de/item/data-type-3
+      - rule: Get number of data type for each variable from the fieldInPrimarySource
+          IdDataType. Then get the name of the data type in the field DataTypeName.
+  - fieldInPrimarySource: DataTypeName
+    locationInPrimarySource: Meta.DataType
+    examplesInPrimarySource:
+      - DateTime
+      - String10
+      - Boolean
+    mappingRules:
+      - rule: First get the the number for each variable from the field IdDataType in
+          Meta.Field. Then match the number with the field DataTypeName Meta.DataType to
+          get the name of the data type.
 description:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: GuiTooltip
+    locationInPrimarySource: Meta.Field
+    examplesInPrimarySource:
+      - Körpertemperatur größer oder gleich 38,5 Grad Celsius
     mappingRules:
-        rule:
+      - rule: Assign 'de' as default for the language property of the text object.
 hadPrimarySource:
   - mappingRules:
-        rule:
+      - rule: Assign stableTargetId of primary source with identifier 'ifsg' in
+          /raw-data/primary-sources/primary-sources.json.
 identifierInPrimarySource:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: "'variable_' + IdField + IdSchema"
+    locationInPrimarySource: Meta.Field + Meta.Schema2Field
+    examplesInPrimarySource:
+      - "'102100' + '9'"
     mappingRules:
-        rule:
+      - rule: Get the IdField from Meta.Field and get the corresponding IdSchema from
+          Meta.Schema2Field. Add the IdSchema as suffix. Combine values using separator
+          '_'. Extract a variable for each IdSchema separately.
 label:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: GuiText
+    locationInPrimarySource: Meta.Field
+    examplesInPrimarySource:
+      - Krankheitsform (berechnet)
+      - hämorragischer Verlauf
+      - Krankheitsform
     mappingRules:
-        rule:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+      - rule: Assign 'de' as default for the language property of the text object.
+  - fieldInPrimarySource: IdFieldType
+    locationInPrimarySource: Meta.Field
     mappingRules:
       - forValues:
-          - "3"
-          - "4"
-        rule:
-    comment:
+          - '3'
+          - '4'
+        rule: "Add the following suffix to each value: '[GuiText] (berechneter Wert)', e.g.
+          Krankheitsform (berechnet) (berechneter Wert), hämorragischer Verlauf (berechneter
+          Wert)."
 usedIn:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: resource_disease_ + IdType + IdSchema = IdSchema of variable
+    locationInPrimarySource: Meta.Field + Meta.Schema2Type
     mappingRules:
-        rule:
+      - rule: Match with identifierInPrimarySource of resource_disease item. IdSchema
+          has to match the IdSchema of the identifierInPrimarySource of the variable, so
+          that variable with IdSchema=7 links to resource with IdSchema=7.
+          "resource_disease_ + IdType + IdSchema" works as identifierInPrimarySource of
+          resource_disease. Assign stableTargetId of the resource_disease item.
 valueSet:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: ItemName
+    locationInPrimarySource: Meta.Item
+    examplesInPrimarySource:
+      - Milzbrandsepsis
+      - Hautmilzbrand
+      - Lungenmilzbrand
     mappingRules:
-        rule:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+      - rule: SELECT IdField, IdCatalogue FROM Meta.Field. Use value of IdCatalogue to
+          query the items of the catalog by SELECT IdCatalogue="value", IdItem FROM
+          Meta.Catalogue2Item. You get a list of items. For each item use IdItem to find
+          out the name of the item by SELECT IdItem, ItemName FROM Meta.Item
+  - fieldInPrimarySource: ItemNameEN
+    locationInPrimarySource: Meta.Item
     mappingRules:
-        rule:
+      - rule: 'SELECT IdField, IdCatalogue FROM Meta.Field. Use value of IdCatalogue to query
+          the items of the catalog by SELECT IdCatalogue="value", IdItem FROM Meta.Catalogue2Item.
+          You get a list of items. For each item use IdItem to find out the name of the item
+          by SELECT IdItem, ItemNameEn FROM Meta.Catalogue2Item. Only extract Items that belong
+          to fields that are applicable for MAX IdSchema. Example query for this: SELECT  DISTINCT
+          IdSchema, I.IdItem, I.ItemName, I.ItemNameEN FROM    Meta.Field AS F INNER JOIN
+          Meta.Catalogue2Item AS CI ON F.IdCatalogue = CI.IdCatalogue INNER JOIN Meta.Item
+          AS I ON CI.IdItem = I.IdItem INNER JOIN Meta.Catalogue2Item2Schema AS CIS ON CI.IdCatalogue2Item
+          = CIS.IdCatalogue2Item ORDER BY IdItem, IdSchema '
