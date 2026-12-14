@@ -9,7 +9,9 @@ from mex.extractors.datenkompass.filter import (
     filter_merged_resources_by_unit,
     find_descendant_units,
 )
-from mex.extractors.datenkompass.models.mapping import DatenkompassFilterMapping
+from mex.extractors.datenkompass.models.mapping import (
+    DatenkompassFilterMapping,
+)
 from mex.extractors.settings import ExtractorsSettings
 
 if TYPE_CHECKING:
