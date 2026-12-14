@@ -173,5 +173,5 @@ title:
 unitInCharge:
   - mappingRules:
       - forValues:
-          - c1
+          - C1
         rule: Use value to match with organigramm connector.

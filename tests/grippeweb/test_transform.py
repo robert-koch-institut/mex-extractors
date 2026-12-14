@@ -1,16 +1,8 @@
 from typing import TYPE_CHECKING, Any
 
 import pytest
-from pytest import MonkeyPatch
 
-from mex.common.models import ExtractedLocation, ExtractedOrganization
-from mex.common.types import (
-    MergedContactPointIdentifier,
-    MergedOrganizationIdentifier,
-    Text,
-    TextLanguage,
-)
-from mex.extractors.grippeweb import transform
+from mex.common.models import ExtractedOrganization
 from mex.extractors.grippeweb.extract import extract_grippeweb_organizations
 from mex.extractors.grippeweb.transform import (
     get_or_create_external_partner,
@@ -28,6 +20,7 @@ if TYPE_CHECKING:
     from mex.common.models import (
         AccessPlatformMapping,
         ExtractedAccessPlatform,
+        ExtractedLocation,
         ExtractedOrganizationalUnit,
         ExtractedPerson,
         ExtractedResource,
@@ -35,6 +28,10 @@ if TYPE_CHECKING:
         ResourceMapping,
         VariableGroupMapping,
         VariableMapping,
+    )
+    from mex.common.types import (
+        MergedContactPointIdentifier,
+        MergedOrganizationIdentifier,
     )
 
 
@@ -78,19 +75,8 @@ def test_transform_grippeweb_resource_mapping_to_extracted_resource(  # noqa: PL
     mocked_units_by_identifier_in_primary_source: dict[
         str, ExtractedOrganizationalUnit
     ],
-    monkeypatch: MonkeyPatch,
+    extracted_locations: list[ExtractedLocation],
 ) -> None:
-    germany = ExtractedLocation(
-        hadPrimarySource=get_extracted_primary_source_id_by_name("wikidata"),
-        identifierInPrimarySource="Q183",
-        name=[Text(value="Ort Q183", language=TextLanguage.DE)],
-    )
-    location_id_by_url = {
-        "http://www.wikidata.org/entity/Q183": germany.stableTargetId,
-    }
-    monkeypatch.setattr(
-        transform, "get_wikidata_location_id_by_qid_or_url", location_id_by_url.get
-    )
     parent_mapping = grippeweb_resource_mappings[0]
     parent_resource = transform_grippeweb_resource_mapping_to_extracted_resource(
         parent_mapping,
@@ -247,7 +233,7 @@ def test_transform_grippeweb_resource_mapping_to_extracted_resource(  # noqa: PL
                 "language": "de",
             }
         ],
-        "spatial": [germany.stableTargetId],
+        "spatial": [extracted_locations[0].stableTargetId],
         "start": ["2020"],
         "stateOfDataProcessing": ["https://mex.rki.de/item/data-processing-state-5"],
         "theme": ["https://mex.rki.de/item/theme-36"],

@@ -45,27 +45,27 @@ def mocked_kvis(
 def mocked_kvisfieldvalues() -> list[KVISFieldValues]:
     return [
         KVISFieldValues(
-            field_value_list_name="STRING",
+            field_value_list_name="KreisFV",
             field_value="one",
             field_value_long_text="the number one",
         ),
         KVISFieldValues(
-            field_value_list_name="STRING",
+            field_value_list_name="KreisFV",
             field_value="two",
             field_value_long_text="the number two",
         ),
         KVISFieldValues(
-            field_value_list_name="STRING",
+            field_value_list_name="KreisFV",
             field_value="three",
             field_value_long_text="the number three",
         ),
         KVISFieldValues(
-            field_value_list_name="BOOL",
+            field_value_list_name="SexFV",
             field_value="0",
             field_value_long_text="it is false",
         ),
         KVISFieldValues(
-            field_value_list_name="BOOL",
+            field_value_list_name="SexFV",
             field_value="1",
             field_value_long_text="it is true",
         ),
@@ -89,7 +89,7 @@ def mocked_kvisvariables() -> list[KVISVariables]:
             field_description="some text field",
             field_name_short="str",
             field_name_long="string",
-            fvlist_name="STRING",
+            fvlist_name="KreisFV",
         ),
         KVISVariables(
             file_type="file with strings and bools",
@@ -97,6 +97,6 @@ def mocked_kvisvariables() -> list[KVISVariables]:
             field_description="a boolean field for flagging",
             field_name_short="bool",
             field_name_long="boolean",
-            fvlist_name="BOOL",
+            fvlist_name="SexFV",
         ),
     ]

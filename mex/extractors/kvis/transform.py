@@ -26,6 +26,7 @@ from mex.extractors.primary_source.helpers import (
 from mex.extractors.settings import ExtractorsSettings
 from mex.extractors.wikidata.helpers import (
     get_wikidata_extracted_organization_id_by_name,
+    get_wikidata_location_id_by_qid_or_url,
 )
 
 if TYPE_CHECKING:
@@ -78,6 +79,11 @@ def transform_kvis_resource_to_extracted_resource() -> ExtractedResource:
         if mapping.publisher.get_mappable_values()
         else None
     )
+    spatial = [
+        location_id
+        for wikidata_id in mapping.spatial.get_mappable_values()
+        if (location_id := get_wikidata_location_id_by_qid_or_url(wikidata_id))
+    ]
     unit_in_charge = (
         get_unit_merged_id_by_synonym(mapping.unitInCharge.get_mappable_values()[0])
         if mapping.unitInCharge.get_mappable_values()
@@ -94,6 +100,7 @@ def transform_kvis_resource_to_extracted_resource() -> ExtractedResource:
         description=mapping.description.get_static_values(),
         documentation=mapping.documentation.get_static_values(),
         externalPartner=external_partner,
+        geopoliticalResolution=mapping.geopoliticalResolution.get_static_values(),
         hadPrimarySource=get_extracted_primary_source_id_by_name("kvis"),
         hasCodingSystem=mapping.hasCodingSystem.get_static_values(),
         hasLegalBasis=mapping.hasLegalBasis.get_static_values(),
@@ -110,7 +117,7 @@ def transform_kvis_resource_to_extracted_resource() -> ExtractedResource:
         resourceCreationMethod=mapping.resourceCreationMethod.get_static_values(),
         resourceTypeGeneral=mapping.resourceTypeGeneral.get_static_values(),
         resourceTypeSpecific=mapping.resourceTypeSpecific.get_static_values(),
-        spatial=mapping.spatial.get_static_values(),
+        spatial=spatial,
         start=mapping.start.get_static_values(),
         theme=mapping.theme.get_static_values(),
         title=mapping.title.get_static_values(),
