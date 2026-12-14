@@ -92,13 +92,7 @@ def synopse_study_overviews() -> list[Datensatzuebersicht]:
             studien_id="12345",
             dstyp_id=17,
             titel_datenset="set1",
-            synopse_id="1",
-        ),
-        Datensatzuebersicht(
-            studien_id="12345",
-            dstyp_id=17,
-            titel_datenset="set1",
-            synopse_id="2",
+            synopse_id="synopse1",
         ),
         Datensatzuebersicht(
             studien_id="studie1",

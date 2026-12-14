@@ -140,11 +140,7 @@ def transform_synopse_variables_belonging_to_same_variable_group_to_mex_variable
     Returns:
         List of ExtractedVariable
     """
-    resource_identifiers_by_synopse_id: dict[str, list[str]] = {}
-    for study in study_overviews:
-        resource_identifiers_by_synopse_id.setdefault(study.synopse_id, []).append(
-            f"{study.studien_id}-{study.titel_datenset}-{study.dstyp_id}"
-        )
+    study_by_studien_id = {study.studien_id: study for study in study_overviews}
     # groupby requires sorted iterable
     variables = sorted(variables, key=lambda x: x.symopse_id)
 
@@ -155,33 +151,33 @@ def transform_synopse_variables_belonging_to_same_variable_group_to_mex_variable
     ):
         levels = list(levels_iter)
         variable = levels[0]
-        resource_identifiers = [
-            resource_identifier
-            for resource_identifier in resource_identifiers_by_synopse_id.get(
-                symopse_id, []
-            )
-            if resource_identifier
-            in synopse_extracted_resources_by_identifier_in_primary_source
-        ]
-        if not resource_identifiers:
+        if str(variable.studie_id2) in study_by_studien_id:
+            study = study_by_studien_id[str(variable.studie_id2)]
+        else:
             continue
-        used_in = [
-            synopse_extracted_resources_by_identifier_in_primary_source[
+        resource_identifier = (
+            f"{study.studien_id}-{study.titel_datenset}-{study.dstyp_id}"
+        )
+        variable_group_identifier = f"{variable.textbox5}-{resource_identifier}"
+        belongs_to: list[MergedVariableGroupIdentifier] = []
+        if (
+            variable_group_identifier
+            in synopse_variable_groups_by_identifier_in_primary_source
+        ):
+            belongs_to = [
+                synopse_variable_groups_by_identifier_in_primary_source[
+                    variable_group_identifier
+                ].stableTargetId
+            ]
+        if (
+            resource_identifier
+            in synopse_extracted_resources_by_identifier_in_primary_source
+        ):
+            used_in = synopse_extracted_resources_by_identifier_in_primary_source[
                 resource_identifier
             ].stableTargetId
-            for resource_identifier in resource_identifiers
-        ]
-        belongs_to: list[MergedVariableGroupIdentifier] = [
-            synopse_variable_groups_by_identifier_in_primary_source[
-                variable_group_identifier
-            ].stableTargetId
-            for resource_identifier in resource_identifiers
-            if (
-                variable_group_identifier
-                := f"{variable.textbox5}-{resource_identifier}"
-            )
-            in synopse_variable_groups_by_identifier_in_primary_source
-        ]
+        else:
+            continue
 
         extracted_variables.append(
             ExtractedVariable(

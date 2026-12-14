@@ -89,11 +89,7 @@ def get_wikidata_location_id_by_qid_or_url(
         ExtractedLocation stableTargetId if a matching location is found.
         None if the id is malformed, unknown or the location has no label.
     """
-    try:
-        wikidata_location = get_wikidata_location(qid_or_url)
-    except ValueError:
-        return None
-    if wikidata_location and (
+    if (wikidata_location := get_wikidata_location(qid_or_url)) and (
         extracted_location := transform_wikidata_location_to_extracted_location(
             wikidata_location, get_extracted_primary_source_id_by_name("wikidata")
         )
