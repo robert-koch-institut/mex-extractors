@@ -14,7 +14,7 @@ def test_ldap_connector_get_person_by_employee_id(
 ) -> None:
     """Test fetching Roland Resolved by employee ID using LDAPConnector."""
     ldap = LDAPConnector.get()
-    person = ldap.get_person(employee_id="42")
+    person = ldap.get_person(employee_id="00000000-0000-4000-8000-000000000001")
 
     assert person == ldap_roland_resolved
 

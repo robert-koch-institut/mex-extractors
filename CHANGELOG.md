@@ -25,6 +25,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - split csv publishing out of `invenio` into its own `downloadable_files` module and job
 - sensor triggers all publishing jobs: invenio, downloadable_files and datenkompass
 - schedule the locations extractor like every other extractor
+- upgrade mex-testing to 2.0.0 for http-test-server, sql-testing-seed and slapd
+- use the mex-testing slapd image and its bundled ldap seed, drop local ldif files and
+  align the ldap test fixtures with it
 
 ### Deprecated
 

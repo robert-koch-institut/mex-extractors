@@ -42,7 +42,9 @@ def test_extract_blueant_project_leaders(
     blueant_sources = [blueant_source, blueant_source, blueant_source]
     persons = extract_blueant_project_leaders(blueant_sources)
 
-    assert persons == {"42": roland_resolved.stableTargetId}
+    assert persons == {
+        "00000000-0000-4000-8000-000000000001": roland_resolved.stableTargetId
+    }
 
 
 @pytest.mark.usefixtures("mocked_ldap")

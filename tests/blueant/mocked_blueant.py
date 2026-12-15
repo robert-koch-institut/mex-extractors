@@ -27,7 +27,7 @@ MOCKED_API_SOURCE = {
 MOCKED_RESOLVED_ATTRIBUTES = {
     "client_names": ["Robert Koch-Institut"],
     "department": "C1: Sub Unit",
-    "projectLeaderEmployeeId": "42",
+    "projectLeaderEmployeeId": "00000000-0000-4000-8000-000000000001",
     "status": "Projektumsetzung",
     "type_": "Standardprojekt",
 }
