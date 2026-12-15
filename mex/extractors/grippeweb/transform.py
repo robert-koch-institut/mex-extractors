@@ -16,7 +16,6 @@ from mex.extractors.primary_source.helpers import (
     get_extracted_primary_source_id_by_name,
 )
 from mex.extractors.sinks import load
-from mex.extractors.utils import model_copy_validated
 from mex.extractors.wikidata.helpers import get_wikidata_location_id_by_qid_or_url
 
 if TYPE_CHECKING:
@@ -65,8 +64,8 @@ def transform_grippeweb_resource_mappings_to_extracted_resources(  # noqa: PLR09
             grippeweb_child_resource_mapping,
         )
     )
-    return parent_resource, model_copy_validated(
-        child_resource, {"relatedResource": [parent_resource.stableTargetId]}
+    return parent_resource, child_resource.model_copy_validated(
+        {"relatedResource": [parent_resource.stableTargetId]}
     )
 
 

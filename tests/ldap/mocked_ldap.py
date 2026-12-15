@@ -29,17 +29,21 @@ if TYPE_CHECKING:
     )
 
 
+# TODO(ND): The LDAP fixtures below mirror the seeds from mex-testing.
+#           Try to get rid off them here to prevent drift.
+
+
 @pytest.fixture
 def ldap_roland_resolved() -> LDAPPerson:
     return LDAPPerson(
         sAMAccountName="ResolvedR",
-        employeeID="42",
+        employeeID="00000000-0000-4000-8000-000000000001",
         sn="Resolved",
         givenName=["Roland"],
         displayName="Resolved, Roland",
         objectGUID=UUID(int=1, version=4),
         department="parent-unit",
-        departmentNumber="FG99",
+        departmentNumber="fg99",
         mail=["resolvedr@rki.de"],
     )
 
@@ -64,12 +68,12 @@ def roland_resolved(
 def ldap_juturna_felicitas() -> LDAPPerson:
     return LDAPPerson(
         sAMAccountName="FelicitasJ",
-        employeeID="70",
+        employeeID="00000000-0000-4000-8000-000000000002",
         sn="Felicitás",
         givenName=["Juturna"],
         displayName="Felicitás, Juturna",
         objectGUID=UUID(int=2, version=4),
-        department="FG99",
+        department="fg99",
         mail=["felicitasj@rki.de"],
     )
 
@@ -94,12 +98,12 @@ def juturna_felicitas(
 def ldap_frieda_fictitious() -> LDAPPerson:
     return LDAPPerson(
         sAMAccountName="FictitiousF",
-        employeeID="71",
+        employeeID="00000000-0000-4000-8000-000000000003",
         sn="Fictitious",
         givenName=["Frieda"],
         displayName="Fictitious, Frieda, Dr.",
         objectGUID=UUID(int=3, version=4),
-        department="FG99",
+        department="fg99",
         mail=["fictitiousf@rki.de"],
     )
 
@@ -123,7 +127,7 @@ def frieda_fictitious(
 @pytest.fixture
 def ldap_contact_point() -> LDAPFunctionalAccount:
     return LDAPFunctionalAccount(
-        sAMAccountName="ContactC",
+        sAMAccountName="contactc",
         objectGUID=UUID(int=4, version=4),
         mail=["contactc@rki.de"],
         ou="Funktion",
