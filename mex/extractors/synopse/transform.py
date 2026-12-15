@@ -39,7 +39,6 @@ from mex.extractors.primary_source.helpers import (
 )
 from mex.extractors.settings import ExtractorsSettings
 from mex.extractors.sinks import load
-from mex.extractors.utils import model_copy_validated
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -562,7 +561,7 @@ def transform_synopse_projects_to_mex_activities(
                 activity_stable_target_id_by_short_name[anschlussprojekt],
             )
             child_activities.append(
-                model_copy_validated(activity, {"succeeds": [succeeds]})
+                activity.model_copy_validated({"succeeds": [succeeds]})
             )
         else:
             non_child_activities.append(activity)

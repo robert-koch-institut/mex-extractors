@@ -25,7 +25,6 @@ from mex.extractors.pipeline import run_job_in_process
 from mex.extractors.settings import ExtractorsSettings
 from mex.extractors.sinks.ndjson import NdjsonSink
 from mex.extractors.sinks.s3 import S3Sink
-from mex.extractors.utils import model_copy_validated
 
 if TYPE_CHECKING:
     from mex.extractors.invenio.models import InvenioItemsLike
@@ -142,7 +141,7 @@ def test_invenio_sink_load(
     monkeypatch.setattr(
         settings,
         "invenio",
-        model_copy_validated(settings.invenio, {"sink": sink_name}),
+        settings.invenio.model_copy_validated({"sink": sink_name}),
     )
 
     sink = MagicMock()

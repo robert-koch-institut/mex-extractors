@@ -70,9 +70,7 @@ services:
       - ./dagster-compose.yaml:/app/dagster/dagster.yaml:ro
       - dagster:/app/work:rw
   http-test-server:
-    # TEMP: build from mex-testing branch until model 5.3 is released, then re-pin image
-    build:
-      context: https://github.com/robert-koch-institut/mex-testing.git#feature/model-5.3
+    image: ghcr.io/robert-koch-institut/mex-testing:2.0.0@sha256:c089db824e6c2cf0a614db6a771a1b77b610494ea03bbd791152a27258df64c2
     ports:
       - 8050:8050
     healthcheck:
@@ -82,7 +80,7 @@ services:
       retries: 5
       start_period: 10s
   slapd:
-    image: thoteam/slapd-server-mock@sha256:f1f976cab47facefc1128d7ebd6b26e20c725fbb990b07e40e79801ec8b77b1f
+    image: ghcr.io/robert-koch-institut/mex-testing/slapd:2.0.0@sha256:a9bed58411e2c7cb8ce037f2a190158039261e13fb19275191e63816b660bcef
     platform: linux/amd64
     ports:
       - 636:636
@@ -97,7 +95,6 @@ services:
         aliases:
           - ldapmock.local
     volumes:
-      - ./assets/raw-data/ldap/:/bootstrap/
       - slapd-ssl:/etc/ldap/ssl
   mailpit:
     image: axllent/mailpit:v1.34@sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e
@@ -157,10 +154,7 @@ services:
       retries: 10
       start_period: 30s
   sql-testing-seed:
-    # TEMP: build from mex-testing branch until model 5.3 is released, then re-pin image
-    build:
-      context: https://github.com/robert-koch-institut/mex-testing.git#feature/model-5.3
-      dockerfile: sql-testing-seed.Dockerfile
+    image: ghcr.io/robert-koch-institut/mex-testing/sql-testing-seed:2.0.0@sha256:b81716b09b306048bb24e628b67dbb2442afa41e3a2c95a605e4b5515ab515ef
     depends_on:
       mssql:
         condition: service_healthy
