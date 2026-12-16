@@ -174,4 +174,4 @@ unitInCharge:
   - mappingRules:
       - forValues:
           - C1
-        rule: Use value to match with organigramm connector.
+        rule: Use value to match with organigram connector.
