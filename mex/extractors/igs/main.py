@@ -3,9 +3,6 @@ from typing import Any
 from dagster import asset
 
 from mex.common.cli import entrypoint
-from mex.common.ldap.transform import (
-    transform_ldap_functional_account_to_extracted_contact_point,
-)
 from mex.common.models import (
     AccessPlatformMapping,
     ExtractedAccessPlatform,
@@ -20,9 +17,9 @@ from mex.common.types import MergedResourceIdentifier, MergedVariableGroupIdenti
 from mex.extractors.assets import load_yaml
 from mex.extractors.igs.extract import (
     extract_endpoint_counts,
+    extract_igs_contact_points_by_mail,
     extract_igs_info,
     extract_igs_schemas,
-    extract_ldap_actors_by_mail,
     extract_seq_repo_resource_ids_by_pathogen,
 )
 from mex.extractors.igs.filter import filter_igs_schemas
@@ -34,9 +31,6 @@ from mex.extractors.igs.transform import (
     transformed_igs_schemas_to_variable_group,
 )
 from mex.extractors.pipeline.base import run_job_in_process
-from mex.extractors.primary_source.helpers import (
-    get_extracted_primary_source_id_by_name,
-)
 from mex.extractors.settings import ExtractorsSettings
 from mex.extractors.sinks import load
 
@@ -90,19 +84,11 @@ def igs_extracted_contact_points_by_mail_str(
     igs_resource_mapping: dict[str, Any],
     igs_access_platform_mapping: dict[str, Any],
 ) -> dict[str, ExtractedContactPoint]:
-    """Extract IGS contact points by mail."""
-    igs_actors_by_mail = extract_ldap_actors_by_mail(
+    """Look up and load IGS contact points by mail, abort if a mailbox is missing."""
+    return extract_igs_contact_points_by_mail(
         ResourceMapping.model_validate(igs_resource_mapping),
         AccessPlatformMapping.model_validate(igs_access_platform_mapping),
     )
-    extracted_contact_points = {
-        mail: transform_ldap_functional_account_to_extracted_contact_point(
-            actor, get_extracted_primary_source_id_by_name("ldap")
-        )
-        for mail, actor in igs_actors_by_mail.items()
-    }
-    load(extracted_contact_points.values())
-    return extracted_contact_points
 
 
 @asset(group_name="igs")

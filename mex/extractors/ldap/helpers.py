@@ -22,7 +22,7 @@ from mex.extractors.wikidata.helpers import (
 )
 
 if TYPE_CHECKING:
-    from mex.common.models import ExtractedPerson
+    from mex.common.models import ExtractedContactPoint, ExtractedPerson
     from mex.common.types import (
         MergedContactPointIdentifier,
         MergedPersonIdentifier,
@@ -149,3 +149,31 @@ def get_ldap_merged_contact_id_by_mail(
     )
     load([extracted_contact_point])
     return extracted_contact_point.stableTargetId
+
+
+@lru_cache(maxsize=1024)
+def get_ldap_extracted_contact_point_by_mail(mail: str) -> ExtractedContactPoint:
+    """Look up an LDAP functional account by mail, load and return the contact point.
+
+    Unlike `get_ldap_merged_contact_id_by_mail`, this raises if the mailbox is missing
+    or ambiguous, for extractors that must not run without their contact point.
+
+    Args:
+        mail: functional account mail
+
+    Raises:
+        EmptySearchResultError: If no functional account matches the mail
+        FoundMoreThanOneError: If more than one functional account matches the mail
+
+    Returns:
+        Extracted contact point
+    """
+    connector = LDAPConnector.get()
+    extracted_contact_point = (
+        transform_ldap_functional_account_to_extracted_contact_point(
+            connector.get_functional_account(mail=mail),
+            get_extracted_primary_source_id_by_name("ldap"),
+        )
+    )
+    load([extracted_contact_point])
+    return extracted_contact_point

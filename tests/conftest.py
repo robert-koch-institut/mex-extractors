@@ -25,6 +25,7 @@ from mex.common.wikidata.transform import (
     transform_wikidata_organization_to_extracted_organization,
 )
 from mex.extractors.ldap.helpers import (
+    get_ldap_extracted_contact_point_by_mail,
     get_ldap_extracted_person_by_query,
     get_ldap_merged_contact_id_by_mail,
 )
@@ -100,6 +101,7 @@ def isolate_caches() -> None:
     cached_load_extracted_primary_source_by_name.cache_clear()
     get_ldap_extracted_person_by_query.cache_clear()
     get_ldap_merged_contact_id_by_mail.cache_clear()
+    get_ldap_extracted_contact_point_by_mail.cache_clear()
     get_wikidata_extracted_organization_id_by_name.cache_clear()
     get_wikidata_organization_mapping.cache_clear()
 

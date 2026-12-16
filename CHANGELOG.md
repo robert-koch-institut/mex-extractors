@@ -25,6 +25,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - split csv publishing out of `invenio` into its own `downloadable_files` module and job
 - sensor triggers all publishing jobs: invenio, downloadable_files and datenkompass
 - schedule the locations extractor like every other extractor
+- confluence_vvt, igs and open_data look up LDAP persons and contact points through
+  the shared `mex.extractors.ldap.helpers` instead of using the LDAP connector, models
+  and transforms directly
 
 ### Deprecated
 
@@ -35,6 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `MEX_EXTRACTORS_DATENKOMPASS__SCHEDULE` and the datenkompass cron schedule,
   datenkompass is now triggered by the monitor sensor
+- remove the dead `sync-persons` entry point
 
 ### Fixed
 

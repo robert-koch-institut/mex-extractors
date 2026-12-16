@@ -3,11 +3,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from mex.common.ldap.extract import get_merged_ids_by_query_string
 from mex.common.types import TextLanguage
 from mex.extractors.confluence_vvt.connector import ConfluenceVvtConnector
 from mex.extractors.confluence_vvt.extract import (
-    extract_confluence_vvt_authors,
+    extract_confluence_vvt_merged_person_ids_by_query,
     fetch_all_vvt_pages_ids,
     get_all_persons_from_all_pages,
     get_contact_from_page,
@@ -17,9 +16,6 @@ from mex.extractors.confluence_vvt.extract import (
 from mex.extractors.confluence_vvt.transform import (
     transform_confluence_vvt_activities_to_extracted_activities,
     transform_confluence_vvt_page_to_extracted_activity,
-)
-from mex.extractors.primary_source.helpers import (
-    get_extracted_primary_source_id_by_name,
 )
 from mex.extractors.settings import ExtractorsSettings
 
@@ -39,7 +35,7 @@ def test_transform_confluence_vvt_page_to_extracted_activity(
     expected = {
         "hadPrimarySource": "dhVuI8dsGq7mwtc1xzj3be",
         "identifierInPrimarySource": "2024-002",
-        "contact": ["6rqNvZSApUHlz8GkkVP48"],
+        "contact": ["eXA2Qj5pKmI7HXIgcVqCfz"],  # Roland Resolved
         "responsibleUnit": ["6rqNvZSApUHlz8GkkVP48"],
         "title": [{"value": "Test Title"}],
         "abstract": [
@@ -51,6 +47,10 @@ def test_transform_confluence_vvt_page_to_extracted_activity(
                 "title": "Eintrag im Verzeichnis der Verarbeitungstätigkeiten des RKI",
                 "url": f"{confluence_vvt_url}/pages/viewpage.action?pageId=123457",
             }
+        ],
+        "involvedPerson": [
+            "eXA2Qj5pKmI7HXIgcVqCfz",  # Roland Resolved
+            "cpKNwpoZTQ4GpIzBgO8DMx",  # Juturna Felicitás
         ],
         "involvedUnit": ["6rqNvZSApUHlz8GkkVP48", "cjna2jitPngp6yIV63cdi9"],
         "identifier": "kHcfyrJH1yCdwNJmtgm40",
@@ -65,9 +65,8 @@ def test_transform_confluence_vvt_page_to_extracted_activity(
         page_data, confluence_vvt_activity_mapping
     )
 
-    ldap_authors = extract_confluence_vvt_authors(contacts + involved_persons)
-    merged_ids_by_query_string = get_merged_ids_by_query_string(
-        ldap_authors, get_extracted_primary_source_id_by_name("ldap")
+    merged_ids_by_query_string = extract_confluence_vvt_merged_person_ids_by_query(
+        contacts + involved_persons
     )
 
     extracted_activity = transform_confluence_vvt_page_to_extracted_activity(
@@ -93,9 +92,8 @@ def test_transform_confluence_vvt_page_to_extracted_activities(
         all_pages, confluence_vvt_activity_mapping
     )
 
-    ldap_authors = extract_confluence_vvt_authors(all_persons)
-    merged_ids_by_query_string = get_merged_ids_by_query_string(
-        ldap_authors, get_extracted_primary_source_id_by_name("ldap")
+    merged_ids_by_query_string = extract_confluence_vvt_merged_person_ids_by_query(
+        all_persons
     )
     extracted_activities = transform_confluence_vvt_activities_to_extracted_activities(
         all_pages,
