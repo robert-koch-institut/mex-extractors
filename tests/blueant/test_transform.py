@@ -13,6 +13,7 @@ from mex.extractors.blueant.transform import (
 from mex.extractors.primary_source.helpers import (
     get_extracted_primary_source_id_by_name,
 )
+from tests.ldap.mocked_ldap import ROLAND_RESOLVED_EMPLOYEE_ID
 
 if TYPE_CHECKING:
     from mex.common.models import ActivityMapping, ExtractedOrganizationalUnit
@@ -29,7 +30,7 @@ def test_transform_blueant_sources_to_extracted_activities(
     ],
 ) -> None:
     stable_target_ids_by_employee_id = {
-        "42": MergedPersonIdentifier.generate(seed=99),
+        ROLAND_RESOLVED_EMPLOYEE_ID: MergedPersonIdentifier.generate(seed=99),
     }
     mex_sources = transform_blueant_sources_to_extracted_activities(
         [blueant_source, blueant_source_without_leader],

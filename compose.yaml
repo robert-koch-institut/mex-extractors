@@ -137,6 +137,7 @@ services:
       - MEX_IDENTITY_PROVIDER=graph
       # integration tests use `admin_key`, which may also flush the graph between tests
       - MEX_BACKEND_API_KEY_DATABASE={"admin":["admin_key"]}
+      - MEX_BACKEND_ENABLE_GRAPH_FLUSH=true
       # LDAP lookups (`POST /ldap/_search`) resolve against slapd; memberOf/affiliation
       # need the organigram units, primary sources and the RKI wikidata organization
       - MEX_LDAP_URL=ldap://cn=admin,dc=ldapmock,dc=local:adminpass@ldapmock.local:636

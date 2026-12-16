@@ -5,7 +5,6 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from mex.common.ldap import connector as ldap_connector_module
 from mex.common.merged.main import create_merged_item
 from mex.common.models import (
     ExtractedOrganization,
@@ -18,6 +17,7 @@ from mex.common.organigram.transform import (
 )
 from mex.common.settings import MEX_ASSETS_DIR
 from mex.common.types import (
+    IdentityProvider,
     MergedPrimarySourceIdentifier,
     Validation,
 )
@@ -85,11 +85,10 @@ def settings(isolate_assets_dir: None) -> ExtractorsSettings:  # noqa: ARG001
     return ExtractorsSettings.get()
 
 
-@pytest.fixture(autouse=True)
-def disable_ldap_tls(monkeypatch: MonkeyPatch) -> None:
-    """Skip TLS setup, because the mock LDAP server uses a self-signed certificate."""
-    # TODO(ND): Make this configurable in mex-common
-    monkeypatch.setattr(ldap_connector_module, "Tls", lambda *_, **__: None)
+@pytest.fixture
+def use_backend_identity_provider(settings: ExtractorsSettings) -> None:
+    """Assign identities via the backend, which rejects ids it did not hand out."""
+    settings.identity_provider = IdentityProvider.BACKEND
 
 
 @pytest.fixture(autouse=True)

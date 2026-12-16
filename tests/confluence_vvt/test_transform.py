@@ -31,7 +31,7 @@ TEST_DATA_DIR = Path(__file__).parent / "test_data"
 
 
 @pytest.mark.integration
-@pytest.mark.usefixtures("mocked_wikidata")
+@pytest.mark.usefixtures("use_backend_identity_provider", "mocked_wikidata")
 def test_transform_confluence_vvt_page_to_extracted_activity(
     confluence_vvt_activity_mapping: ActivityMapping,
     extracted_primary_source_ids: dict[str, MergedPrimarySourceIdentifier],
@@ -68,8 +68,6 @@ def test_transform_confluence_vvt_page_to_extracted_activity(
             units["child-unit"].stableTargetId,
             units["fg99"].stableTargetId,
         ],
-        "identifier": "kHcfyrJH1yCdwNJmtgm40",
-        "stableTargetId": "e3z2u6QyEdSuGra5MhCTzM",
     }
     connector = ConfluenceVvtConnector.get()
     page_data = connector.get_page_by_id("123457")
@@ -90,14 +88,19 @@ def test_transform_confluence_vvt_page_to_extracted_activity(
         merged_ids_by_query_string,
     )
     assert extracted_activity
+    # the backend hands out new random ids for the activity itself
     assert (
-        extracted_activity.model_dump(exclude_none=True, exclude_defaults=True)
+        extracted_activity.model_dump(
+            exclude={"identifier", "stableTargetId"},
+            exclude_none=True,
+            exclude_defaults=True,
+        )
         == expected
     )
 
 
 @pytest.mark.integration
-@pytest.mark.usefixtures("mocked_wikidata")
+@pytest.mark.usefixtures("use_backend_identity_provider", "mocked_wikidata")
 def test_transform_confluence_vvt_page_to_extracted_activities(
     confluence_vvt_activity_mapping: ActivityMapping,
 ) -> None:

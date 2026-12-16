@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   LDAP actor matches, pass `missing_ok=True` to get `None` instead; kvis and synopse
   now abort when a contact or contributor configured in their mapping or settings is
   missing in LDAP
+- extractors resolve LDAP persons and contact points through mex-backend's
+  `POST /ldap/_search` instead of querying LDAP themselves; local runs now need a
+  running mex-backend and `MEX_IDENTITY_PROVIDER=backend`
 
 ### Deprecated
 

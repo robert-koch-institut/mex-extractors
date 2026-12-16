@@ -1,4 +1,3 @@
-from typing import TYPE_CHECKING
 from unittest.mock import MagicMock
 
 import pytest
@@ -9,9 +8,7 @@ from mex.common.types import TemporalEntity
 from mex.extractors.blueant.connector import BlueAntConnector
 from mex.extractors.blueant.models.person import BlueAntPerson
 from mex.extractors.blueant.models.project import BlueAntProject
-
-if TYPE_CHECKING:
-    from mex.common.ldap.models import LDAPPerson
+from tests.ldap.mocked_ldap import ROLAND_RESOLVED_EMPLOYEE_ID
 
 MOCKED_API_SOURCE = {
     "clients": [{"clientId": 1}],
@@ -27,14 +24,14 @@ MOCKED_API_SOURCE = {
 MOCKED_RESOLVED_ATTRIBUTES = {
     "client_names": ["Robert Koch-Institut"],
     "department": "C1: Sub Unit",
-    "projectLeaderEmployeeId": "42",
+    "projectLeaderEmployeeId": ROLAND_RESOLVED_EMPLOYEE_ID,
     "status": "Projektumsetzung",
     "type_": "Standardprojekt",
 }
 
 
 @pytest.fixture
-def mocked_blueant(monkeypatch: MonkeyPatch, ldap_roland_resolved: LDAPPerson) -> None:
+def mocked_blueant(monkeypatch: MonkeyPatch) -> None:
     """Mock the blueant connector to return dummy data."""
     monkeypatch.setattr(
         BlueAntConnector,
@@ -46,10 +43,10 @@ def mocked_blueant(monkeypatch: MonkeyPatch, ldap_roland_resolved: LDAPPerson) -
         "get_person",
         lambda *_, **__: BlueAntPerson(
             id=MOCKED_API_SOURCE["projectLeaderId"],
-            personnelNumber=ldap_roland_resolved.employeeID,
-            firstname=ldap_roland_resolved.givenName,
-            lastname=ldap_roland_resolved.sn,
-            email=ldap_roland_resolved.mail,
+            personnelNumber=ROLAND_RESOLVED_EMPLOYEE_ID,
+            firstname=["Roland"],
+            lastname="Resolved",
+            email=["resolvedr@rki.de"],
         ),
     )
     monkeypatch.setattr(

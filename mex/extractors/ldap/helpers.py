@@ -1,25 +1,12 @@
 from functools import lru_cache
 from typing import TYPE_CHECKING, Literal, TypedDict, Unpack, overload
 
+from mex.common.backend_api.connector import BackendApiConnector
 from mex.common.exceptions import (
     EmptySearchResultError,
     FoundMoreThanOneError,
 )
-from mex.common.ldap.connector import LDAPConnector
-from mex.common.ldap.transform import (
-    transform_ldap_functional_account_to_extracted_contact_point,
-    transform_ldap_person_to_extracted_person,
-)
-from mex.extractors.organigram.helpers import (
-    get_extracted_organizational_units,
-)
-from mex.extractors.primary_source.helpers import (
-    get_extracted_primary_source_id_by_name,
-)
 from mex.extractors.sinks import load
-from mex.extractors.wikidata.helpers import (
-    get_wikidata_extracted_organization_id_by_name,
-)
 
 if TYPE_CHECKING:
     from mex.common.models import ExtractedContactPoint, ExtractedPerson
@@ -58,46 +45,27 @@ def _unwrap[ItemT](
 
 @lru_cache(maxsize=1024)
 def _cached_ldap_person(**query: str) -> ExtractedPerson | LDAPLookupError:
-    """Look up, transform and load an LDAP person, or return why that failed."""
-    connector = LDAPConnector.get()
+    """Look up an LDAP person via mex-backend and load it, or return why that failed.
+
+    mex-backend transforms the LDAP entry and fills `memberOf` and `affiliation`.
+    """
+    connector = BackendApiConnector.get()
     try:
-        ldap_person = connector.get_person(**query)
+        extracted_person = connector.get_person(**query)
     except (EmptySearchResultError, FoundMoreThanOneError) as error:
         return error
-
-    extracted_organizational_units = {
-        unit.identifierInPrimarySource: unit
-        for unit in get_extracted_organizational_units()
-    }
-    rki_organization_id = get_wikidata_extracted_organization_id_by_name("RKI")
-    if not rki_organization_id:
-        msg = "RKI wikidata organization not found"
-        raise EmptySearchResultError(msg)
-
-    extracted_person = transform_ldap_person_to_extracted_person(
-        ldap_person,
-        get_extracted_primary_source_id_by_name("ldap"),
-        extracted_organizational_units,
-        rki_organization_id,
-    )
     load([extracted_person])
     return extracted_person
 
 
 @lru_cache(maxsize=1024)
 def _cached_ldap_contact_point(mail: str) -> ExtractedContactPoint | LDAPLookupError:
-    """Look up, transform and load an LDAP contact point, or return why that failed."""
-    connector = LDAPConnector.get()
+    """Look up an LDAP contact point via mex-backend and load it, or return why not."""
+    connector = BackendApiConnector.get()
     try:
-        functional_account = connector.get_functional_account(mail=mail)
+        extracted_contact_point = connector.get_functional_account(mail=mail)
     except (EmptySearchResultError, FoundMoreThanOneError) as error:
         return error
-    extracted_contact_point = (
-        transform_ldap_functional_account_to_extracted_contact_point(
-            functional_account,
-            get_extracted_primary_source_id_by_name("ldap"),
-        )
-    )
     load([extracted_contact_point])
     return extracted_contact_point
 
