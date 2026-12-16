@@ -23,7 +23,7 @@ class SynopseSettings(BaseModel):
         description=("Path of the export in CSV format, relative to `asset_dir`"),
     )
     mapping_path: str = Field(
-        "mappings/synopse",
+        "mappings/__final__/synopse",
         description=(
             "Path to the directory with the synopse mapping files"
             "values, relative to `assets_dir`."

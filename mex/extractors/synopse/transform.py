@@ -457,6 +457,8 @@ def transform_synopse_data_to_mex_resources(  # noqa: C901, PLR0912, PLR0913, PL
             [
                 location_id
                 for url in study.raeumlicher_bezug.split(", ")
+                if synopse_resource.spatial.get_mappable_values()[0]
+                not in study.raeumlicher_bezug
                 if (location_id := get_wikidata_location_id_by_qid_or_url(url))
             ]
             if study.raeumlicher_bezug

@@ -61,7 +61,7 @@ class ExtractorsSettings(BaseSettings):
         )
 
     all_filter_mapping_path: str = Field(
-        "mappings/__all__",
+        "mappings/__final__/__all__",
         description=(
             "Path to the directory with the biospecimen mapping files containing the "
             "default values, relative to `assets_dir`."
