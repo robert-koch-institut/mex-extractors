@@ -30,8 +30,8 @@ contact:
       - FGS9, FGS9
       - FGS-FG
     mappingRules:
-      - rule: Use ',' as separator for multiple values. Match value with organigram
-          extractor.
+      - rule: Use ',' and '/' and \n (newline) as separator for multiple values. Match
+          value with organigram extractor.
       - forValues:
           - CHILD-UNIT
         transformValues:
@@ -72,13 +72,9 @@ funderOrCommissioner:
       - Alberta Prion Research Institute, Alberta, Canada
     mappingRules:
       - rule: Match values using wikidata extractor. If wikidata match fails (no match),
-          create new organization with value as officialName. Use ',' as separator for
-          multiple values. Apply rules defined in __all__/activity_filter.yaml.
-      - forValues:
-          - RKI
-        transformValues:
-          - Robert Koch-Institut
-        rule: For Wikidata query use label as defined in transformValues
+          create new organization with value as officialName. Use /n (newline) as
+          separator for multiple values. Apply rules defined in
+          __all__/activity_filter.yaml.
 fundingProgram:
   - fieldInPrimarySource: Funding programme
     locationInPrimarySource: sheet 'Projects'
@@ -99,11 +95,11 @@ identifierInPrimarySource:
     locationInPrimarySource: sheet 'Projects'
     examplesInPrimarySource:
       - 1368-2022
-      - 1364-2087FGS9 und 1364-2087FGS7
+      - 1364-2087FGS9 \n 1364-2087FGS7
       - 1368-1438TP06
     mappingRules:
-      - rule: Extract original value. Not all entries have a value in this
-          fieldInPrimarySource. Use value of fieldInPrimarySource
+      - rule: Extract original value. Replace \n (newline) with '/'. Not all entries
+          have a value in this fieldInPrimarySource. Use value of fieldInPrimarySource
           'Project Abbreviation' as described below.
   - fieldInPrimarySource: Project Abbreviation
     locationInPrimarySource: sheet 'Projects'
@@ -132,9 +128,8 @@ involvedUnit:
       - FGS99
       - FG99
     mappingRules:
-      - rule: Use value to match with identifier in
-          /raw-data/organigram/organizational-units.json. Use ',' as separator for
-          multiple values.
+      - rule: Use value to match with identifier in organizational-units.json. Use ','
+          as separator for multiple values.
 responsibleUnit:
   - fieldInPrimarySource: Project lead (RKI unit)
     locationInPrimarySource: sheet 'Projects'
@@ -142,9 +137,8 @@ responsibleUnit:
       - FGS99
       - FG99
     mappingRules:
-      - rule: Match value with identifier in
-          /raw-data/organigram/organizational-units.json. Use ',' as separator for
-          multiple values.
+      - rule: Match value with identifier in organizational-units.json. Use ',' and '/'
+          and \n (newline) as separator for multiple values.
       - forValues:
           - CHILD-UNIT
         transformValues:

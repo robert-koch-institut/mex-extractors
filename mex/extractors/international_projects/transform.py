@@ -1,10 +1,10 @@
-from typing import TYPE_CHECKING, cast
+import re
+from typing import TYPE_CHECKING
 
 from mex.common.models import (
     ActivityMapping,
     ExtractedActivity,
     ExtractedOrganization,
-    MappingField,
     MappingFieldList,
 )
 from mex.common.types import (
@@ -28,6 +28,10 @@ if TYPE_CHECKING:
     from mex.extractors.international_projects.models.source import (
         InternationalProjectsSource,
     )
+
+# optional http(s) scheme, dot-separated domain whose last part (TLD) contains at
+# least one letter, optional path without spaces, e.g. "www.example.org"
+URL_PATTERN = re.compile(r"(https?://)?[\w-]+(\.[\w-]+)*\.[\w-]*[a-zA-Z][\w-]*(/\S*)?")
 
 
 def transform_international_projects_source_to_extracted_activity(
@@ -64,29 +68,23 @@ def transform_international_projects_source_to_extracted_activity(
         for person_id in found_person_ids
     ]
 
+    responsible_unit = international_projects_activity.responsibleUnit
     project_lead_rki_unit = []
     for unit in source.get_project_lead_rki_units():
-        if unit == "ZIG-GS":
-            unit = "zig"  # noqa: PLW2901
+        if transformed_units := responsible_unit.get_transform_values(unit):
+            unit = transformed_units[0]  # noqa: PLW2901
         if found_unit := get_unit_merged_id_by_synonym(unit):
             project_lead_rki_unit.extend(found_unit)
 
     if not project_lead_rki_unit:
         return None
 
-    additional_rki_units = (
-        get_unit_merged_id_by_synonym(source.additional_rki_units)
-        if source.additional_rki_units
-        else []
-    )
-
-    all_funder_or_commissioner: list[MergedOrganizationIdentifier] = []
-    if source.funding_source:
-        all_funder_or_commissioner.extend(
-            wfc
-            for fc in source.get_funding_sources()
-            if (wfc := funding_sources_stable_target_id_by_query.get(fc))
-        )
+    additional_rki_units = [
+        unit_id
+        for unit in source.get_additional_rki_units()
+        if (found_unit_ids := get_unit_merged_id_by_synonym(unit))
+        for unit_id in found_unit_ids
+    ]
 
     activity_type_mapping = international_projects_activity.activityType
     activity_type = (
@@ -100,8 +98,8 @@ def transform_international_projects_source_to_extracted_activity(
     return ExtractedActivity(
         title=[Text(language=TextLanguage.EN, value=source.full_project_name)],
         activityType=activity_type,
-        alternativeTitle=source.project_abbreviation,
-        contact=[*project_lead, *project_lead_rki_unit],
+        alternativeTitle=source.project_abbreviation or [],
+        contact=project_lead_rki_unit,
         involvedPerson=project_lead,
         involvedUnit=additional_rki_units,
         start=source.start_date,
@@ -109,7 +107,10 @@ def transform_international_projects_source_to_extracted_activity(
         responsibleUnit=project_lead_rki_unit,
         identifierInPrimarySource=source.rki_internal_project_number.replace("\n", "/")
         or source.project_abbreviation,
-        funderOrCommissioner=all_funder_or_commissioner,
+        funderOrCommissioner=get_or_create_partner_organization(
+            source.get_funding_sources(),
+            funding_sources_stable_target_id_by_query,
+        ),
         externalAssociate=(
             get_or_create_partner_organization(
                 source.partner_organization,
@@ -122,22 +123,12 @@ def transform_international_projects_source_to_extracted_activity(
             "international-projects"
         ),
         fundingProgram=source.funding_program or [],
-        shortName=source.project_abbreviation,
+        shortName=source.project_abbreviation or [],
         theme=get_theme_for_activity_or_topic(
             theme, source.activity1, source.activity2, source.topic1, source.topic2
         ),
         website=(
-            []
-            if not source.website
-            or source.website
-            in (
-                "",
-                "None",
-                "does not exist yet",
-                "does not exist",
-                "will be on GO4BSB Platform",
-            )
-            else [Link(url=source.website)]
+            [Link(url=source.website)] if URL_PATTERN.fullmatch(source.website) else []
         ),
     )
 
@@ -186,10 +177,10 @@ def transform_international_projects_sources_to_extracted_activities(
 
 def get_theme_for_activity_or_topic(
     themes: MappingFieldList[list[Theme]],
-    activity1: str | None,
-    activity2: str | None,
-    topic1: str | None,
-    topic2: str | None,
+    activity1: str,
+    activity2: str,
+    topic1: str,
+    topic2: str,
 ) -> list[Theme]:
     """Get theme identifier for activities and topics.
 
@@ -203,20 +194,14 @@ def get_theme_for_activity_or_topic(
     Returns:
         Sorted list of Theme
     """
-    default_theme_from_mapping = cast("list[Theme]", themes[0].get_static_values())[0]
-
-    def get_theme_or_default(
-        theme: MappingField[list[Theme]], key: str | None
-    ) -> Theme:
-        if key and (themes := theme.get_mapped_values(key)):
-            return themes[0]
-        return default_theme_from_mapping
-
-    theme_set = set()
-    theme_set.add(get_theme_or_default(themes[0], activity1))
-    theme_set.add(get_theme_or_default(themes[0], activity2))
-    theme_set.add(get_theme_or_default(themes[1], topic1))
-    theme_set.add(get_theme_or_default(themes[1], topic2))
+    theme_set = {
+        *(themes[0].get_static_values() or []),
+        *(themes[1].get_static_values() or []),
+    }
+    for activity in (activity1, activity2):
+        theme_set.update(themes[0].get_mapped_values(activity))
+    for topic in (topic1, topic2):
+        theme_set.update(themes[1].get_mapped_values(topic))
 
     return sorted(theme_set, key=lambda x: x.name)
 

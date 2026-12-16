@@ -96,7 +96,9 @@ def extract_international_projects_source(
     topic2 = str(row.get("Topic 2 (optional)", ""))
     homepage = str(row.get("Homepage"))
 
-    if not full_project_name or not project_abbreviation:
+    if not full_project_name:
+        return None
+    if not rki_internal_project_number and not project_abbreviation:
         return None
     if not project_lead_rki_unit:
         return None
@@ -232,15 +234,13 @@ def get_clean_organizations_names(organizations_str: str) -> list[str]:
         list of clean organizations names
     """
     organizations_str = (
-        organizations_str.replace(",,", ",")
-        .replace("»", "")
+        organizations_str.replace("»", "")
         .replace("•", "")
         .replace("...", "")
         .replace("…", "")
     )
-    unclean_organizations = organizations_str.split("\n")
-    return [
-        re.sub("^[0-9]+", "", organization).strip()
-        for organization in unclean_organizations
-        if organization
+    organizations = [
+        re.sub(r"^\d+\.", "", organization).strip()
+        for organization in re.split(",|\n", organizations_str)
     ]
+    return [organization for organization in organizations if organization]

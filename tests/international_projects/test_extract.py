@@ -1,11 +1,15 @@
 from typing import TYPE_CHECKING
 
+import pandas as pd
 import pytest
 
 from mex.common.types import TemporalEntity
 from mex.extractors.international_projects.extract import (
+    extract_international_projects_funding_sources,
     extract_international_projects_project_leaders,
+    extract_international_projects_source,
     extract_international_projects_sources,
+    get_clean_organizations_names,
 )
 
 if TYPE_CHECKING:
@@ -73,6 +77,21 @@ def test_extract_international_projects_sources() -> None:
     assert source_dicts[1]["funding_program"] == expected[1]["funding_program"]
 
 
+def test_extract_international_projects_source_without_identifier() -> None:
+    row = pd.Series(
+        {
+            "Full project name (as in application or officially amended later)": (
+                "Project without identifier"
+            ),
+            "Project lead (RKI unit)": "FG99",
+            "RKI internal project number (e.g. 1368-2022)": "",
+            "Project Abbreviation": "",
+        }
+    )
+
+    assert extract_international_projects_source(row) is None
+
+
 @pytest.mark.usefixtures("mocked_ldap", "mocked_wikidata")
 def test_extract_international_projects_project_leaders(
     roland_resolved: ExtractedPerson,
@@ -83,3 +102,29 @@ def test_extract_international_projects_project_leaders(
     )
 
     assert leaders == {"Roland Resolved": [roland_resolved.stableTargetId]}
+
+
+@pytest.mark.usefixtures("mocked_wikidata")
+def test_extract_international_projects_funding_sources() -> None:
+    source = extract_international_projects_sources()[0].model_copy(
+        update={"funding_source": "RKI\nTest-Institute, Berlin"}
+    )
+
+    funding_sources = extract_international_projects_funding_sources([source])
+
+    assert list(funding_sources) == ["RKI"]
+
+
+@pytest.mark.parametrize(
+    ("organizations_str", "expected"),
+    [
+        ("WHO", ["WHO"]),
+        ("Africa CDC, WHO\n\nUNICEF", ["Africa CDC", "WHO", "UNICEF"]),
+        ("1. Foo University\n2. Bar Institute", ["Foo University", "Bar Institute"]),
+    ],
+    ids=["single", "separators", "numbered prefix"],
+)
+def test_get_clean_organizations_names(
+    organizations_str: str, expected: list[str]
+) -> None:
+    assert get_clean_organizations_names(organizations_str) == expected
