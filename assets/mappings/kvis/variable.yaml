@@ -52,7 +52,6 @@ valueSet:
   - fieldInPrimarySource: FieldValue
     locationInPrimarySource: Mex.vKVISFieldValues
     examplesInPrimarySource:
-      - 'NULL'
       - KreisFV > LK Ahnweiler; SK Bielefeld
       - ICDFV > J80.01; D47.; J44.1
     mappingRules:
@@ -67,7 +66,6 @@ valueSet:
   - fieldInPrimarySource: FieldValueLongText
     locationInPrimarySource: Mex.vKVISFieldValues
     examplesInPrimarySource:
-      - 'NULL'
       - SexFV > unbestimmt
       - EBMFV > U1
       - DTFV > Dauerdiagnose
@@ -80,7 +78,7 @@ valueSet:
           - DTFV
           - EBMFV
         rule: For each row in Mex.vKVISVariables check the column FVListName. If this
-          matches one of the two values in forValues, then go to Mex.vKVISFieldValues
+          matches one of the forValues, then go to Mex.vKVISFieldValues
           and search for matching rows for each value separately. Now get the values
           from FieldValueLongText and put them in an array, as in the expected output
           example above.
