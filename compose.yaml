@@ -156,7 +156,7 @@ services:
       retries: 10
       start_period: 30s
   sql-testing-seed:
-    image: ghcr.io/robert-koch-institut/mex-testing/sql-testing-seed:1.2.0@sha256:ffbaf2c049ff530df833d73245fa14a2bcaa0b878c20f8c6d663f6407a0c1b85
+    image: ghcr.io/robert-koch-institut/mex-testing/sql-testing-seed:2.0.0@sha256:48eb2ae80aa8d948f1e0b39ca0facae390ed0ccbb9f4bb8f191a3ec36a3e5edc
     depends_on:
       mssql:
         condition: service_healthy
