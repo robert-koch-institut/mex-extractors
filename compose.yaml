@@ -71,7 +71,7 @@ services:
       - ./dagster-compose.yaml:/app/dagster/dagster.yaml:ro
       - dagster:/app/work:rw
   http-test-server:
-    image: ghcr.io/robert-koch-institut/mex-testing:1.2.0@sha256:357229e1bcffe7fb5a1ea6e3cc20143f7cd25aafc7e527ceb9656ff6049fb5b2
+    image: ghcr.io/robert-koch-institut/mex-testing:2.0.0@sha256:e61f62ca695f69499f901560e900efaf4e2448c8ec730a7e094104afc60b5d24
     ports:
       - 8050:8050
     healthcheck:
