@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:19.0-trixie@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e # PINNED! Do not update outside MX-2398
+    image: postgres:19.0-trixie@sha256:ffa9a6909478743bc0d0ad74a0540bba05b2986730665aa4ad8b092ec0422553 # PINNED! Do not update outside MX-2398
     environment:
       POSTGRES_USER: dagster
       POSTGRES_PASSWORD: dagster
@@ -70,7 +70,7 @@ services:
       - ./dagster-compose.yaml:/app/dagster/dagster.yaml:ro
       - dagster:/app/work:rw
   http-test-server:
-    image: ghcr.io/robert-koch-institut/mex-testing:2.0.0@sha256:c089db824e6c2cf0a614db6a771a1b77b610494ea03bbd791152a27258df64c2
+    image: ghcr.io/robert-koch-institut/mex-testing:2.1.0@sha256:c37bfa547dbdcdeb7709b5cf5d9926a3ad61f7a082ec160e597a8e380305674f
     ports:
       - 8050:8050
     healthcheck:
@@ -80,7 +80,7 @@ services:
       retries: 5
       start_period: 10s
   slapd:
-    image: ghcr.io/robert-koch-institut/mex-testing/slapd:2.0.0@sha256:a9bed58411e2c7cb8ce037f2a190158039261e13fb19275191e63816b660bcef
+    image: ghcr.io/robert-koch-institut/mex-testing/slapd:2.1.0@sha256:25cd435ff92567a17508309d0b4e0bc1e0496f5a6b37b1ddc79f556ebfc9cca5
     platform: linux/amd64
     ports:
       - 636:636
@@ -97,7 +97,7 @@ services:
     volumes:
       - slapd-ssl:/etc/ldap/ssl
   mailpit:
-    image: axllent/mailpit:v1.34@sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e
+    image: axllent/mailpit:v1.34@sha256:1c0beb8db617aa61841cfcbb166529a6c246f606059038e3b0bf08d609fbfb3d
     ports:
       - 1025:1025
       - 8025:8025
@@ -119,7 +119,7 @@ services:
       retries: 5
       start_period: 30s
   mex-backend:
-    image: ghcr.io/robert-koch-institut/mex-backend:4.12.0@sha256:ddb20043feee97c78c8a7b445276a673d8b4305f40fc306836f725e372973cba
+    image: ghcr.io/robert-koch-institut/mex-backend:4.13.0@sha256:d2ec4bbded083b92706e0ab6538d8cc2cd8f25a05be4d9936de62d983385c810
     entrypoint: testing-backend
     depends_on:
       neo4j:
@@ -139,7 +139,7 @@ services:
       retries: 12
       start_period: 20s
   mssql:
-    image: mcr.microsoft.com/mssql/server:2019-latest@sha256:debdc21628cddd1a4433371c601c8dee9bad3533ae8b18fe9dc8c5596368b10d
+    image: mcr.microsoft.com/mssql/server:2019-latest@sha256:e3c2c8911e8f28802fc739927755be889bb28576442a639275f2cf6c4a3dce5e
     environment:
       - ACCEPT_EULA=Y
       - MSSQL_SA_PASSWORD=MEx_testing1234
@@ -154,7 +154,7 @@ services:
       retries: 10
       start_period: 30s
   sql-testing-seed:
-    image: ghcr.io/robert-koch-institut/mex-testing/sql-testing-seed:2.0.0@sha256:b81716b09b306048bb24e628b67dbb2442afa41e3a2c95a605e4b5515ab515ef
+    image: ghcr.io/robert-koch-institut/mex-testing/sql-testing-seed:2.1.0@sha256:0daf8e7127d6cac8107e8b1f2694adc90c23e9baef68e40eb71786e06259b3f1
     depends_on:
       mssql:
         condition: service_healthy
