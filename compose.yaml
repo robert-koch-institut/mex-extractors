@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:19.0-trixie@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e # PINNED! Do not update outside MX-2398
+    image: postgres:19.0-trixie@sha256:ffa9a6909478743bc0d0ad74a0540bba05b2986730665aa4ad8b092ec0422553 # PINNED! Do not update outside MX-2398
     environment:
       POSTGRES_USER: dagster
       POSTGRES_PASSWORD: dagster
@@ -99,7 +99,7 @@ services:
       - ./assets/raw-data/ldap/:/bootstrap/
       - slapd-ssl:/etc/ldap/ssl
   mailpit:
-    image: axllent/mailpit:v1.34@sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e
+    image: axllent/mailpit:v1.34@sha256:1c0beb8db617aa61841cfcbb166529a6c246f606059038e3b0bf08d609fbfb3d
     ports:
       - 1025:1025
       - 8025:8025
@@ -141,7 +141,7 @@ services:
       retries: 12
       start_period: 20s
   mssql:
-    image: mcr.microsoft.com/mssql/server:2019-latest@sha256:debdc21628cddd1a4433371c601c8dee9bad3533ae8b18fe9dc8c5596368b10d
+    image: mcr.microsoft.com/mssql/server:2019-latest@sha256:e3c2c8911e8f28802fc739927755be889bb28576442a639275f2cf6c4a3dce5e
     environment:
       - ACCEPT_EULA=Y
       - MSSQL_SA_PASSWORD=MEx_testing1234
