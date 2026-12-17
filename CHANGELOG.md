@@ -17,9 +17,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- revert premature upgrade to postgres 19 back to 16
-
 ### Security
+
+## [2.2.1] - 2026-12-17
+
+### Fixed
+
+- revert premature upgrade to postgres 19 back to 16
 
 ## [2.2.0] - 2026-12-17
 
