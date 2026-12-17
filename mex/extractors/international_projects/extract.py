@@ -234,7 +234,8 @@ def get_clean_organizations_names(organizations_str: str) -> list[str]:
         list of clean organizations names
     """
     organizations_str = (
-        organizations_str.replace("»", "")
+        organizations_str.replace(",,", ",")
+        .replace("»", "")
         .replace("•", "")
         .replace("...", "")
         .replace("…", "")

@@ -68,10 +68,14 @@ def transform_international_projects_source_to_extracted_activity(
         for person_id in found_person_ids
     ]
 
-    responsible_unit = international_projects_activity.responsibleUnit
     project_lead_rki_unit = []
     for unit in source.get_project_lead_rki_units():
-        if transformed_units := responsible_unit.get_transform_values(unit):
+        if (
+            transformed_units
+            := international_projects_activity.responsibleUnit.get_transform_values(
+                unit
+            )
+        ):
             unit = transformed_units[0]  # noqa: PLW2901
         if found_unit := get_unit_merged_id_by_synonym(unit):
             project_lead_rki_unit.extend(found_unit)
