@@ -45,6 +45,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changes
 
+- upgrade mex-model to 5.3
 - new template https://github.com/robert-koch-institut/mex-template/releases/tag/2.2.0
 - BREAKING: rename `publisher` to `invenio` (module, dagster job, asset names and
   entrypoint)
@@ -57,6 +58,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - split csv publishing out of `invenio` into its own `downloadable_files` module and job
 - sensor triggers all publishing jobs: invenio, downloadable_files and datenkompass
 - schedule the locations extractor like every other extractor
+- upgrade mex-testing to 2.1.0 for http-test-server, sql-testing-seed and slapd
+- use the mex-testing slapd image and its bundled ldap seed, drop local ldif files and
+  align the ldap test fixtures with it
 
 ### Deprecated
 
@@ -67,8 +71,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `MEX_EXTRACTORS_DATENKOMPASS__SCHEDULE` and the datenkompass cron schedule,
   datenkompass is now triggered by the monitor sensor
+- datscha-web extractor
 
 ## [2.1.0] - 2026-12-02
+
+### Changes
+
+- use new mex-common helper get_wikidata_organization_with_locations
+(instead of get_wikidata_organization) to load organization, locations
+and wikidata primary source, and to return the organization
+- upgraded mex-backend to 4.9 and mailpit to 1.34
 
 ## [2.0.0] - 2026-11-24
 

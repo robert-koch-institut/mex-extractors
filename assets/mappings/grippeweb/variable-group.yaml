@@ -1,40 +1,40 @@
-# yaml-language-server: $schema=../../../../mex-assets/mappings/__schema__/VariableGroupMapping.json
-
 containedBy:
   - mappingRules:
-      - rule:
+      - rule: Assign stableTargetId of item described by grippeweb resource_grippeweb
+          mapping
 hadPrimarySource:
   - mappingRules:
-      - rule:
+      - rule: Assign stableTargetId of primary source with identifier 'grippeweb' in
+          /raw-data/primary-sources/primary-sources.json.
 identifierInPrimarySource:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: label of the SQL-table
+    locationInPrimarySource: Tabellen
     mappingRules:
       - forValues:
-          - "vActualQuestion"
-        setValues: "vActualQuestion"
+          - vActualQuestion
+        setValues: D5/x6/zz.final5
       - forValues:
-          - "vMasterData"
-        setValues: "vMasterData"
+          - vMasterData
+        setValues: D5/x1/zz.final6
       - forValues:
-          - "vWeeklyResponses"
-        setValues: "vWeeklyResponses"
+          - vWeeklyResponses
+        setValues: '664059'
 label:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: label of the SQL-table
+    locationInPrimarySource: Tabellen
     mappingRules:
       - forValues:
-          - "vActualQuestion"
+          - vActualQuestion
         setValues:
           - language: en
-            value: "Additional Questions"
+            value: employee Congress stuff
       - forValues:
-          - "vMasterDataMEx"
+          - vMasterDataMEx
         setValues:
           - language: en
-            value: "Master Data"
+            value: respond rock
       - forValues:
-          - "vWeeklyResponsesMEx"
+          - vWeeklyResponsesMEx
         setValues:
           - language: en
-            value: "Weekly Responses"
+            value: player evidence summer

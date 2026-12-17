@@ -28,7 +28,6 @@ services:
       MEX_LDAP_URL: ldap://cn=admin,dc=ldapmock,dc=local:adminpass@ldapmock.local:636
       MEX_BACKEND_API_URL: http://mex-backend:8080
       MEX_EXTRACTORS_BLUEANT__URL: http://http-test-server:8050/v0/bluework/
-      MEX_EXTRACTORS_DATSCHA_WEB__URL: http://http-test-server:8050/v0/datscha_web/
       MEX_EXTRACTORS_CONFLUENCE_VVT__URL: http://http-test-server:8050/v0/confluence_vvt/
       MEX_EXTRACTORS_DROP_API_URL: http://http-test-server:8050/v0/drop/
       MEX_EXTRACTORS_IGS__URL: http://http-test-server:8050/v0/igs/
@@ -82,7 +81,7 @@ services:
       retries: 5
       start_period: 10s
   slapd:
-    image: thoteam/slapd-server-mock@sha256:f1f976cab47facefc1128d7ebd6b26e20c725fbb990b07e40e79801ec8b77b1f
+    image: ghcr.io/robert-koch-institut/mex-testing/slapd:2.1.0@sha256:25cd435ff92567a17508309d0b4e0bc1e0496f5a6b37b1ddc79f556ebfc9cca5
     platform: linux/amd64
     ports:
       - 636:636
@@ -97,7 +96,6 @@ services:
         aliases:
           - ldapmock.local
     volumes:
-      - ./assets/raw-data/ldap/:/bootstrap/
       - slapd-ssl:/etc/ldap/ssl
   mailpit:
     image: axllent/mailpit:v1.34@sha256:1c0beb8db617aa61841cfcbb166529a6c246f606059038e3b0bf08d609fbfb3d
@@ -157,7 +155,7 @@ services:
       retries: 10
       start_period: 30s
   sql-testing-seed:
-    image: ghcr.io/robert-koch-institut/mex-testing/sql-testing-seed:1.2.0@sha256:ffbaf2c049ff530df833d73245fa14a2bcaa0b878c20f8c6d663f6407a0c1b85
+    image: ghcr.io/robert-koch-institut/mex-testing/sql-testing-seed:2.1.0@sha256:0daf8e7127d6cac8107e8b1f2694adc90c23e9baef68e40eb71786e06259b3f1
     depends_on:
       mssql:
         condition: service_healthy

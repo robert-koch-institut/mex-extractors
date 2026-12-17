@@ -14,7 +14,6 @@ from mex.extractors.primary_source.helpers import (
     get_extracted_primary_source_id_by_name,
 )
 from mex.extractors.sinks import load
-from mex.extractors.utils import model_copy_validated
 
 if TYPE_CHECKING:
     from mex.common.types import (
@@ -133,7 +132,7 @@ def assign_resource_relations_and_load(
     ).stableTargetId
     load(resources_tuple[0])
     related_resources = [
-        model_copy_validated(resource, {"relatedResource": [main_questionnaire_id]})
+        resource.model_copy_validated({"relatedResource": [main_questionnaire_id]})
         for resource in resources_tuple[1]
     ]
     load(related_resources)

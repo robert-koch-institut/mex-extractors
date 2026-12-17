@@ -11,7 +11,6 @@ from mex.common.types import (
     MergedOrganizationalUnitIdentifier,
     MergedPersonIdentifier,
 )
-from mex.extractors.utils import model_copy_validated
 
 if TYPE_CHECKING:
     from collections.abc import Collection
@@ -112,4 +111,4 @@ def update_actor_references_where_needed(
             )
         else:
             changes[field] = identifiers
-    return model_copy_validated(item, changes)
+    return item.model_copy_validated(changes)
