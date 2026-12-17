@@ -99,7 +99,7 @@ def extract_confluence_vvt_merged_person_ids_by_query(
             for name in analyse_person_string(author)
             if (
                 person_id := get_ldap_merged_person_id_by_query(
-                    surname=name.surname, given_name=name.given_name
+                    missing_ok=True, surname=name.surname, given_name=name.given_name
                 )
             )
         ]

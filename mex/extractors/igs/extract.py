@@ -137,4 +137,6 @@ def extract_igs_contact_points_by_mail(
     if ac_contact := igs_access_platform_mapping.contact.get_mappable_values():
         mail_list.extend(ac_contact)
 
-    return {mail: get_ldap_extracted_contact_point_by_mail(mail) for mail in mail_list}
+    return {
+        mail: get_ldap_extracted_contact_point_by_mail(mail=mail) for mail in mail_list
+    }

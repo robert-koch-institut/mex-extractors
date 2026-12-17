@@ -88,7 +88,7 @@ def open_data_extracted_persons(
 @asset(group_name="open_data")
 def open_data_extracted_contact_points() -> list[ExtractedContactPoint]:
     """Look up and load the open data mailbox, abort if it is missing or ambiguous."""
-    return [get_ldap_extracted_contact_point_by_mail(OPEN_DATA_EMAIL)]
+    return [get_ldap_extracted_contact_point_by_mail(mail=OPEN_DATA_EMAIL)]
 
 
 @asset(group_name="open_data", metadata={"entity_type": "distribution"})

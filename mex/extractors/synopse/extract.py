@@ -198,7 +198,7 @@ def extract_synopse_project_contributor_ids_by_query(
             for name in analyse_person_string(names)
             if (
                 person_id := get_ldap_merged_person_id_by_query(
-                    surname=name.surname, given_name=name.given_name
+                    missing_ok=True, surname=name.surname, given_name=name.given_name
                 )
             )
         ]
@@ -223,7 +223,9 @@ def extract_synopse_contact(
     return {
         mail: contact_id
         for mail in contact_list
-        if (contact_id := get_ldap_merged_contact_id_by_mail(mail=mail))
+        if (
+            contact_id := get_ldap_merged_contact_id_by_mail(missing_ok=True, mail=mail)
+        )
     }
 
 
