@@ -1,6 +1,7 @@
 import pytest
 
 from mex.common.backend_api.connector import ReferenceFilter
+from mex.common.exceptions import MExError
 from mex.common.models import MergedActivity
 from mex.common.types import LinkLanguage, TextLanguage
 from mex.extractors.datenkompass.extract import (
@@ -66,3 +67,9 @@ def test_get_filtered_primary_source_ids_mocked() -> None:
 
     assert len(result) == 1
     assert result[0] == "identifierRelevantPS"
+
+
+@pytest.mark.usefixtures("mocked_provider")
+def test_get_filtered_primary_source_ids_not_found() -> None:
+    with pytest.raises(MExError, match="Primary source not found: unknown"):
+        get_filtered_primary_source_ids(["unknown primary source"])

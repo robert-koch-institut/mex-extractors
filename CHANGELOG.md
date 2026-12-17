@@ -9,6 +9,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- integration tests for the locations extractor against the mex-testing wikidata mocks
+
+### Changes
+
+- update the `http-test-server` in compose to mex-testing 2.2.0
+- point the locations SPARQL url at the mex-testing wikidata SPARQL mock in compose
+  and CI
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+- datenkompass: replace placeholder `relevant primary source` in the filter mappings
+  with `blueant` (activities), `grippeweb` (resources) and `endnote`
+  (bibliographic resources)
+- datenkompass: raise a descriptive `MExError` naming the primary source instead of
+  an `IndexError` when a filtered primary source cannot be found
+
+### Security
+
+## [2.2.1] - 2026-12-17
+
+### Fixed
+
+- revert premature upgrade to postgres 19 back to 16
+
+## [2.2.0] - 2026-12-17
+
+### Added
+
 - `downloadable-files` entrypoint and `downloadable_files` dagster job
 
 ### Changes
@@ -40,10 +72,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `MEX_EXTRACTORS_DATENKOMPASS__SCHEDULE` and the datenkompass cron schedule,
   datenkompass is now triggered by the monitor sensor
 - datscha-web extractor
-
-### Fixed
-
-### Security
 
 ## [2.1.0] - 2026-12-02
 
