@@ -2,7 +2,7 @@ fields:
   - fieldInMEx: hadPrimarySource
     filterRules:
       - forValues:
-          - "relevant primary source"
+          - "grippeweb"
           - "mex-editor"
   - fieldInMEx: unitInCharge
     filterRules:

@@ -477,12 +477,17 @@ def mocked_provider(monkeypatch: MonkeyPatch) -> MagicMock:
                     stableTargetId="SomeIrrelevantPS",
                 )
             ]
-        if identifier_in_primary_source == "relevant primary source":
+        if identifier_in_primary_source in {
+            "relevant primary source",
+            "blueant",
+            "endnote",
+            "grippeweb",
+        }:
             return [
                 Identity(
                     identifier="98765432109876",
                     hadPrimarySource="00000000000000",
-                    identifierInPrimarySource="relevant primary source",
+                    identifierInPrimarySource=identifier_in_primary_source,
                     stableTargetId="identifierRelevantPS",
                 )
             ]
@@ -520,6 +525,9 @@ def mocked_provider(monkeypatch: MonkeyPatch) -> MagicMock:
                     stableTargetId=MergedResourceIdentifier("IdMergedWithExtracted"),
                 )
             ]
+
+        if identifier_in_primary_source == "unknown primary source":
+            return []
 
         pytest.fail("wrong mocking of identity provider")
 

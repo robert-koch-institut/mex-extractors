@@ -4,7 +4,9 @@ from unittest.mock import MagicMock
 import pytest
 
 from mex.common.wikidata.connector import WikidataAPIConnector
+from mex.common.wikidata.models import WikidataLocation
 from mex.extractors.locations.connector import WikidataSPARQLConnector
+from mex.extractors.wikidata import helpers
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -33,6 +35,8 @@ def mocked_wikidata_locations(monkeypatch: MonkeyPatch) -> None:
     answers batch requests for locations with a dummy location per requested id.
     Use this together with `mocked_wikidata`, which replaces the API connector's
     session but only mocks the single-item request, not the batch request.
+    The single location lookup in `get_wikidata_location_id_by_qid_or_url` also
+    returns a dummy location for the requested id or url.
     """
 
     def __init__(self: WikidataSPARQLConnector) -> None:
@@ -56,6 +60,12 @@ def mocked_wikidata_locations(monkeypatch: MonkeyPatch) -> None:
         "get_wikidata_item_details_by_ids",
         get_wikidata_item_details_by_ids,
     )
+
+    def get_wikidata_location(qid_or_url: str) -> WikidataLocation:
+        item_id = qid_or_url.rsplit("/", 1)[-1]
+        return WikidataLocation.model_validate(create_raw_wikidata_location(item_id))
+
+    monkeypatch.setattr(helpers, "get_wikidata_location", get_wikidata_location)
 
 
 @pytest.fixture

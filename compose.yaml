@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:19.0-trixie@sha256:ffa9a6909478743bc0d0ad74a0540bba05b2986730665aa4ad8b092ec0422553 # PINNED! Do not update outside MX-2398
+    image: postgres:16.13-trixie@sha256:5d143123fdf80462d1778cd4f24b9f7ca13c87174bca19141fb194c5a1ebca59 # PINNED! Do not update outside MX-2398
     environment:
       POSTGRES_USER: dagster
       POSTGRES_PASSWORD: dagster
@@ -31,6 +31,7 @@ services:
       MEX_EXTRACTORS_CONFLUENCE_VVT__URL: http://http-test-server:8050/v0/confluence_vvt/
       MEX_EXTRACTORS_DROP_API_URL: http://http-test-server:8050/v0/drop/
       MEX_EXTRACTORS_IGS__URL: http://http-test-server:8050/v0/igs/
+      MEX_EXTRACTORS_LOCATIONS__SPARQL_URL: http://http-test-server:8050/v0/wikidata/sparql
       MEX_EXTRACTORS_OPEN_DATA__URL: http://http-test-server:8050/v0/open_data/
       MEX_ORCID_API_URL: http://http-test-server:8050/v0/orcid/
       MEX_WIKI_API_URL: http://http-test-server:8050/v0/wikidata/w/api.php
@@ -70,7 +71,7 @@ services:
       - ./dagster-compose.yaml:/app/dagster/dagster.yaml:ro
       - dagster:/app/work:rw
   http-test-server:
-    image: ghcr.io/robert-koch-institut/mex-testing:2.1.0@sha256:c37bfa547dbdcdeb7709b5cf5d9926a3ad61f7a082ec160e597a8e380305674f
+    image: ghcr.io/robert-koch-institut/mex-testing:2.2.0@sha256:82d6db3898f6605bdacabcd085d227dd043e23d57a6949e6f0d6aed5d6b7b75c
     ports:
       - 8050:8050
     healthcheck:
@@ -119,7 +120,7 @@ services:
       retries: 5
       start_period: 30s
   mex-backend:
-    image: ghcr.io/robert-koch-institut/mex-backend:4.13.0@sha256:d2ec4bbded083b92706e0ab6538d8cc2cd8f25a05be4d9936de62d983385c810
+    image: ghcr.io/robert-koch-institut/mex-backend:4.13.1@sha256:86c194d3e5befa10335cee1ffca28e3b2867c3cb37535381a1d2061bebc1a872
     entrypoint: testing-backend
     depends_on:
       neo4j:

@@ -61,14 +61,14 @@ class ExtractorsSettings(BaseSettings):
         )
 
     all_filter_mapping_path: str = Field(
-        "mappings/__final__/__all__",
+        "mappings/__all__",
         description=(
             "Path to the directory with the biospecimen mapping files containing the "
             "default values, relative to `assets_dir`."
         ),
     )
     all_checks_path: str = Field(
-        "checks/__final__",
+        "checks",
         description="Path to the directory with checks config for each extractor.",
     )
     skip_extractors: list[str] = Field(

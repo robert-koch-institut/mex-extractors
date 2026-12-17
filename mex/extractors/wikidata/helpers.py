@@ -85,9 +85,13 @@ def get_wikidata_location_id_by_qid_or_url(
     Args:
         qid_or_url: wikidata id (e.g. `Q183`) or complete wikidata entity url
 
+    Raises:
+        ValueError: If the id or url is malformed.
+        EmptySearchResultError: If wikidata does not know the id.
+
     Returns:
         ExtractedLocation stableTargetId if a matching location is found.
-        None if the id is malformed, unknown or the location has no label.
+        None if the location has no label.
     """
     if (wikidata_location := get_wikidata_location(qid_or_url)) and (
         extracted_location := transform_wikidata_location_to_extracted_location(
