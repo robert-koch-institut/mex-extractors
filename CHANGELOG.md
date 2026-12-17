@@ -9,7 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- integration tests for the locations extractor against the mex-testing wikidata mocks
+
 ### Changes
+
+- update the `http-test-server` in compose to mex-testing 2.2.0
+- point the locations SPARQL url at the mex-testing wikidata SPARQL mock in compose
+  and CI
 
 ### Deprecated
 
