@@ -6,6 +6,7 @@ from mex.common.models import (
     ExtractedActivity,
     ExtractedOrganization,
 )
+from mex.extractors.ldap.helpers import get_ldap_extracted_person_by_query
 from mex.extractors.logging import watch_progress
 from mex.extractors.organigram.helpers import get_unit_merged_id_by_synonym
 from mex.extractors.primary_source.helpers import (
@@ -49,7 +50,9 @@ def transform_blueant_sources_to_extracted_activities(
 
         funder_or_commissioner: list[MergedOrganizationIdentifier] = []
         for name in source.client_names:
-            if not name or name in {"Robert Koch-Institut", "RKI"}:
+            if not name or name in (
+                activity.funderOrCommissioner[0].mappingRules[1].forValues or []
+            ):
                 continue
 
             # Check if organization "name" was already used and can be reused. If not,
@@ -77,19 +80,18 @@ def transform_blueant_sources_to_extracted_activities(
         if not department_ids:
             continue
 
-        # get contact employee or fallback to unit
-        contact: Sequence[AnyContactIdentifier]
-        if ple_id := source.projectLeaderEmployeeId:
-            person = person_stable_target_ids_by_employee_id.get(ple_id)
-            contact = [person] if person is not None else department_ids
+        # get unit of contact employee or fallback to responsible unit
+        contact: Sequence[AnyContactIdentifier] = department_ids
+        if (ple_id := source.projectLeaderEmployeeId) and (
+            person := get_ldap_extracted_person_by_query(employee_id=ple_id)
+        ):
+            contact = person.memberOf or department_ids
 
         source_name = re.sub(
-            r"[\d*_]+|[FG\d* ]+[- ]+", "", source.name
-        )  # strip according to mapping
-        if source_name not in (activity.title[0].mappingRules[1].forValues or []):
-            title = [source_name]
-        else:
-            title = []
+            r"^FG ?\d*( - | )", "", re.sub(r"^\d*_", "", source.name)
+        )  # strip prefixes according to mapping
+        if source_name in (activity.title[0].mappingRules[1].forValues or []):
+            continue
 
         activities.append(
             ExtractedActivity(
@@ -102,7 +104,7 @@ def transform_blueant_sources_to_extracted_activities(
                 hadPrimarySource=get_extracted_primary_source_id_by_name("blueant"),
                 responsibleUnit=department_ids,
                 funderOrCommissioner=funder_or_commissioner,
-                title=title,
+                title=[source_name],
                 identifierInPrimarySource=source.number,
             )
         )

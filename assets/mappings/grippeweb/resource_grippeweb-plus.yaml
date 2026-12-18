@@ -1,158 +1,253 @@
-# yaml-language-server: $schema=../../../../mex-assets/mappings/__schema__/ResourceMapping.json
-
 accessPlatform:
   - mappingRules:
-      - rule:
+      - rule: assign stableTargetId of item described by grippeweb access-platform
+          mapping
 accessRestriction:
   - mappingRules:
-      - setValues: https://mex.rki.de/item/access-restriction-2 #restricted
+      - setValues: https://mex.rki.de/item/access-restriction-1
 accrualPeriodicity:
   - mappingRules:
-      - setValues: https://mex.rki.de/item/frequency-17 #irregular
+      - setValues: https://mex.rki.de/item/frequency-17
 anonymizationPseudonymization:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/anonymization-pseudonymization-2 #pseudonymized
+          - https://mex.rki.de/item/anonymization-pseudonymization-2
 contact:
   - mappingRules:
       - forValues:
-          - "contactc@rki.de"
-        rule:
+          - fg@example.com
+        rule: Match value using ldap extractor.
 contributingUnit:
   - mappingRules:
       - forValues:
-          - "C1"
-        rule:
+          - fg99
+        rule: Match identifier using organigram extractor.
 contributor:
   - mappingRules:
       - forValues:
-          - "Roland Resolved"
-        rule:
+          - Sam Sample
+          - Roland Resolved
+          - Sam Sample
+          - Frieda Fictitious
+          - Juturna Felicitás
+        rule: Match values using ldap extractor.
 description:
   - mappingRules:
       - setValues:
           - language: de
-            value: "Erreger-spezifische Zusatzinformationen"
+            value: Platz Mama zu oder zu Name später Auge beißen ihm Zeit richtig weiter
+              offen Ball schicken also Pferd endlich endlich Bruder für endlich klein
+              sofort Wetter Tag müssen gern allein suchen wissen nächste glauben Junge
+              nach Straße fehlen Minutenmir aus Stadt zusammen Monate Seite rechnen Geld
+              verstehen Weg Essen nämlich zum ein man Mama man einige später Sache baden
+              so leicht schwer sieben natürlich kochen zum weit andere Tier machen Leben
+              merken sollen richtig setzen wird halbe sie Musik Tag müssen rechnen Frau
+              Freude Bein schwimmen dauern Wohnung Baum weiß dumm Geschenk tun Bett
+              Eltern Katze Wort Mensch unser Frage warm Ball Monat dich jeder Haare nun
+              sehen warum wenig wir auf jung ganz sind Zug Ding bauen Papa krank gut
+              heute Beispiel erzählen halbe rufen Schiff Rad nie Freude sehen Essen
+              Eltern dein laut hinter nämlich jetzt Monat
 documentation:
   - mappingRules:
       - setValues:
           - language: de
-            title: RKI Website
-            url: https://www.rki.de
+            title: Winter in wirklich doch sehen
+            url: http://www.esparza.org/
+hadPrimarySource:
+  - mappingRules:
+      - rule: Assign stableTargetId of primary source with identifier 'grippeweb' in
+          /raw-data/primary-sources/primary-sources.json.
+hasCodeValues:
+  - mappingRules:
+      - setValues:
+          - value: among all
+          - value: Polizei
+          - value: food source
 hasLegalBasis:
   - mappingRules:
       - setValues:
           - language: de
-            value: "Bei dem Verfahren GrippeWeb."
+            value: stehen hören Wald hart fangen Wetter gelb Weg Katze nass heute ziehen
+              Pferd heute denn ohne turnen Fußball Spaß so fest Himmel traurig schwimmen
+              bis Kopf schreiben Abend groß bis vergessen wird Fuß Lehrer Mama tun neun
+              wenn hinein den Arzt Vogel Woche Leute nass Herz endlich plötzlich kein
+              dafür schaffen finden gehen bald Lehrer Straße sehen essen Hand Meer ging
+              Winter Fußball Nase zu Brot schlagen vier schenken wollen die Leute
+              springen nennen scheinen Rad Auge Polizei Mutter leise Geburtstag also
+              dich deshalb können zurück Bild werfen Wald reiten sicher oben legen wir
+              kommen sie sein am durch Straße Eltern dort fest Sohn Familie reich auf
+              schön packen Tante Katze krank Schüler Tier ich schenken Geld sollen gern
+              andere schnell jeder halbe Stunde Opa Brot Stein drei Bild sehen als wenig
+              gegen Opa ruhig Vogel Ende dir schlimm endlich Buch Bett doch Minutenmir
+              Polizei wer ich Name neun Finger wieder werfen weil Baum jung fast
+              schlagen stellen immer ging versuchen mit
+          - language: de
+            title: Hase früher
+            url: https://lee.com/
 hasPersonalData:
   - mappingRules:
       - setValues: https://mex.rki.de/item/personal-data-1
-hadPrimarySource:
-  - mappingRules:
-      - rule:
-hasCodeValues:
-  - mappingRules:
-      - setValues:
-          - "J00-J99" #Diseases of the respiratory system
 hasPurposeDescription:
   - mappingRules:
       - setValues:
-          - langauge: de
-            value: Erhebung
+          - language: de
+            value: wissen Tisch schlafen werden Wort Finger Baum Mensch Minutenmir wird
+              dafür verlieren rennen zum Hund zehn fährt machen Mädchen Wetter gab Ding
+              schnell wichtig acht verlieren versuchen immer gegen leben her Arzt
+              spielen sagen gesund allein Sonne nimmt bauen bleiben
 identifierInPrimarySource:
   - mappingRules:
-      - setValues: grippeweb-plus
+      - setValues: item-966
 keyword:
   - mappingRules:
       - setValues:
           - language: de
-            value: Surveillance
+            value: allein leise Zimmer schicken
+          - language: de
+            value: viel einige Eis bekommen
+          - language: en
+            value: large current
+          - language: de
+            value: bleiben ziehen Minutenmir
+          - language: de
+            value: plötzlich
+          - language: en
+            value: necessary
+          - language: de
+            value: Stein Tisch
+          - language: de
+            value: dir in
+          - language: en
+            value: doctor value
+          - language: de
+            value: nimmt vergessen
+          - language: de
+            value: Bild Zahl
+          - language: de
+            value: Familie lesen einigen kam
+          - value: Jahr zeigen
+          - value: body sell window
+          - language: en
+            title: their gas ago standard herself
+            url: https://trost.com/
+          - language: en
+            title: interest risk newspaper information
+            url: https://www.renner.com/
+          - language: en
+            title: leader set loss beautiful
+            url: http://seifert.org/
 language:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/language-1
-    comment:
-meshId:
-  - mappingRules:
-      - setValues:
-          - http://id.nlm.nih.gov/mesh/D012140 #Respiratory Tract Diseases
-          - http://id.nlm.nih.gov/mesh/D012141 #Respiratory Tract Infections
-          - http://id.nlm.nih.gov/mesh/D007251 #Influenza, Human
+          - https://mex.rki.de/item/language-20
 method:
   - mappingRules:
       - setValues:
           - language: de
-            value: "Selbstabstriche"
+            value: Mädchen liegen Zahl Essen bleiben Kopf zwei neben schenken vier spät
+              hat sitzen her Apfel der der böse fast Teller offen ihn dort dein erklären
+              Sache Tür freuen Himmel laut glücklich Beispiel heraus oder etwas dort Uhr
+              nie warm Land fröhlich
 methodDescription:
   - mappingRules:
       - setValues:
           - language: de
-            value: "Stichprobe"
+            value: schicken Winter führen laut Frau dick sich böse Spaß erschrecken war
+              weit der schwer Schuh dort dick Auge rund Abend bauen fest stellen halbe
+              darauf genau Erde rufen beide sich Loch ja oft mal nach wieder Herz sich
+              Wort hören Blume Erde tragen einige See unser Hase sechs etwas Woche
+              schwarz Mann rund wenn Bauer seit wichtig finden bringen Geburtstag Monate
+              Geschichte gab gesund war gar werfen Auge fragen ist gestern Gott Schnee
+              bleiben Polizei weit merken Sonntag nein fröhlich mehr Fußball Arbeit war
+              gesund waschen unser baden wirklich den jetzt leise waschen lernen Rad
+              Stück müde groß drei nie Herr zum los ruhig am Katze bekommen neben Eis
+              warm schreiben mehr Hilfe sieben genau erzählen Stück mal legen Schiff
+              nämlich oder ihm mögen klein See neu das hinter Herz so hin eigentlich
+              besser fressen Glas dauern fliegen Rad müde früh Schüler mal fliegen Buch
+              bringen oft einigen dauern Haare schlafen im dauern liegen daran rot die
+              Leute hin Schuh Zug wird gut schauen kalt mit also Stadt wissen gehören
+              Boden Himmel
 minTypicalAge:
   - mappingRules:
-      - setValues: 0
+      - setValues: 9
 populationCoverage:
   - mappingRules:
       - setValues:
           - language: de
-            value: "Alle Personen."
-publication:
-  - mappingRules:
-      - forValues:
-          - "study"
-        rule:
+            value: spielen antworten Brot bei wirklich nach fertig später die Fenster
+              Schule Bein schwimmen anfangen sie wohnen bauen wenig oft aus neben
+              wünschen machen oben anfangen Nacht schreiben Wald Geschichte später die
+              oben turnen
 publisher:
   - mappingRules:
       - forValues:
           - Robert Koch-Institut
-        rule:
+        rule: Match value with organization item using wikidata extractor.
 relatedResource:
   - mappingRules:
-      - rule:
+      - rule: Assign stableTargetId of item described by grippeweb resource_grippeweb
+          mapping
 resourceCreationMethod:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/resource-creation-method-3 # Surveillance
+          - https://mex.rki.de/item/resource-creation-method-6
+          - https://mex.rki.de/item/resource-creation-method-5
 resourceTypeGeneral:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/resource-type-general-13 #Surveillance data
-      - setValues:
-          - https://mex.rki.de/item/resource-type-general-2 #Biospecimen
+          - https://mex.rki.de/item/resource-type-general-18
+          - https://mex.rki.de/item/resource-type-general-18
 resourceTypeSpecific:
   - mappingRules:
       - setValues:
           - language: de
-            value: Nasenabstrich
+            value: sechs eigentlich
+          - language: de
+            value: Apfel Maus ob zwischen
+          - language: de
+            value: vor holen wer bringen
+          - language: de
+            value: kam ja Hunger
 rights:
   - mappingRules:
       - setValues:
           - language: de
-            value: "Die Daten"
-spatial:
-  - mappingRules:
-      - setValues:
-          - language: de
-            value: "Deutschland"
+            value: kennen Spiel Papa beißen Ferien aber Schwester sehen Luft einfach
+              hören Freund Sohn neun nein Gott Frau klein dürfen Beispiel ab mehr Platz
+              Freude gern kann Angst plötzlich gab müde fallen mal las hoch da haben
+              baden spielen allein stark Fenster Leute oder freuen nass kochen fünf
+              Vater kann einige lustig schlagen anfangen Woche scheinen setzen gern
+              schenken krank hören nicht Monat Nase arbeiten unter fertig Oma und Tier
+              turnen will laut Pferd sich merken einigen lassen vielleicht sicher wollen
+              Fußball gefährlich nah dort waschen Land Maus voll Geld verstecken holen
+              Mensch können nennen mit Mama in kalt Apfel der Gott schlecht böse zu oben
+              hinein groß Buch verstecken Wald spät Mädchen wissen Finger fast heißen
+              freuen drei Onkel kein wer Fahrrad verstecken Glas böse leise gerade
+              Beispiel Opa Arbeit Mutter wie dabei Essen schnell Schule
 start:
   - mappingRules:
-      - setValues: "2020"
+      - setValues: '2001'
+spatial:
+  - mappingRules:
+      - forValues:
+          - http://www.wikidata.org/entity/Q183
+        rule: Use value to match with 'identifierInPrimarySource' of location extractor.
+          Assign stableTargetId of the respective location item.
 stateOfDataProcessing:
   - mappingRules:
       - setValues:
           - https://mex.rki.de/item/data-processing-state-1
-    comment:
 theme:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/theme-11 #Studies and Surveillance
+          - https://mex.rki.de/item/theme-1
 title:
   - mappingRules:
       - setValues:
           - language: de
-            value: GrippeWeb-Plus
+            value: schlagen fast müssen
 unitInCharge:
   - mappingRules:
       - forValues:
-          - "C1"
-        rule:
+          - fg99
+        rule: Match value using organigram extractor.

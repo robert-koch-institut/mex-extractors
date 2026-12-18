@@ -8,7 +8,6 @@ from mex.extractors.blueant.extract import (
     remove_prefixes_from_name,
 )
 from mex.extractors.blueant.models.source import BlueAntSource
-from mex.extractors.utils import model_copy_validated
 from tests.blueant.mocked_blueant import MOCKED_API_SOURCE, MOCKED_RESOLVED_ATTRIBUTES
 
 if TYPE_CHECKING:
@@ -42,15 +41,17 @@ def test_extract_blueant_project_leaders(
     blueant_sources = [blueant_source, blueant_source, blueant_source]
     persons = extract_blueant_project_leaders(blueant_sources)
 
-    assert persons == {"42": roland_resolved.stableTargetId}
+    assert persons == {
+        "00000000-0000-4000-8000-000000000001": roland_resolved.stableTargetId
+    }
 
 
 @pytest.mark.usefixtures("mocked_ldap")
 def test_extract_blueant_project_leaders_from_source_without_leader(
     blueant_source: BlueAntSource,
 ) -> None:
-    blueant_source = model_copy_validated(
-        blueant_source, {"projectLeaderEmployeeId": None}
+    blueant_source = blueant_source.model_copy_validated(
+        {"projectLeaderEmployeeId": None}
     )
     persons = extract_blueant_project_leaders([blueant_source])
     assert not persons

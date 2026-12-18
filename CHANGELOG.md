@@ -35,10 +35,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- integration tests for the locations extractor against the mex-testing wikidata mocks
+
+### Changes
+
+- update the `http-test-server` in compose to mex-testing 2.2.0
+- point the locations SPARQL url at the mex-testing wikidata SPARQL mock in compose
+  and CI
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+- datenkompass: replace placeholder `relevant primary source` in the filter mappings
+  with `blueant` (activities), `grippeweb` (resources) and `endnote`
+  (bibliographic resources)
+- datenkompass: raise a descriptive `MExError` naming the primary source instead of
+  an `IndexError` when a filtered primary source cannot be found
+
+### Security
+
+## [2.2.1] - 2026-12-17
+
+### Fixed
+
+- revert premature upgrade to postgres 19 back to 16
+
+## [2.2.0] - 2026-12-17
+
+### Added
+
 - `downloadable-files` entrypoint and `downloadable_files` dagster job
 
 ### Changes
 
+- mock the wikidata location lookup centrally as `mocked_wikidata_locations` fixture
+- upgrade mex-model to 5.3
 - new template https://github.com/robert-koch-institut/mex-template/releases/tag/2.2.0
 - BREAKING: rename `publisher` to `invenio` (module, dagster job, asset names and
   entrypoint)
@@ -51,6 +85,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - split csv publishing out of `invenio` into its own `downloadable_files` module and job
 - sensor triggers all publishing jobs: invenio, downloadable_files and datenkompass
 - schedule the locations extractor like every other extractor
+- upgrade mex-testing to 2.1.0 for http-test-server, sql-testing-seed and slapd
+- use the mex-testing slapd image and its bundled ldap seed, drop local ldif files and
+  align the ldap test fixtures with it
 
 ### Deprecated
 
@@ -61,8 +98,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `MEX_EXTRACTORS_DATENKOMPASS__SCHEDULE` and the datenkompass cron schedule,
   datenkompass is now triggered by the monitor sensor
+- datscha-web extractor
 
 ## [2.1.0] - 2026-12-02
+
+### Changes
+
+- use new mex-common helper get_wikidata_organization_with_locations
+(instead of get_wikidata_organization) to load organization, locations
+and wikidata primary source, and to return the organization
+- upgraded mex-backend to 4.9 and mailpit to 1.34
 
 ## [2.0.0] - 2026-11-24
 

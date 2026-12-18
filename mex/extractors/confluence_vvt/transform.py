@@ -2,6 +2,7 @@ from typing import TYPE_CHECKING
 
 from pydantic import ValidationError
 
+from mex.common.ldap.transform import analyse_person_string
 from mex.common.logging import logger
 from mex.common.models import ActivityMapping, ExtractedActivity
 from mex.common.types import (
@@ -13,15 +14,20 @@ from mex.common.types import (
 )
 from mex.extractors.confluence_vvt.extract import (
     get_contact_from_page,
+    get_external_associates_from_page,
     get_involved_persons_from_page,
     get_involved_units_from_page,
     get_responsible_unit_from_page,
 )
+from mex.extractors.ldap.helpers import get_ldap_extracted_person_by_query
 from mex.extractors.organigram.helpers import get_unit_merged_id_by_synonym
 from mex.extractors.primary_source.helpers import (
     get_extracted_primary_source_id_by_name,
 )
 from mex.extractors.settings import ExtractorsSettings
+from mex.extractors.wikidata.helpers import (
+    get_wikidata_extracted_organization_id_by_name,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -58,11 +64,19 @@ def transform_confluence_vvt_page_to_extracted_activity(
     else:
         abstract = None
 
-    contact_merged_ids = [
-        merged_id
-        for contact in get_contact_from_page(page, confluence_vvt_activity_mapping)
-        for merged_id in merged_ids_by_query_string[contact]
-    ]
+    contact_merged_ids = list(
+        {
+            unit_id
+            for contact in get_contact_from_page(page, confluence_vvt_activity_mapping)
+            for name in analyse_person_string(contact)
+            if (
+                person := get_ldap_extracted_person_by_query(
+                    surname=name.surname, given_name=name.given_name
+                )
+            )
+            for unit_id in person.memberOf
+        }
+    )
     base_url = settings.confluence_vvt.url.rstrip("/")
     documentation = [
         Link(
@@ -70,6 +84,17 @@ def transform_confluence_vvt_page_to_extracted_activity(
             title=confluence_vvt_activity_mapping.documentation.get_static_values()[  # type: ignore[index]
                 0
             ].title,
+        )
+    ]
+    external_associate_merged_ids = [
+        organization_id
+        for external_associate in get_external_associates_from_page(
+            page, confluence_vvt_activity_mapping
+        )
+        if (
+            organization_id := get_wikidata_extracted_organization_id_by_name(
+                external_associate
+            )
         )
     ]
     involved_person_merged_ids = [
@@ -118,6 +143,7 @@ def transform_confluence_vvt_page_to_extracted_activity(
         or involved_person_merged_ids
         or responsible_unit_merged_ids,
         documentation=documentation,
+        externalAssociate=external_associate_merged_ids,
         identifierInPrimarySource=identifier_in_primary_source,
         involvedPerson=involved_person_merged_ids,
         involvedUnit=involved_unit_merged_ids,

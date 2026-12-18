@@ -13,7 +13,7 @@ def test_filter_and_log_ff_projects_sources() -> None:
     assert len(sources) == 21
 
     sources = filter_and_log_ff_projects_sources(sources)
-    assert len(sources) == 16
+    assert len(sources) == 14
 
     project_topics = [s.thema_des_projekts for s in sources]
     assert project_topics == [
@@ -22,9 +22,7 @@ def test_filter_and_log_ff_projects_sources() -> None:
         "Missing RKI-OE and Laufzeiten",
         "Skipped Laufzeiten",
         "Fully Specified Source",
-        "Minimally Specified Source",
         "Duplicate lfd. Nr. A",
-        "Duplicate lfd. Nr. B",
         "Messy Projektleiter entry",
         "Multiple Azs",
         "Messy lfd. Nr.",

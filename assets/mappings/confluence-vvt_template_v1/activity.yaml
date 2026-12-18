@@ -1,75 +1,103 @@
-# yaml-language-server: $schema=../../../../mex-assets/mappings/__schema__/ActivityMapping.json
-
 abstract:
-  - fieldInPrimarySource: Ausführliche Beschreibung des Verfahrens / der Verarbeitung / der Studie
+  - fieldInPrimarySource: Ausführliche Beschreibung des Verfahrens / der Verarbeitung /
+      der Studie
+    examplesInPrimarySource:
+      - Enim enim et eu proident do elit dolor cupidatat ut. Ea velit aliquip tempor excepteur sint velit anim in velit pariatur quis dolor. Laboris aute mollit Lorem elit aute elit do anim dolor sit dolore. Adipisicing non ex pariatur laborum irure laborum laborum elit officia non et commodo. Nisi sit officia proident elit ut veniam eiusmod.
     mappingRules:
-      - rule:
+      - rule: Assign 'de' as default value for the language property of the text object.
   - fieldInPrimarySource: Zwecke des Vorhabens
+    examplesInPrimarySource:
+      - Der Zweck der Studie liegt i) in der Bereitstellung von aktuellen Daten zu
+       Est laboris elit ut culpa ea excepteur est fugiat eiusmod do sint eiusmod. Veniam cupidatat consequat est enim Lorem sunt. Reprehenderit ad voluptate amet tempor consequat Lorem Lorem culpa Lorem non mollit. Ipsum non amet laboris deserunt excepteur duis occaecat enim enim id esse. Tempor esse sint cillum aliqua aliquip cillum.
     mappingRules:
-      - rule:
+      - rule: Assign 'de' as default value for the language property of the text object.
 activityType:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/activity-type-6 # Other
+          - https://mex.rki.de/item/activity-type-6
 contact:
   - fieldInPrimarySource: Verantwortliche(r) StudienleiterIn
+    examplesInPrimarySource:
+      - Dr. Jane Doe
     mappingRules:
-      - rule:
+      - rule: Match person with ldap extractor. Look up organizational unit. Match unit
+          with organigram extractor. Assign stableTargetId of unit.
 documentation:
-  - mappingRules:
+  - examplesInPrimarySource:
+      - https://zobel.com/
+    mappingRules:
       - setValues:
-          - url: https://test.rki.local/*
-            title: Eintrag im Verzeichnis der Verarbeitungstätigkeiten des RKI
-        rule:
+          - url: https://zobel.com/
+            title: include same democratic sort realize treat while his boy large
+        rule: Use the stable id of the confluence page of the VVT entry as value for the
+          url in the link object.
 externalAssociate:
-  - fieldInPrimarySource:
-      ggfs. gemeinsam Verantwortliche(r) nach Art. 26 DSGVO (Nennung
-      der Behörde/des Unternehmens inkl. vollständige Adresse UND der Kontaktdaten des
-      dortigen Studienleiters / der dortigen Studienleiterin)
+  - fieldInPrimarySource: ggfs. Auftragsverarbeiter nach Art. 28 DSGVO
+    examplesInPrimarySource:
+      - Enim enim commodo veniam quis consequat exercitation cillum consequat cupidatat eu occaecat aute.
     mappingRules:
-      - rule:
-  - fieldInPrimarySource:
-    mappingRules:
-      - rule:
+      - rule: Use wikidata extractor to match organizations. Ignore persons.
 hadPrimarySource:
   - mappingRules:
-      - rule:
+      - rule: Assign stableTargetId of primary source with identifier 'confluence-vvt'
+          in /raw-data/primary-sources/primary-sources.json.
 identifierInPrimarySource:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: Interne Vorgangsnummer (Datenschutz)
+    examplesInPrimarySource:
+      - Incididunt est Lorem esse ea qui do ex dolor eiusmod adipisicing cupidatat occaecat.
     mappingRules:
-      - rule:
+      - rule: Extract original value.
 involvedPerson:
   - fieldInPrimarySource: Verantwortliche(r) StudienleiterIn
+    examplesInPrimarySource:
+      - Dr. Jane Doe
     mappingRules:
-      - rule:
+      - rule: Match person using ldap extractor. If person does not match skip/leave
+          empty.
   - fieldInPrimarySource: ggfs. Vertreter der / des Verantwortlichen
+    examplesInPrimarySource:
+      - Dr. Janet Doe
     mappingRules:
-      - rule:
+      - rule: Match person using ldap extractor. If person does not match skip/leave
+          empty.
   - fieldInPrimarySource: Mitarbeitende
+    examplesInPrimarySource:
+      - Dr. Jack Dont
     mappingRules:
-      - rule:
+      - rule: Match person using ldap extractor. If person does not match skip/leave
+          empty.
 involvedUnit:
   - fieldInPrimarySource: Verantwortliche(r) StudienleiterIn | OE
+    examplesInPrimarySource:
+      - FG 99
     mappingRules:
-      - rule:
+      - rule: Match unit using organigram extractor.
   - fieldInPrimarySource: ggfs. Vertreter der / des Verantwortlichen | OE
+    examplesInPrimarySource:
+      - FG 99
     mappingRules:
-      - rule:
+      - rule: Match unit using organigram extractor.
   - fieldInPrimarySource: Mitarbeitende | OE
+    examplesInPrimarySource:
+      - FG 99
     mappingRules:
-      - rule:
-  - fieldInPrimarySource:
-      ggfs. gemeinsam Verantwortliche(r) nach Art. 26 DSGVO (Nennung
+      - rule: Match unit using organigram extractor.
+  - fieldInPrimarySource: ggfs. gemeinsam Verantwortliche(r) nach Art. 26 DSGVO (Nennung
       der Behörde/des Unternehmens inkl. vollständige Adresse UND der Kontaktdaten des
       dortigen Studienleiters / der dortigen Studienleiterin)
+    examplesInPrimarySource:
+      - FG 99
     mappingRules:
-      - rule:
-    comment:
+      - rule: Match the unit using organigram extractor.
 responsibleUnit:
   - fieldInPrimarySource: Verantwortliche(r) StudienleiterIn | OE
+    examplesInPrimarySource:
+      - FG 99
     mappingRules:
-      - rule:
+      - rule: Match unit using organigram extractor.
 title:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: Confluence page name / head title
+    examplesInPrimarySource:
+      - Eiusmod commodo duis aliquip tempor aute ad reprehenderit elit do.
     mappingRules:
-      - rule:
+      - rule: Use the name of the Confluence page or the name in the header of the page.
