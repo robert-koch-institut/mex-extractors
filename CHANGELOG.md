@@ -39,6 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changes
 
+- upgrade mex-model to 5.3
 - update the `http-test-server` in compose to mex-testing 2.2.0
 - point the locations SPARQL url at the mex-testing wikidata SPARQL mock in compose
   and CI
@@ -47,6 +48,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- removed datscha-web extractor and settings
+
 ### Fixed
 
 - datenkompass: replace placeholder `relevant primary source` in the filter mappings
@@ -54,6 +57,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (bibliographic resources)
 - datenkompass: raise a descriptive `MExError` naming the primary source instead of
   an `IndexError` when a filtered primary source cannot be found
+- `get_wikidata_location_id_by_qid_or_url` returns None for malformed or unknown
+  wikidata ids instead of raising an error
 
 ### Security
 
@@ -72,7 +77,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changes
 
 - mock the wikidata location lookup centrally as `mocked_wikidata_locations` fixture
-- upgrade mex-model to 5.3
 - new template https://github.com/robert-koch-institut/mex-template/releases/tag/2.2.0
 - BREAKING: rename `publisher` to `invenio` (module, dagster job, asset names and
   entrypoint)
@@ -98,7 +102,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `MEX_EXTRACTORS_DATENKOMPASS__SCHEDULE` and the datenkompass cron schedule,
   datenkompass is now triggered by the monitor sensor
-- datscha-web extractor
 
 ## [2.1.0] - 2026-12-02
 
