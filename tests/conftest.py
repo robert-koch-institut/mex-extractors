@@ -5,7 +5,6 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from mex.common.ldap import connector as ldap_connector_module
 from mex.common.merged.main import create_merged_item
 from mex.common.models import (
     ExtractedOrganization,
@@ -18,6 +17,7 @@ from mex.common.organigram.transform import (
 )
 from mex.common.settings import MEX_ASSETS_DIR
 from mex.common.types import (
+    IdentityProvider,
     MergedPrimarySourceIdentifier,
     Validation,
 )
@@ -25,8 +25,8 @@ from mex.common.wikidata.transform import (
     transform_wikidata_organization_to_extracted_organization,
 )
 from mex.extractors.ldap.helpers import (
-    get_ldap_extracted_person_by_query,
-    get_ldap_merged_contact_id_by_mail,
+    _cached_ldap_contact_point,
+    _cached_ldap_person,
 )
 from mex.extractors.organigram.helpers import (
     _cached_get_extracted_organizational_units,
@@ -85,11 +85,10 @@ def settings(isolate_assets_dir: None) -> ExtractorsSettings:  # noqa: ARG001
     return ExtractorsSettings.get()
 
 
-@pytest.fixture(autouse=True)
-def disable_ldap_tls(monkeypatch: MonkeyPatch) -> None:
-    """Skip TLS setup, because the mock LDAP server uses a self-signed certificate."""
-    # TODO(ND): Make this configurable in mex-common
-    monkeypatch.setattr(ldap_connector_module, "Tls", lambda *_, **__: None)
+@pytest.fixture
+def use_backend_identity_provider(settings: ExtractorsSettings) -> None:
+    """Assign identities via the backend, which rejects ids it did not hand out."""
+    settings.identity_provider = IdentityProvider.BACKEND
 
 
 @pytest.fixture(autouse=True)
@@ -98,8 +97,8 @@ def isolate_caches() -> None:
     _cached_get_extracted_organizational_units.cache_clear()
     _get_cached_unit_merged_ids_by_synonyms.cache_clear()
     cached_load_extracted_primary_source_by_name.cache_clear()
-    get_ldap_extracted_person_by_query.cache_clear()
-    get_ldap_merged_contact_id_by_mail.cache_clear()
+    _cached_ldap_person.cache_clear()
+    _cached_ldap_contact_point.cache_clear()
     get_wikidata_extracted_organization_id_by_name.cache_clear()
     get_wikidata_organization_mapping.cache_clear()
 

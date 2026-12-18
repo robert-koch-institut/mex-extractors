@@ -6,14 +6,14 @@ from mex.common.models import ActivityMapping
 from mex.common.types import TemporalEntity
 from mex.extractors.assets import load_yaml
 from mex.extractors.blueant.models.source import BlueAntSource
+from tests.ldap.mocked_ldap import ROLAND_RESOLVED_EMPLOYEE_ID
 
 if TYPE_CHECKING:
-    from mex.common.ldap.models import LDAPPerson
     from mex.extractors.settings import ExtractorsSettings
 
 
 @pytest.fixture
-def blueant_source(ldap_roland_resolved: LDAPPerson) -> BlueAntSource:
+def blueant_source() -> BlueAntSource:
     """Return a sample Blue Ant source."""
     return BlueAntSource(
         end=TemporalEntity(2019, 12, 31),
@@ -22,7 +22,7 @@ def blueant_source(ldap_roland_resolved: LDAPPerson) -> BlueAntSource:
         start=TemporalEntity(2019, 1, 7),
         client_names="Robert Koch-Institut",
         department="C1",
-        projectLeaderEmployeeId=ldap_roland_resolved.employeeID,
+        projectLeaderEmployeeId=ROLAND_RESOLVED_EMPLOYEE_ID,
         status="Projektumsetzung",
         type_="Standardprojekt",
     )

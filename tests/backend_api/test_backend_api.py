@@ -4,6 +4,8 @@ from mex.common.backend_api.connector import BackendApiConnector, ReferenceFilte
 from mex.common.models import MEX_PRIMARY_SOURCE_STABLE_TARGET_ID, ExtractedContactPoint
 from mex.common.sinks.backend_api import BackendApiSink
 
+pytestmark = pytest.mark.usefixtures("use_backend_identity_provider")
+
 
 @pytest.mark.integration
 def test_backend_api_is_available() -> None:

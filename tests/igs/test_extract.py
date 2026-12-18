@@ -1,19 +1,18 @@
 from typing import TYPE_CHECKING
-from uuid import UUID
 
 import pytest
 
-from mex.common.ldap.models import LDAPFunctionalAccount
 from mex.extractors.igs.extract import (
     extract_endpoint_counts,
+    extract_igs_contact_points_by_mail,
     extract_igs_schemas,
-    extract_ldap_actors_by_mail,
     extract_seq_repo_resource_ids_by_pathogen,
 )
 
 if TYPE_CHECKING:
     from mex.common.models import (
         AccessPlatformMapping,
+        ExtractedContactPoint,
         ExtractedResource,
         ResourceMapping,
     )
@@ -51,22 +50,15 @@ def test_extract_endpoint_counts(
 
 
 @pytest.mark.usefixtures("mocked_ldap")
-def test_extract_ldap_actors_by_mail(
+def test_extract_igs_contact_points_by_mail(
     igs_resource_mapping: ResourceMapping,
     igs_access_platform_mapping: AccessPlatformMapping,
+    contact_point: ExtractedContactPoint,
 ) -> None:
-    ldap_actors = extract_ldap_actors_by_mail(
+    contact_points = extract_igs_contact_points_by_mail(
         igs_resource_mapping, igs_access_platform_mapping
     )
-    expected = {
-        "contactc@rki.de": LDAPFunctionalAccount(
-            sAMAccountName="ContactC",
-            objectGUID=UUID("00000000-0000-4000-8000-000000000004"),
-            mail=["contactc@rki.de"],
-            ou="Funktion",
-        ),
-    }
-    assert ldap_actors == expected
+    assert contact_points == {"contactc@rki.de": contact_point}
 
 
 def test_extract_seq_repo_resource_ids_by_pathogen(

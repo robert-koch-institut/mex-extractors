@@ -178,7 +178,7 @@ def extract_ff_project_author_merged_ids(
         clean_names = get_clean_names(names)
         for name in analyse_person_string(clean_names):
             if person_id := get_ldap_merged_person_id_by_query(
-                surname=name.surname, given_name=name.given_name
+                missing_ok=True, surname=name.surname, given_name=name.given_name
             ):
                 ldap_person_ids[names] = person_id
     return ldap_person_ids

@@ -68,7 +68,9 @@ def extract_blueant_project_leaders(
         if employee_id in seen:
             continue
         seen.add(employee_id)
-        if person_id := get_ldap_merged_person_id_by_query(employee_id=employee_id):
+        if person_id := get_ldap_merged_person_id_by_query(
+            missing_ok=True, employee_id=employee_id
+        ):
             person_ids_by_query[employee_id] = person_id
     return person_ids_by_query
 
