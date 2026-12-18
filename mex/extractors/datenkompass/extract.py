@@ -86,9 +86,12 @@ def get_filtered_primary_source_ids(
 
     Returns:
         List of IDs of the filtered relevant primary sources.
+
+    Raises:
+        MExError: If no primary sources are given or one cannot be found.
     """
-    msg = "Primary sources not found."
     if not filtered_primary_sources:
+        msg = "Primary sources not found."
         raise MExError(msg)
 
     if isinstance(filtered_primary_sources, str):
@@ -96,10 +99,14 @@ def get_filtered_primary_source_ids(
 
     provider = get_provider()
 
-    return [
-        provider.fetch(
+    primary_source_ids: list[str] = []
+    for fps in filtered_primary_sources:
+        identities = provider.fetch(
             identifier_in_primary_source=fps,
             had_primary_source=MEX_PRIMARY_SOURCE_STABLE_TARGET_ID,
-        )[0].stableTargetId
-        for fps in filtered_primary_sources
-    ]
+        )
+        if not identities:
+            msg = f"Primary source not found: {fps}"
+            raise MExError(msg)
+        primary_source_ids.append(identities[0].stableTargetId)
+    return primary_source_ids

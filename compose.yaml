@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:19.0-trixie@sha256:ffa9a6909478743bc0d0ad74a0540bba05b2986730665aa4ad8b092ec0422553 # PINNED! Do not update outside MX-2398
+    image: postgres:16.13-trixie@sha256:5d143123fdf80462d1778cd4f24b9f7ca13c87174bca19141fb194c5a1ebca59 # PINNED! Do not update outside MX-2398
     environment:
       POSTGRES_USER: dagster
       POSTGRES_PASSWORD: dagster
@@ -121,7 +121,7 @@ services:
       retries: 5
       start_period: 30s
   mex-backend:
-    image: ghcr.io/robert-koch-institut/mex-backend:4.13.0@sha256:d2ec4bbded083b92706e0ab6538d8cc2cd8f25a05be4d9936de62d983385c810
+    image: ghcr.io/robert-koch-institut/mex-backend:4.13.1@sha256:86c194d3e5befa10335cee1ffca28e3b2867c3cb37535381a1d2061bebc1a872
     entrypoint: testing-backend
     depends_on:
       neo4j:
