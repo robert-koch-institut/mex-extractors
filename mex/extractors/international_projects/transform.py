@@ -109,8 +109,10 @@ def transform_international_projects_source_to_extracted_activity(
         start=source.start_date,
         end=source.end_date,
         responsibleUnit=project_lead_rki_unit,
-        identifierInPrimarySource=source.rki_internal_project_number.replace("\n", "/")
-        or source.project_abbreviation,
+        identifierInPrimarySource=(
+            source.rki_internal_project_number.replace("\n", "/")
+            or source.project_abbreviation
+        ),
         funderOrCommissioner=get_or_create_partner_organization(
             source.get_funding_sources(),
             funding_sources_stable_target_id_by_query,
