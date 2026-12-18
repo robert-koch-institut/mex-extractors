@@ -1,7 +1,6 @@
 from typing import TYPE_CHECKING
 
 import pytest
-from pytest import MonkeyPatch
 
 from mex.common.models import (
     ExtractedActivity,
@@ -17,7 +16,6 @@ from mex.common.types import (
     TextLanguage,
     Theme,
 )
-from mex.extractors.biospecimen import transform
 from mex.extractors.biospecimen.transform import (
     transform_biospecimen_resource_to_mex_resource,
 )
@@ -79,7 +77,7 @@ def synopse_extracted_activities() -> list[ExtractedActivity]:
     ]
 
 
-@pytest.mark.usefixtures("mocked_ldap", "mocked_wikidata")
+@pytest.mark.usefixtures("mocked_ldap", "mocked_wikidata", "mocked_wikidata_locations")
 def test_transform_biospecimen_resource_to_mex_resource(  # noqa: PLR0913, PLR0917
     biospecimen_resources: list[BiospecimenResource],
     roland_resolved: ExtractedPerson,
@@ -91,16 +89,7 @@ def test_transform_biospecimen_resource_to_mex_resource(  # noqa: PLR0913, PLR09
     mocked_units_by_identifier_in_primary_source: dict[
         str, ExtractedOrganizationalUnit
     ],
-    monkeypatch: MonkeyPatch,
 ) -> None:
-    location_id_by_url = {
-        str(url): location.stableTargetId
-        for location in extracted_locations
-        for url in location.wikidataId
-    }
-    monkeypatch.setattr(
-        transform, "get_wikidata_location_id_by_qid_or_url", location_id_by_url.get
-    )
     resources = transform_biospecimen_resource_to_mex_resource(
         biospecimen_resources,
         extracted_organization_rki,

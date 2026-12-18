@@ -22,7 +22,7 @@ def test_extract_sql_table() -> None:
             field_description="some text field",
             field_name_short="str",
             field_name_long="string",
-            fvlist_name="STRING",
+            fvlist_name="KreisFV",
         ),
         KVISVariables(
             file_type="file with strings and bools",
@@ -30,7 +30,7 @@ def test_extract_sql_table() -> None:
             field_description="a boolean field for flagging",
             field_name_short="bool",
             field_name_long="boolean",
-            fvlist_name="BOOL",
+            fvlist_name="SexFV",
         ),
     ]
     assert result == expected

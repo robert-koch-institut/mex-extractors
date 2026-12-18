@@ -6,5 +6,5 @@ fields:
   - fieldInMEx: hadPrimarySource
     filterRules:
       - forValues:
-          - "relevant primary source"
+          - "blueant"
           - "mex-editor"
