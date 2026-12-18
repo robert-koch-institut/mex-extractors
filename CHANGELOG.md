@@ -11,6 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changes
 
+- confluence_vvt, igs and open_data look up LDAP persons and contact points through
+  the shared `mex.extractors.ldap.helpers` instead of using the LDAP connector, models
+  and transforms directly
+- BREAKING: the `mex.extractors.ldap.helpers` lookups raise when not exactly one
+  LDAP actor matches, pass `missing_ok=True` to get `None` instead; kvis and synopse
+  now abort when a contact or contributor configured in their mapping or settings is
+  missing in LDAP
+
 ### Deprecated
 
 ### Removed
@@ -61,6 +69,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `MEX_EXTRACTORS_DATENKOMPASS__SCHEDULE` and the datenkompass cron schedule,
   datenkompass is now triggered by the monitor sensor
+- remove the dead `sync-persons` entry point
 
 ## [2.1.0] - 2026-12-02
 

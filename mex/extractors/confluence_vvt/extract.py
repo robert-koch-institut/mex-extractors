@@ -1,12 +1,12 @@
+from collections import defaultdict
 from typing import TYPE_CHECKING
 from urllib.parse import urljoin
 
 from mex.common.exceptions import MExError
-from mex.common.ldap.connector import LDAPConnector
-from mex.common.ldap.models import LDAPPersonWithQuery
 from mex.common.ldap.transform import analyse_person_string
 from mex.common.logging import logger
 from mex.extractors.confluence_vvt.connector import ConfluenceVvtConnector
+from mex.extractors.ldap.helpers import get_ldap_merged_person_id_by_query
 from mex.extractors.logging import watch_progress
 from mex.extractors.settings import ExtractorsSettings
 
@@ -14,6 +14,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
 
     from mex.common.models import ActivityMapping
+    from mex.common.types import MergedPersonIdentifier
     from mex.extractors.confluence_vvt.models import ConfluenceVvtPage
 
 
@@ -75,34 +76,34 @@ def get_page_data_by_id(page_ids: Iterable[str]) -> list[ConfluenceVvtPage]:
     return pages
 
 
-def extract_confluence_vvt_authors(authors: Iterable[str]) -> list[LDAPPersonWithQuery]:
-    """Extract LDAP persons with their query string for confluence-vvt authors.
+def extract_confluence_vvt_merged_person_ids_by_query(
+    authors: Iterable[str],
+) -> dict[str, list[MergedPersonIdentifier]]:
+    """Look up confluence-vvt authors in LDAP and load them.
 
     Args:
-        authors: list of authors
+        authors: list of author strings
 
     Returns:
-        List of LDAP persons with query
+        Mapping from author string to the merged IDs of the matched persons,
+        defaulting to an empty list for unknown authors
     """
-    ldap = LDAPConnector.get()
-    seen = set()
-
-    ldap_persons: list[LDAPPersonWithQuery] = []
-    for author in authors:
-        if author in seen:
-            continue
+    merged_person_ids_by_query: dict[str, list[MergedPersonIdentifier]] = defaultdict(
+        list
+    )
+    for author in dict.fromkeys(authors):
         if "@" in author:
             continue
-        seen.add(author)
-        for name in analyse_person_string(author):
-            persons = ldap.get_persons(
-                surname=name.surname, given_name=name.given_name, limit=2
-            ).items
-            if len(persons) == 1 and persons[0].objectGUID:
-                ldap_persons.append(
-                    LDAPPersonWithQuery(person=persons[0], query=author)
+        merged_person_ids_by_query[author] = [
+            person_id
+            for name in analyse_person_string(author)
+            if (
+                person_id := get_ldap_merged_person_id_by_query(
+                    missing_ok=True, surname=name.surname, given_name=name.given_name
                 )
-    return ldap_persons
+            )
+        ]
+    return merged_person_ids_by_query
 
 
 def get_contact_from_page(

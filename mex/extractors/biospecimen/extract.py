@@ -36,7 +36,9 @@ def extract_biospecimen_contacts_by_email(
         biospecimen_resource, "extract_biospecimen_contacts_by_email"
     ):
         for kontakt in set(resource.kontakt):
-            if person_id := get_ldap_merged_person_id_by_query(mail=kontakt):
+            if person_id := get_ldap_merged_person_id_by_query(
+                missing_ok=True, mail=kontakt
+            ):
                 person_ids_by_query[kontakt] = person_id
 
     return person_ids_by_query
