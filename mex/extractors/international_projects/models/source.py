@@ -39,11 +39,19 @@ class InternationalProjectsSource(BaseRawData):
 
     def get_project_lead_rki_units(self) -> list[str]:
         """Return a list of project lead rki units."""
-        return re.split(",|/", self.project_lead_rki_unit)
+        return [unit.strip() for unit in re.split(",|/|\n", self.project_lead_rki_unit)]
+
+    def get_additional_rki_units(self) -> list[str]:
+        """Return a list of additional rki units."""
+        return [unit.strip() for unit in self.additional_rki_units.split(",")]
 
     def get_funding_sources(self) -> list[str]:
         """Return a list of project funding sources."""
-        return re.split(",|\n", self.funding_source)
+        return [
+            funding_source.strip()
+            for funding_source in self.funding_source.split("\n")
+            if funding_source.strip()
+        ]
 
     def get_partners(self) -> Sequence[str | None]:
         """Return partners from extractor."""
@@ -59,7 +67,7 @@ class InternationalProjectsSource(BaseRawData):
 
     def get_units(self) -> Sequence[str | None]:
         """Return units from extractor."""
-        return self.project_lead_rki_unit
+        return self.get_project_lead_rki_units()
 
     def get_identifier_in_primary_source(self) -> str | None:
         """Return identifier in primary source from extractor."""

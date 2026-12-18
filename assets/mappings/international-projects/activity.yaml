@@ -1,65 +1,207 @@
-# yaml-language-server: $schema=../../../../mex-assets/mappings/__schema__/ActivityMapping.json
-
 activityType:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: Funding type
+    locationInPrimarySource: sheet 'Projects'
     mappingRules:
       - forValues:
           - Third party funded
         setValues:
-          - https://mex.rki.de/item/activity-type-1 # Third party funded Project
+          - https://mex.rki.de/item/activity-type-6
       - forValues:
           - RKI funded
         setValues:
-          - https://mex.rki.de/item/activity-type-3 # Internal project/endeavor
-      - rule:
-          If the values in primary source do not match "Third party funded" or "RKI
+          - https://mex.rki.de/item/activity-type-3
+      - rule: If the values in primary source do not match "Third party funded" or "RKI
           funded", then match to the following default value in "setValues".
         setValues:
-          - https://mex.rki.de/item/activity-type-6 # Other
+          - https://mex.rki.de/item/activity-type-6
+alternativeTitle:
+  - fieldInPrimarySource: Project abbreviation
+    locationInPrimarySource: sheet 'Projects'
+    examplesInPrimarySource:
+      - LORem
+      - IpSum
+    mappingRules:
+      - rule: Extract original value.
 contact:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: Project lead (RKI unit)
+    locationInPrimarySource: sheet 'Projects'
+    examplesInPrimarySource:
+      - FGS9
+      - FGS9, FGS9
+      - FGS-FG
     mappingRules:
-      - rule:
+      - rule: Use ',' and '/' and \n (newline) as separator for multiple values. Match
+          value with organigram extractor.
       - forValues:
-          - FG99
+          - CHILD-UNIT
+        transformValues:
+          - C1
+        rule: Match value with identifier in transformValues with organizational-units.json
+end:
+  - fieldInPrimarySource: End date DD.MM.YYYY
+    locationInPrimarySource: sheet 'Projects'
+    examplesInPrimarySource:
+      - 01.01.2021
+    mappingRules:
+      - rule: Extract original value.
+externalAssociate:
+  - fieldInPrimarySource: Partner organizations (full name and acronym)
+    locationInPrimarySource: sheet 'Projects'
+    examplesInPrimarySource:
+      - Africa CDC
+      - Ministry of Health and Social Services
+      - Health Information and Research Directorate in the Namibian Ministry of Health
+        and Social Services, Windhoek, Namibia (HIRD)
+      - WHO Regional Office for Europe
+      - Ministry of Health (MoH), Institute de Santé Publique et Communautaire (INSPC),
+        Laboratoire d'Analyses Médicales Malagasy (LA2M)
+      - '28 research institutes: 1. University College Cork (CHDR), Cork, Ireland 2. Medical
+        University of Silesia in Katowice (SILVeR), Katowice, Poland 3. University College
+        Dublin (UCD-PH), Dublin, Ireland'
+    mappingRules:
+      - rule: Match values using wikidata extractor. If wikidata match fails (no match),
+          create new organization with value as officialName. Use /n (newline) as
+          separator for multiple values. Ignore prefix with pattern '\d.' for Wikidata
+          search string.
+funderOrCommissioner:
+  - fieldInPrimarySource: Funding source
+    locationInPrimarySource: sheet 'Projects'
+    examplesInPrimarySource:
+      - BMG
+      - Volkswagen
+      - Alberta Prion Research Institute, Alberta, Canada
+    mappingRules:
+      - rule: Match values using wikidata extractor. If wikidata match fails (no match),
+          create new organization with value as officialName. Use /n (newline) as
+          separator for multiple values. Apply rules defined in
+          __all__/activity_filter.yaml.
+fundingProgram:
+  - fieldInPrimarySource: Funding programme
+    locationInPrimarySource: sheet 'Projects'
+    examplesInPrimarySource:
+      - GHPP1
+      - GHPP1-CoronaGlobal
+      - Other
+      - None
+    mappingRules:
+      - rule: Extract original value.
 hadPrimarySource:
-  - mappingRules:
-      - rule:
+  - locationInPrimarySource: sheet 'Projects'
+    mappingRules:
+      - rule: Assign stableTargetId of primary source with identifier
+          'international-projects' in primary-sources.json.
 identifierInPrimarySource:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: RKI internal project number (e.g. 1368-2022)
+    locationInPrimarySource: sheet 'Projects'
+    examplesInPrimarySource:
+      - 1368-2022
+      - 1364-2087FGS9 \n 1364-2087FGS7
+      - 1368-1438TP06
     mappingRules:
-      - rule:
-  - fieldInPrimarySource:
+      - rule: Extract original value. Replace \n (newline) with '/'. Not all entries
+          have a value in this fieldInPrimarySource. Use value of fieldInPrimarySource
+          'Project Abbreviation' as described below.
+  - fieldInPrimarySource: Project Abbreviation
+    locationInPrimarySource: sheet 'Projects'
+    examplesInPrimarySource:
+      - ABCM
+      - ACGSL
+      - BoCO-19
     mappingRules:
-      - rule:
+      - rule: Use this field, if no value is applicable in the fieldInPrimarySource 'RKI
+          internal project number'. If an entry lacks values for both fields, do not
+          extract item.
+involvedPerson:
+  - fieldInPrimarySource: Project lead (person)
+    locationInPrimarySource: sheet 'Projects'
+    examplesInPrimarySource:
+      - Doe, Jane
+      - 'Doe, Joanne; coordination: Dont, John'
+      - El Dont, John Doe, Jane
+    mappingRules:
+      - rule: Match persons using ldap extractor. Use ';' and \n (newline) as separators
+          for multiple values.
+involvedUnit:
+  - fieldInPrimarySource: Additional RKI units involved
+    locationInPrimarySource: sheet 'Projects'
+    examplesInPrimarySource:
+      - FGS99
+      - FG99
+    mappingRules:
+      - rule: Use value to match with identifier in organizational-units.json. Use ','
+          as separator for multiple values.
 responsibleUnit:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: Project lead (RKI unit)
+    locationInPrimarySource: sheet 'Projects'
+    examplesInPrimarySource:
+      - FGS99
+      - FG99
     mappingRules:
-      - rule:
+      - rule: Match value with identifier in organizational-units.json. Use ',' and '/'
+          and \n (newline) as separator for multiple values.
       - forValues:
-          - FG99
-      - rule:
+          - CHILD-UNIT
+        transformValues:
+          - C1
+        rule: Match value with identifier in transformValues with organizational-units.json
+shortName:
+  - fieldInPrimarySource: Project Abbreviation
+    locationInPrimarySource: sheet 'Projects'
+    examplesInPrimarySource:
+      - SYSVAC
+      - TRICE
+      - WHO CC GOARN 1
+    mappingRules:
+      - rule: Extract original value.
+start:
+  - fieldInPrimarySource: Start date DD.MM.YYYY
+    locationInPrimarySource: sheet 'Projects'
+    examplesInPrimarySource:
+      - 31.12.2023
+    mappingRules:
+      - rule: Extract original value.
 theme:
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+  - fieldInPrimarySource: Activity [1|2 (optional)]
+    locationInPrimarySource: sheet 'Projects'
     mappingRules:
       - setValues:
-          - https://mex.rki.de/item/theme-37 # International Health Protection
+          - https://mex.rki.de/item/theme-1
       - forValues:
           - Infection prevention and control
         setValues:
-          - https://mex.rki.de/item/theme-11 # Infectious Diseases and Epidemiology
-  - fieldInPrimarySource:
-    locationInPrimarySource:
+          - https://mex.rki.de/item/theme-37
+      - rule: setValue without forValue should be set as default value for all entries.
+          The other rules specified in forValues should be added accordingly.
+  - fieldInPrimarySource: Topic [1|2 (optional)]
+    locationInPrimarySource: sheet 'Projects'
     mappingRules:
       - setValues:
-          - https://mex.rki.de/item/theme-37 # International Health Protection
+          - https://mex.rki.de/item/theme-25
+      - forValues:
+          - Infection prevention and control
+          - Surveillance (infectious diseases)
+        setValues:
+          - https://mex.rki.de/item/theme-20
       - forValues:
           - Non-communicable diseases
         setValues:
-          - https://mex.rki.de/item/theme-36 # Non-Communicable Diseases and Health Surveillance
+          - https://mex.rki.de/item/theme-37
+      - rule: setValue without forValue should be set as default value for all entries.
+          The other rules specified in forValues should be added accordingly.
 title:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: Full project name (as in application or officially amended
+      later)
+    locationInPrimarySource: sheet 'Projects'
     mappingRules:
-      - rule:
+      - rule: Extract original value. Assign 'en' as default for language property of
+          the text object.
+website:
+  - fieldInPrimarySource: Homepage
+    locationInPrimarySource: sheet 'Projects'
+    examplesInPrimarySource:
+      - https://ghpp.de/en/projects/example/
+      - None
+    mappingRules:
+      - rule: Extract original value for url property of the link object. Skip
+          extraction of the field, if original value does not match URL pattern, e.g.
+          "None".

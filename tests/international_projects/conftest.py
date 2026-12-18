@@ -14,5 +14,5 @@ def international_projects_mapping_activity(
     settings: ExtractorsSettings,
 ) -> ActivityMapping:
     return ActivityMapping.model_validate(
-        load_yaml(f"{settings.international_projects.mapping_path}/activity_mock.yaml")
+        load_yaml(f"{settings.international_projects.mapping_path}/activity.yaml")
     )
