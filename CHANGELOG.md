@@ -9,6 +9,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+### Changes
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+- datenkompass: replace placeholder `relevant primary source` in the filter mappings
+  with `blueant` (activities), `grippeweb` (resources) and `endnote`
+  (bibliographic resources)
+- datenkompass: raise a descriptive `MExError` naming the primary source instead of
+  an `IndexError` when a filtered primary source cannot be found
+
+### Security
+
+## [2.2.1] - 2026-12-17
+
+### Fixed
+
+- revert premature upgrade to postgres 19 back to 16
+
+## [2.2.0] - 2026-12-17
+
+### Added
+
 - integration tests for the locations extractor against the mex-testing wikidata mocks
 
 ### Changes
