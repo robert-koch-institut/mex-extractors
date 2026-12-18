@@ -60,9 +60,9 @@ externalAssociate:
         Dublin (UCD-PH), Dublin, Ireland'
     mappingRules:
       - rule: Match values using wikidata extractor. If wikidata match fails (no match),
-          create new organization with value as officialName. Use ',' and /n (newline)
-          as separators for multiple values. Ignore prefix with pattern '\d.' for
-          Wikidata search string.
+          create new organization with value as officialName. Use /n (newline) as
+          separator for multiple values. Ignore prefix with pattern '\d.' for Wikidata
+          search string.
 funderOrCommissioner:
   - fieldInPrimarySource: Funding source
     locationInPrimarySource: sheet 'Projects'

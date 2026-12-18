@@ -242,6 +242,6 @@ def get_clean_organizations_names(organizations_str: str) -> list[str]:
     )
     organizations = [
         re.sub(r"^\d+\.", "", organization).strip()
-        for organization in re.split(",|\n", organizations_str)
+        for organization in re.split("\n", organizations_str)
     ]
     return [organization for organization in organizations if organization]
