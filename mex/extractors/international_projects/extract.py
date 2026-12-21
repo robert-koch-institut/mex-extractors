@@ -151,6 +151,7 @@ def extract_international_projects_project_leaders(
                 for analysed_name in analyse_person_string(name)
                 if (
                     person_id := get_ldap_merged_person_id_by_query(
+                        missing_ok=True,
                         surname=analysed_name.surname,
                         given_name=analysed_name.given_name,
                     )

@@ -2,7 +2,6 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from mex.common.ldap.models import LDAPPerson, LDAPPersonWithQuery
 from mex.common.models import (
     AccessPlatformMapping,
     ExtractedAccessPlatform,
@@ -127,11 +126,3 @@ def extracted_access_platform(
     return transform_seq_repo_access_platform_to_extracted_access_platform(
         seq_repo_access_platform_mapping,
     )
-
-
-@pytest.fixture
-def seq_repo_ldap_persons_with_query(
-    ldap_roland_resolved: LDAPPerson,
-) -> list[LDAPPersonWithQuery]:
-    """Extract source project coordinators."""
-    return [LDAPPersonWithQuery(person=ldap_roland_resolved, query="ResolvedR")]

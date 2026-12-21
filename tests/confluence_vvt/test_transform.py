@@ -3,11 +3,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from mex.common.ldap.extract import get_merged_ids_by_query_string
 from mex.common.types import TextLanguage
 from mex.extractors.confluence_vvt.connector import ConfluenceVvtConnector
 from mex.extractors.confluence_vvt.extract import (
-    extract_confluence_vvt_authors,
+    extract_confluence_vvt_merged_person_ids_by_query,
     fetch_all_vvt_pages_ids,
     get_all_persons_from_all_pages,
     get_contact_from_page,
@@ -18,29 +17,38 @@ from mex.extractors.confluence_vvt.transform import (
     transform_confluence_vvt_activities_to_extracted_activities,
     transform_confluence_vvt_page_to_extracted_activity,
 )
-from mex.extractors.primary_source.helpers import (
-    get_extracted_primary_source_id_by_name,
-)
 from mex.extractors.settings import ExtractorsSettings
 
 if TYPE_CHECKING:
-    from mex.common.models import ActivityMapping
+    from mex.common.models import (
+        ActivityMapping,
+        ExtractedOrganizationalUnit,
+        ExtractedPerson,
+    )
+    from mex.common.types import MergedPrimarySourceIdentifier
 
 TEST_DATA_DIR = Path(__file__).parent / "test_data"
 
 
 @pytest.mark.integration
-@pytest.mark.usefixtures("mocked_wikidata")
+@pytest.mark.usefixtures("use_backend_identity_provider", "mocked_wikidata")
 def test_transform_confluence_vvt_page_to_extracted_activity(
     confluence_vvt_activity_mapping: ActivityMapping,
+    extracted_primary_source_ids: dict[str, MergedPrimarySourceIdentifier],
+    mocked_units_by_identifier_in_primary_source: dict[
+        str, ExtractedOrganizationalUnit
+    ],
+    roland_resolved: ExtractedPerson,
+    juturna_felicitas: ExtractedPerson,
 ) -> None:
+    units = mocked_units_by_identifier_in_primary_source
     settings = ExtractorsSettings.get()
     confluence_vvt_url = settings.confluence_vvt.url.rstrip("/")
     expected = {
-        "hadPrimarySource": "dhVuI8dsGq7mwtc1xzj3be",
+        "hadPrimarySource": extracted_primary_source_ids["confluence-vvt"],
         "identifierInPrimarySource": "2024-002",
-        "contact": ["6rqNvZSApUHlz8GkkVP48"],
-        "responsibleUnit": ["6rqNvZSApUHlz8GkkVP48"],
+        "contact": [roland_resolved.stableTargetId],
+        "responsibleUnit": [units["child-unit"].stableTargetId],
         "title": [{"value": "Test Title"}],
         "abstract": [
             {"value": "test description, test test test", "language": TextLanguage.DE}
@@ -52,9 +60,14 @@ def test_transform_confluence_vvt_page_to_extracted_activity(
                 "url": f"{confluence_vvt_url}/pages/viewpage.action?pageId=123457",
             }
         ],
-        "involvedUnit": ["6rqNvZSApUHlz8GkkVP48", "cjna2jitPngp6yIV63cdi9"],
-        "identifier": "kHcfyrJH1yCdwNJmtgm40",
-        "stableTargetId": "e3z2u6QyEdSuGra5MhCTzM",
+        "involvedPerson": [
+            roland_resolved.stableTargetId,
+            juturna_felicitas.stableTargetId,
+        ],
+        "involvedUnit": [
+            units["child-unit"].stableTargetId,
+            units["fg99"].stableTargetId,
+        ],
     }
     connector = ConfluenceVvtConnector.get()
     page_data = connector.get_page_by_id("123457")
@@ -65,9 +78,8 @@ def test_transform_confluence_vvt_page_to_extracted_activity(
         page_data, confluence_vvt_activity_mapping
     )
 
-    ldap_authors = extract_confluence_vvt_authors(contacts + involved_persons)
-    merged_ids_by_query_string = get_merged_ids_by_query_string(
-        ldap_authors, get_extracted_primary_source_id_by_name("ldap")
+    merged_ids_by_query_string = extract_confluence_vvt_merged_person_ids_by_query(
+        contacts + involved_persons
     )
 
     extracted_activity = transform_confluence_vvt_page_to_extracted_activity(
@@ -76,14 +88,19 @@ def test_transform_confluence_vvt_page_to_extracted_activity(
         merged_ids_by_query_string,
     )
     assert extracted_activity
+    # the backend hands out new random ids for the activity itself
     assert (
-        extracted_activity.model_dump(exclude_none=True, exclude_defaults=True)
+        extracted_activity.model_dump(
+            exclude={"identifier", "stableTargetId"},
+            exclude_none=True,
+            exclude_defaults=True,
+        )
         == expected
     )
 
 
 @pytest.mark.integration
-@pytest.mark.usefixtures("mocked_wikidata")
+@pytest.mark.usefixtures("use_backend_identity_provider", "mocked_wikidata")
 def test_transform_confluence_vvt_page_to_extracted_activities(
     confluence_vvt_activity_mapping: ActivityMapping,
 ) -> None:
@@ -93,9 +110,8 @@ def test_transform_confluence_vvt_page_to_extracted_activities(
         all_pages, confluence_vvt_activity_mapping
     )
 
-    ldap_authors = extract_confluence_vvt_authors(all_persons)
-    merged_ids_by_query_string = get_merged_ids_by_query_string(
-        ldap_authors, get_extracted_primary_source_id_by_name("ldap")
+    merged_ids_by_query_string = extract_confluence_vvt_merged_person_ids_by_query(
+        all_persons
     )
     extracted_activities = transform_confluence_vvt_activities_to_extracted_activities(
         all_pages,

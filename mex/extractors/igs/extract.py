@@ -1,7 +1,6 @@
 from collections import defaultdict
 from typing import TYPE_CHECKING, cast
 
-from mex.common.ldap.connector import LDAPConnector
 from mex.extractors.igs.connector import IGSConnector
 from mex.extractors.igs.model import (
     IGSEnumSchema,
@@ -9,11 +8,12 @@ from mex.extractors.igs.model import (
     IGSPropertiesSchema,
     IGSSchema,
 )
+from mex.extractors.ldap.helpers import get_ldap_extracted_contact_point_by_mail
 
 if TYPE_CHECKING:
-    from mex.common.ldap.models import LDAPFunctionalAccount
     from mex.common.models import (
         AccessPlatformMapping,
+        ExtractedContactPoint,
         ExtractedResource,
         ResourceMapping,
     )
@@ -116,22 +116,27 @@ def extract_seq_repo_resource_ids_by_pathogen(
     return resource_ids_by_pathogen
 
 
-def extract_ldap_actors_by_mail(
+def extract_igs_contact_points_by_mail(
     igs_resource_mapping: ResourceMapping,
     igs_access_platform_mapping: AccessPlatformMapping,
-) -> dict[str, LDAPFunctionalAccount]:
-    """Extract ldap actors from default values by mail.
+) -> dict[str, ExtractedContactPoint]:
+    """Look up and load the contact points from the mapping default values by mail.
 
     Args:
         igs_resource_mapping: resources default value mapping model
         igs_access_platform_mapping: access platform default value mapping model
 
+    Raises:
+        EmptySearchResultError: If a mailbox is not found in LDAP
+        FoundMoreThanOneError: If a mailbox is ambiguous in LDAP
+
     Returns:
-        LDAP actors by mail
+        Extracted contact points by mail
     """
-    connector = LDAPConnector.get()
     mail_list = igs_resource_mapping.contact.get_mappable_values()
     if ac_contact := igs_access_platform_mapping.contact.get_mappable_values():
         mail_list.extend(ac_contact)
 
-    return {mail: connector.get_functional_account(mail=mail) for mail in mail_list}
+    return {
+        mail: get_ldap_extracted_contact_point_by_mail(mail=mail) for mail in mail_list
+    }

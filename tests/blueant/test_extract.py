@@ -10,6 +10,7 @@ from mex.extractors.blueant.extract import (
 from mex.extractors.blueant.models.source import BlueAntSource
 from mex.extractors.utils import model_copy_validated
 from tests.blueant.mocked_blueant import MOCKED_API_SOURCE, MOCKED_RESOLVED_ATTRIBUTES
+from tests.ldap.mocked_ldap import ROLAND_RESOLVED_EMPLOYEE_ID
 
 if TYPE_CHECKING:
     from mex.common.models import ExtractedPerson
@@ -42,7 +43,7 @@ def test_extract_blueant_project_leaders(
     blueant_sources = [blueant_source, blueant_source, blueant_source]
     persons = extract_blueant_project_leaders(blueant_sources)
 
-    assert persons == {"42": roland_resolved.stableTargetId}
+    assert persons == {ROLAND_RESOLVED_EMPLOYEE_ID: roland_resolved.stableTargetId}
 
 
 @pytest.mark.usefixtures("mocked_ldap")

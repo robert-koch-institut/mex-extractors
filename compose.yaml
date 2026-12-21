@@ -122,9 +122,12 @@ services:
       start_period: 30s
   mex-backend:
     image: ghcr.io/robert-koch-institut/mex-backend:4.13.1@sha256:86c194d3e5befa10335cee1ffca28e3b2867c3cb37535381a1d2061bebc1a872
-    entrypoint: testing-backend
     depends_on:
       neo4j:
+        condition: service_healthy
+      slapd:
+        condition: service_healthy
+      http-test-server:  # serves wikidata mock data
         condition: service_healthy
     ports:
       - 8080:8080
@@ -132,8 +135,18 @@ services:
       - MEX_BACKEND_HOST=0.0.0.0
       - MEX_GRAPH_URL=neo4j://neo4j:7687
       - MEX_IDENTITY_PROVIDER=graph
-      - MEX_BACKEND_API_KEY_DATABASE={"write":["write_key"]}
-      - MEX_DEBUG=true
+      # integration tests use `admin_key`, which may also flush the graph between tests
+      - MEX_BACKEND_API_KEY_DATABASE={"admin":["admin_key"]}
+      - MEX_BACKEND_ENABLE_GRAPH_FLUSH=true
+      # LDAP lookups (`POST /ldap/_search`) resolve against slapd; memberOf/affiliation
+      # need the organigram units, primary sources and the RKI wikidata organization
+      - MEX_LDAP_URL=ldap://cn=admin,dc=ldapmock,dc=local:adminpass@ldapmock.local:636
+      - MEX_VERIFY_SESSION=/app/slapd-ssl/ldap.crt
+      - MEX_ASSETS_DIR=/app/assets
+      - MEX_WIKI_API_URL=http://http-test-server:8050/v0/wikidata/w/api.php
+    volumes:
+      - ./assets/raw-data:/app/assets/raw-data:ro
+      - slapd-ssl:/app/slapd-ssl:ro
     healthcheck:
       test: [ "CMD", "python", "-c", "import requests; requests.get('http://localhost:8080/v0/_system/check', timeout=3).raise_for_status()" ]
       interval: 5s

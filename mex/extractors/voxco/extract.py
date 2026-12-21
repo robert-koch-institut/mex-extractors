@@ -73,5 +73,9 @@ def extract_ldap_persons_voxco(
         contact[1]: person_id
         for mapping in voxco_resource_mappings
         if (contact := mapping.contact.get_mappable_values())
-        and (person_id := get_ldap_merged_person_id_by_query(mail=contact[1]))
+        and (
+            person_id := get_ldap_merged_person_id_by_query(
+                missing_ok=True, mail=contact[1]
+            )
+        )
     }

@@ -1,10 +1,6 @@
 from dagster import AssetExecutionContext, asset
 
 from mex.common.cli import entrypoint
-from mex.common.ldap.connector import LDAPConnector
-from mex.common.ldap.transform import (
-    transform_ldap_functional_account_to_extracted_contact_point,
-)
 from mex.common.models import (
     DistributionMapping,
     ExtractedContactPoint,
@@ -22,6 +18,7 @@ from mex.common.types import (
     MergedResourceIdentifier,
 )
 from mex.extractors.assets import load_yaml
+from mex.extractors.ldap.helpers import get_ldap_extracted_contact_point_by_mail
 from mex.extractors.open_data.extract import (
     extract_open_data_persons_from_open_data_parent_resources,
     extract_parent_resources,
@@ -41,9 +38,6 @@ from mex.extractors.open_data.transform import (
     transform_open_data_variables,
 )
 from mex.extractors.pipeline import run_job_in_process
-from mex.extractors.primary_source.helpers import (
-    get_extracted_primary_source_id_by_name,
-)
 from mex.extractors.settings import ExtractorsSettings
 from mex.extractors.sinks import load
 from mex.extractors.utils import collect_related_identifier_counts
@@ -93,17 +87,8 @@ def open_data_extracted_persons(
 
 @asset(group_name="open_data")
 def open_data_extracted_contact_points() -> list[ExtractedContactPoint]:
-    """Convert open data email address to contact point and load to sink."""
-    ldap = LDAPConnector.get()
-    contact_point = [
-        transform_ldap_functional_account_to_extracted_contact_point(
-            ldap.get_functional_account(mail=OPEN_DATA_EMAIL),
-            get_extracted_primary_source_id_by_name("ldap"),
-        )
-    ]
-
-    load(contact_point)
-    return contact_point
+    """Look up and load the open data mailbox, abort if it is missing or ambiguous."""
+    return [get_ldap_extracted_contact_point_by_mail(mail=OPEN_DATA_EMAIL)]
 
 
 @asset(group_name="open_data", metadata={"entity_type": "distribution"})
