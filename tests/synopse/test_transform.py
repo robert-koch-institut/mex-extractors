@@ -7,7 +7,6 @@ from mex.common.types import (
     LinkLanguage,
     MergedAccessPlatformIdentifier,
     MergedContactPointIdentifier,
-    MergedOrganizationIdentifier,
     MergedPersonIdentifier,
     TemporalEntity,
     TextLanguage,
@@ -30,6 +29,7 @@ if TYPE_CHECKING:
         AccessPlatformMapping,
         ActivityMapping,
         ExtractedActivity,
+        ExtractedLocation,
         ExtractedOrganizationalUnit,
         ExtractedPerson,
         ExtractedResource,
@@ -45,36 +45,42 @@ if TYPE_CHECKING:
 @pytest.mark.usefixtures("mocked_wikidata")
 def test_transform_synopse_studies_into_access_platforms(
     synopse_access_platform: AccessPlatformMapping,
-    mocked_units_by_identifier_in_primary_source: dict[
-        str, ExtractedOrganizationalUnit
-    ],
 ) -> None:
+    description = synopse_access_platform.description.get_static_values()
+    assert description
     expected_access_platform = {
         "hadPrimarySource": get_extracted_primary_source_id_by_name("report-server"),
-        "identifierInPrimarySource": "test id",
+        "identifierInPrimarySource": "D4/x1/zz.final2",
         "technicalAccessibility": "https://mex.rki.de/item/technical-accessibility-2",
         "alternativeTitle": [
-            {"value": "alternative test title", "language": TextLanguage.DE}
+            {"value": "nach", "language": TextLanguage.DE},
+            {"value": "neben sich draußen später Uhr", "language": TextLanguage.DE},
+            {"value": "go identify prove strategy", "language": TextLanguage.EN},
+            {"value": "here will foot include same", "language": TextLanguage.EN},
         ],
         "contact": ["bFQoRhcVH5DHYc"],
-        "description": [{"value": "test description", "language": TextLanguage.DE}],
+        "description": [text.model_dump() for text in description],
         "landingPage": [
             {
                 "language": LinkLanguage.DE,
-                "title": "test landing page",
-                "url": "https://www.rki.de/test_landing_page",
+                "title": "Haare nun sehen warum wenig",
+                "url": "https://rohrdanz.biz/",
             }
         ],
-        "title": [{"value": "test title", "language": TextLanguage.DE}],
-        "unitInCharge": [
-            mocked_units_by_identifier_in_primary_source["child-unit"].stableTargetId
+        "title": [
+            {"value": "sind Zug Ding bauen Papa krank", "language": TextLanguage.DE},
+            {
+                "value": "hand husband authority detail he realize research quickly "
+                "plant everyone series",
+                "language": TextLanguage.EN,
+            },
         ],
-        "identifier": "cqjxQBaoPYqS99H56SIUx7",
-        "stableTargetId": "f5u4Nd7E3nof9R64U9WJQB",
+        "identifier": "byiJys07W96ZssURnKoWem",
+        "stableTargetId": "hcNXO8U6loFSqzuXGTVFug",
     }
 
     access_platforms = transform_synopse_studies_into_access_platforms(
-        {"contactc@rki.de": MergedContactPointIdentifier.generate(seed=234)},
+        {"pu@example.com": MergedContactPointIdentifier.generate(seed=234)},
         synopse_access_platform,
     )
     assert (
@@ -211,7 +217,7 @@ def test_transform_synopse_variables_to_mex_variables(
     }
 
 
-@pytest.mark.usefixtures("mocked_wikidata", "mocked_ldap")
+@pytest.mark.usefixtures("mocked_wikidata_location", "mocked_ldap")
 def test_transform_synopse_data_to_mex_resources(  # noqa: PLR0913, PLR0917
     synopse_project: ProjektUndStudienverwaltung,
     synopse_studies: list[MetadatenZuDatensaetzen],
@@ -221,23 +227,23 @@ def test_transform_synopse_data_to_mex_resources(  # noqa: PLR0913, PLR0917
     mocked_units_by_identifier_in_primary_source: dict[
         str, ExtractedOrganizationalUnit
     ],
+    wikidata_extracted_location: ExtractedLocation,
 ) -> None:
-
+    rights = synopse_resource.rights.get_mapped_values("17")
     expected_resource = {
         "hadPrimarySource": get_extracted_primary_source_id_by_name("report-server"),
         "identifierInPrimarySource": "12345-Titel-17",
-        "accessRestriction": "https://mex.rki.de/item/access-restriction-2",
+        "accessRestriction": "https://mex.rki.de/item/access-restriction-1",
         "modified": "2022",
-        "wasGeneratedBy": extracted_activity.stableTargetId,
+        "relatedActivity": [extracted_activity.stableTargetId],
         "contact": [
             mocked_units_by_identifier_in_primary_source["child-unit"].stableTargetId
         ],
-        "theme": ["https://mex.rki.de/item/theme-11"],
+        "theme": ["https://mex.rki.de/item/theme-36"],
         "title": [{"value": "Titel", "language": TextLanguage.DE}],
         "unitInCharge": [
             mocked_units_by_identifier_in_primary_source["child-unit"].stableTargetId
         ],
-        "accessPlatform": ["bFQoRhcVH5DHYe"],
         "contributingUnit": [
             mocked_units_by_identifier_in_primary_source["fg99"].stableTargetId,
             mocked_units_by_identifier_in_primary_source["child-unit"].stableTargetId,
@@ -248,28 +254,39 @@ def test_transform_synopse_data_to_mex_resources(  # noqa: PLR0913, PLR0917
         "hasLegalBasis": [
             {"value": "Niemand darf irgendwas.", "language": TextLanguage.DE}
         ],
-        "healthCategory": ["https://mex.rki.de/item/health-category-1"],
+        "hasPurpose": [
+            "https://mex.rki.de/item/purpose-4",
+            "https://mex.rki.de/item/purpose-32",
+        ],
+        "healthCategory": ["https://mex.rki.de/item/health-category-4"],
         "keyword": [
             {"value": "Alkohol", "language": TextLanguage.DE},
             {"value": "Alter und Geschlecht", "language": TextLanguage.DE},
             {"value": "Drogen", "language": TextLanguage.DE},
         ],
-        "language": ["https://mex.rki.de/item/language-1"],
+        "language": ["https://mex.rki.de/item/language-27"],
         "publisher": [extracted_organization_rki.stableTargetId],
         "resourceCreationMethod": [
-            "https://mex.rki.de/item/resource-creation-method-2"
+            "https://mex.rki.de/item/resource-creation-method-1"
         ],
         "resourceTypeGeneral": ["https://mex.rki.de/item/resource-type-general-13"],
         "resourceTypeSpecific": [
-            {"value": "Monitoring-studie", "language": TextLanguage.DE}
+            {"value": "Monitoring-Studie", "language": TextLanguage.DE}
         ],
-        "rights": [{"value": "Lorem", "language": TextLanguage.DE}],
+        "rights": [text.model_dump() for text in rights],
+        "spatial": [wikidata_extracted_location.stableTargetId],
         "identifier": "c8uxmFTO2QmNb7xmfUReke",
         "stableTargetId": "ecfQkgjG0kk6bqlO0pdCbx",
     }
 
     resources = transform_synopse_data_to_mex_resources(
-        [synopse_studies[0]],
+        [
+            synopse_studies[0].model_copy(
+                update={
+                    "raeumlicher_bezug": "http://www.wikidata.org/entity/Q183, irgendwo"
+                }
+            )
+        ],
         [synopse_project],
         [extracted_activity],
         extracted_organization_rki,
@@ -285,9 +302,6 @@ def test_transform_synopse_data_to_mex_resources(  # noqa: PLR0913, PLR0917
 def test_transform_synopse_projects_to_mex_activities(
     synopse_projects: list[ProjektUndStudienverwaltung],
     synopse_activity: ActivityMapping,
-    synopse_merged_organization_ids_by_query_string: dict[
-        str, MergedOrganizationIdentifier
-    ],
     roland_resolved: ExtractedPerson,
     mocked_units_by_identifier_in_primary_source: dict[
         str, ExtractedOrganizationalUnit
@@ -307,7 +321,9 @@ def test_transform_synopse_projects_to_mex_activities(
     assert synopse_project.projektbeginn
 
     expected_activity = {
-        "abstract": [{"value": synopse_project.beschreibung_studie}],
+        "abstract": [
+            {"value": synopse_project.beschreibung_studie, "language": TextLanguage.DE}
+        ],
         "activityType": ["https://mex.rki.de/item/activity-type-6"],
         "contact": [
             mocked_units_by_identifier_in_primary_source["child-unit"].stableTargetId
@@ -338,7 +354,7 @@ def test_transform_synopse_projects_to_mex_activities(
         "shortName": [{"value": "BBCCDD_00", "language": TextLanguage.DE}],
         "stableTargetId": "fIwPZ5WUfvpP3V2xdFFnTr",
         "start": [str(TemporalEntity(synopse_project.projektbeginn))],
-        "theme": ["https://mex.rki.de/item/theme-36"],
+        "theme": ["https://mex.rki.de/item/theme-24"],
         "title": [{"language": TextLanguage.DE, "value": "studie zu Lorem und Ipsum"}],
     }
 
@@ -346,9 +362,7 @@ def test_transform_synopse_projects_to_mex_activities(
         synopse_projects,
         contributor_merged_ids_by_name,
         synopse_activity,
-        synopse_merged_organization_ids_by_query_string,
     )
 
     assert len(activities) == 2
-    expected_activity["succeeds"] = [activities[0][0].stableTargetId]
-    assert activities[1][0].model_dump(exclude_defaults=True) == expected_activity
+    assert activities[0].model_dump(exclude_defaults=True) == expected_activity

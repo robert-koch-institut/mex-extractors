@@ -1,0 +1,34 @@
+containedBy:
+  - fieldInPrimarySource: StudienID + Titel_Datenset + DStypID
+    locationInPrimarySource: variablenuebersicht.csv + datensatzuebersicht.csv
+    mappingRules:
+      - rule: To find the corresponding resource, use 'StudieID' in
+          variablenuebersicht.csv and match it with rows in datensatzuebersicht.csv. Use
+          identifierInPrimarySource of the variable group to identify the related
+          resource. Assign stableTargetId of resource.
+hadPrimarySource:
+  - mappingRules:
+      - rule: Assign stableTargetId of primary source with identifier 'report-server' in
+          /raw-data/primary-sources/primary-sources.json.
+identifierInPrimarySource:
+  - fieldInPrimarySource: textbox5 + StudienID + Titel_Datenset + DStypID
+    locationInPrimarySource: variablenuebersicht.csv + datensatzuebersicht.csv
+    examplesInPrimarySource:
+      - Krankheiten (1100)
+      - Operationen (1110)
+      - Untersuchungsteil (1200)
+    mappingRules:
+      - rule: Extract original value of fieldInPrimarySource 'textbox5' and combine it
+          with the identifierInPrimarySource of the resource. To find the corresponding
+          resource, use 'StudieID' in variablenuebersicht.csv and match it with rows in
+          datensatzuebersicht.csv.
+label:
+  - fieldInPrimarySource: textbox5
+    locationInPrimarySource: MEx_Variablenuebersicht
+    examplesInPrimarySource:
+      - Krankheiten (1100)
+      - Operationen (1110)
+      - Untersuchungsteil (1200)
+    mappingRules:
+      - rule: Only use the text and delete the number, e.g. Krankheiten, Operationen,
+          Untersuchungsteil.

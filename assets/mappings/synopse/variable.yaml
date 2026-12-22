@@ -1,0 +1,76 @@
+belongsTo:
+  - fieldInPrimarySource: textbox5 + StudienID + Titel_Datenset + DStypID
+    locationInPrimarySource: variablenuebersicht.csv + datensatzuebersicht.csv
+    examplesInPrimarySource:
+      - Krankheiten (1100)
+      - Operationen (1110)
+      - Untersuchungsteil (1200)
+    mappingRules:
+      - rule: Match with the identifierInPrimarySource of the respective variable group.
+codingSystem:
+  - fieldInPrimarySource: valInstrument
+    locationInPrimarySource: variablenuebersicht.csv
+    examplesInPrimarySource:
+      - Patient Health Questionnaire (PHQ-9), Frage 1-8
+    mappingRules:
+      - rule: Extract original value.
+dataType:
+  - fieldInPrimarySource: textbox11
+    locationInPrimarySource: variablenuebersicht.csv
+    mappingRules:
+      - rule: Extract original value.
+description:
+  - fieldInPrimarySource: Originalfrage
+    locationInPrimarySource: variablenuebersicht.csv
+    examplesInPrimarySource:
+      - Hatte das Kind jemals weitere Krankheiten, die bisher nicht genannt wurden?
+    mappingRules:
+      - rule: Assign 'de' as default for language property of text object.
+hadPrimarySource:
+  - mappingRules:
+      - rule: Assign stableTargetId of primary source with identifier 'report-server' in
+          /raw-data/primary-sources/primary-sources.json.
+identifierInPrimarySource:
+  - fieldInPrimarySource: SymopseID
+    locationInPrimarySource: variablenuebersicht.csv
+    examplesInPrimarySource:
+      - '47094'
+      - '47177'
+    mappingRules:
+      - rule: Filter out variables whose SymopseID is missing from
+          datensatzuebersicht.csv.
+label:
+  - fieldInPrimarySource: textbox21
+    locationInPrimarySource: variablenuebersicht.csv
+    examplesInPrimarySource:
+      - Angeborene Fehlbildung
+      - Fieberkrämpfe
+    mappingRules:
+      - rule: Assign 'de' as default for language property of text object.
+  - fieldInPrimarySource: textbox24
+    locationInPrimarySource: variablenuebersicht.csv
+    mappingRules:
+      - rule: Use only, if `textbox21`is empty. Assign 'de' as default for language
+          property of text object.
+usedIn:
+  - fieldInPrimarySource: StudienID + Titel_Datenset + DStypID
+    locationInPrimarySource: datensatzuebersicht.csv
+    examplesInPrimarySource:
+      - LiPPS_QS
+    mappingRules:
+      - rule: Match with identifierInPrimarySource of resource. Use SymopseID to look
+          for a matching row in datensatzuebersicht.csv within the column SynopseID.
+          From the found row, use StudienID + Titel_Datenset + DStypID to get the
+          matching resource based on identifierInPrimarySource of teh resource. Assign
+          stableTargetId of resource item as value.
+valueSet:
+  - fieldInPrimarySource: textbox51
+    locationInPrimarySource: variablenuebersicht.csv
+    examplesInPrimarySource:
+      - Nicht erhoben
+      - Weiß nicht
+      - Ja
+      - Nein
+    mappingRules:
+      - rule: Group multiple CSV-lines to collect multiple values for the same variable.
+          Assign 'de' aus default for language property of the text object.

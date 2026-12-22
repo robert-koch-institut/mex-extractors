@@ -1,0 +1,10 @@
+fields:
+  - fieldInPrimarySource: IntVar
+    locationInPrimarySource: variablenuebersicht.csv
+    examplesInPrimarySource:
+      - 'True'
+      - 'False'
+    filterRules:
+      - forValues:
+          - 'True'
+        rule: Exclude variable from extraction.
