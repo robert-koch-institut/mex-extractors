@@ -68,7 +68,7 @@ class ExtractorsSettings(BaseSettings):
         ),
     )
     all_checks_path: str = Field(
-        "checks/__final__",
+        "checks",
         description="Path to the directory with checks config for each extractor.",
     )
     skip_extractors: list[str] = Field(

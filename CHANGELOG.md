@@ -14,10 +14,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - new template https://github.com/robert-koch-institut/mex-template/releases/tag/2.5.0
 - new template https://github.com/robert-koch-institut/mex-template/releases/tag/2.4.0
 - new template https://github.com/robert-koch-institut/mex-template/releases/tag/2.3.1
+- BREAKING: move asset checks from `checks/__final__` to `checks`
+- BREAKING: raise an error instead of silently skipping asset checks, when the check
+  file for an asset with an `entity_type` cannot be loaded
 
 ### Deprecated
 
 ### Removed
+
+- remove left-over asset checks for datscha-web
 
 ### Fixed
 

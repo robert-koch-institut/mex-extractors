@@ -187,13 +187,7 @@ def load_job_definitions() -> Definitions:
             entity_name = asset_metadata_dict[asset_key]["entity_type"].replace(
                 "_", "-"
             )
-            try:
-                rules_for_asset = load_asset_check_from_settings(
-                    group_name, entity_name
-                )
-            except PermissionError:
-                continue
-
+            rules_for_asset = load_asset_check_from_settings(group_name, entity_name)
             for rule in rules_for_asset.rules:
                 created_check = create_asset_check(
                     asset_key,
