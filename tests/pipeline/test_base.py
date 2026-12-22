@@ -1,3 +1,4 @@
+from typing import TYPE_CHECKING
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -17,12 +18,23 @@ from pytest import MonkeyPatch
 from mex.extractors.pipeline.base import load_job_definitions
 from mex.extractors.pipeline.checks.models.check import AssetCheck, AssetCheckRule
 
+if TYPE_CHECKING:
+    from mex.extractors.settings import ExtractorsSettings
+
 
 def test_publishing_jobs_are_registered_via_sensor() -> None:
     defs = load_job_definitions()
     for job_name in ["invenio", "downloadable_files", "datenkompass"]:
         job = defs.resolve_job_def(job_name)
         assert job.tags["job_category"] == "publisher"
+
+
+def test_load_job_definitions_raises_on_missing_asset_checks(
+    monkeypatch: MonkeyPatch, settings: ExtractorsSettings
+) -> None:
+    monkeypatch.setattr(settings, "all_checks_path", "checks/does-not-exist")
+    with pytest.raises(PermissionError):
+        load_job_definitions()
 
 
 def make_get_run_records(
