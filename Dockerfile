@@ -2,17 +2,24 @@
 
 FROM python:3.14-trixie@sha256:40c1ebb9cd00eeb3d5d741f460f7dadeda104d878ea6ee80d3168273e37096f5 AS builder
 
+COPY --from=ghcr.io/astral-sh/uv:0.13.12 /uv /uvx /bin/
+
 WORKDIR /build
 
-ENV PIP_DISABLE_PIP_VERSION_CHECK=on
-ENV PIP_NO_INPUT=on
-ENV PIP_PREFER_BINARY=on
-ENV PIP_PROGRESS_BAR=off
+# Compile bytecode for faster startup and ensure uv copies wheels instead of hardlinking across layers
+ENV UV_COMPILE_BYTECODE=1
+ENV UV_LINK_MODE=copy
+ENV UV_PYTHON_DOWNLOADS=0
+ENV UV_PROJECT_ENVIRONMENT=/app/.venv
+
+RUN --mount=type=cache,target=/root/.cache/uv \
+    --mount=type=bind,source=uv.lock,target=uv.lock \
+    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
+    uv sync --locked --no-install-project --no-dev
 
 COPY . .
-
-RUN pip install --no-cache-dir -r requirements.txt
-RUN uv export --no-dev --no-editable | uv pip install --system --no-deps -r -
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --locked --no-editable --no-dev
 
 RUN curl -fsSL "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xEE4D7792F748182B" \
         | gpg --dearmor -o /build/microsoft-prod.gpg \
@@ -43,8 +50,8 @@ RUN apt-get update \
     && ACCEPT_EULA=Y apt-get install -y krb5-user msodbcsql18 unixodbc \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --from=builder /usr/local/lib/python3.14/site-packages /usr/local/lib/python3.14/site-packages
-COPY --from=builder /usr/local/bin /usr/local/bin
+COPY --from=builder --chown=10001:10001 /app/.venv /app/.venv
+ENV PATH="/app/.venv/bin:$PATH"
 
 RUN install -d -o 10001 -g 10001 /app /app/dagster /app/work
 
