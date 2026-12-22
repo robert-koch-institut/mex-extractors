@@ -9,6 +9,7 @@ from mex.common.models import (
     VariableGroupMapping,
 )
 from mex.common.types import (
+    MergedLocationIdentifier,
     MergedPrimarySourceIdentifier,
     MergedResourceIdentifier,
     Text,
@@ -181,14 +182,14 @@ def meta_field() -> list[MetaField]:
 @pytest.fixture
 def ifsg_variable_group(settings: ExtractorsSettings) -> VariableGroupMapping:
     return VariableGroupMapping.model_validate(
-        load_yaml(f"{settings.ifsg.mapping_path}/variable-group_mock.yaml")
+        load_yaml(f"{settings.ifsg.mapping_path}/variable-group.yaml")
     )
 
 
 @pytest.fixture
 def resource_parent(settings: ExtractorsSettings) -> ResourceMapping:
     return ResourceMapping.model_validate(
-        load_yaml(f"{settings.ifsg.mapping_path}/resource_parent_mock.yaml")
+        load_yaml(f"{settings.ifsg.mapping_path}/resource_parent.yaml")
     )
 
 
@@ -196,7 +197,7 @@ def resource_parent(settings: ExtractorsSettings) -> ResourceMapping:
 def resource_states(settings: ExtractorsSettings) -> list[ResourceMapping]:
     return [
         ResourceMapping.model_validate(
-            load_yaml(f"{settings.ifsg.mapping_path}/resource_state_1_mock.yaml")
+            load_yaml(f"{settings.ifsg.mapping_path}/resource_state.yaml")
         ),
     ]
 
@@ -205,7 +206,7 @@ def resource_states(settings: ExtractorsSettings) -> list[ResourceMapping]:
 def resource_diseases(settings: ExtractorsSettings) -> list[ResourceMapping]:
     return [
         ResourceMapping.model_validate(
-            load_yaml(f"{settings.ifsg.mapping_path}/resource_disease_1_mock.yaml")
+            load_yaml(f"{settings.ifsg.mapping_path}/resource_disease.yaml")
         ),
     ]
 
@@ -238,7 +239,7 @@ def ifsg_extracted_resource_parent() -> ExtractedResource:
         resourceTypeGeneral=["https://mex.rki.de/item/resource-type-general-13"],
         resourceTypeSpecific=[Text(value="Meldedaten", language=TextLanguage.DE)],
         rights=[Text(value="Gesundheitsdaten.", language=TextLanguage.DE)],
-        spatial=[Text(value="Deutschland", language=TextLanguage.DE)],
+        spatial=[MergedLocationIdentifier.generate(seed=987)],
         stateOfDataProcessing=[],
         theme=["https://mex.rki.de/item/theme-11"],
         title=[
@@ -269,7 +270,7 @@ def ifsg_extracted_resources_state() -> list[ExtractedResource]:
             contributingUnit=[],
             contributor=[],
             creator=[],
-            description=[],
+            description=["Description"],
             distribution=[],
             documentation=[],
             externalPartner=[],
@@ -283,7 +284,7 @@ def ifsg_extracted_resources_state() -> list[ExtractedResource]:
             resourceTypeGeneral=["https://mex.rki.de/item/resource-type-general-13"],
             resourceTypeSpecific=[Text(value="Meldedaten", language=TextLanguage.DE)],
             rights=[Text(value="Gesundheitsdaten.", language=TextLanguage.DE)],
-            spatial=[Text(value="Schleswig-Holstein", language=TextLanguage.DE)],
+            spatial=[MergedLocationIdentifier.generate(seed=567)],
             stateOfDataProcessing=[],
             theme=["https://mex.rki.de/item/theme-11"],
             title=[Text(value="Schleswig-Holstein", language=TextLanguage.DE)],
@@ -304,7 +305,7 @@ def ifsg_extracted_resources_state() -> list[ExtractedResource]:
             contributingUnit=[],
             contributor=[],
             creator=[],
-            description=[],
+            description=["Description"],
             distribution=[],
             documentation=[],
             externalPartner=[],
@@ -318,7 +319,7 @@ def ifsg_extracted_resources_state() -> list[ExtractedResource]:
             resourceTypeGeneral=["https://mex.rki.de/item/resource-type-general-13"],
             resourceTypeSpecific=[Text(value="Meldedaten", language=TextLanguage.DE)],
             rights=[Text(value="Gesundheitsdaten.", language=TextLanguage.DE)],
-            spatial=[Text(value="Hamburg", language=TextLanguage.DE)],
+            spatial=[MergedLocationIdentifier.generate(seed=234)],
             stateOfDataProcessing=[],
             theme=["https://mex.rki.de/item/theme-11"],
             title=[Text(value="Hamburg", language=TextLanguage.DE)],
@@ -339,7 +340,7 @@ def ifsg_extracted_resources_state() -> list[ExtractedResource]:
             contributingUnit=[],
             contributor=[],
             creator=[],
-            description=[],
+            description=["Description"],
             distribution=[],
             documentation=[],
             externalPartner=[],
@@ -353,7 +354,7 @@ def ifsg_extracted_resources_state() -> list[ExtractedResource]:
             resourceTypeGeneral=["https://mex.rki.de/item/resource-type-general-13"],
             resourceTypeSpecific=[Text(value="Meldedaten", language=TextLanguage.DE)],
             rights=[Text(value="Gesundheitsdaten.", language=TextLanguage.DE)],
-            spatial=[Text(value="Schleswig-Holstein", language=TextLanguage.DE)],
+            spatial=[MergedLocationIdentifier.generate(seed=567)],
             stateOfDataProcessing=[],
             theme=["https://mex.rki.de/item/theme-11"],
             title=[Text(value="Schleswig-Holstein", language=TextLanguage.DE)],
@@ -374,7 +375,7 @@ def ifsg_extracted_resources_state() -> list[ExtractedResource]:
             contributingUnit=[],
             contributor=[],
             creator=[],
-            description=[],
+            description=["Description"],
             distribution=[],
             documentation=[],
             externalPartner=[],
@@ -388,7 +389,7 @@ def ifsg_extracted_resources_state() -> list[ExtractedResource]:
             resourceTypeGeneral=["https://mex.rki.de/item/resource-type-general-13"],
             resourceTypeSpecific=[Text(value="Meldedaten", language=TextLanguage.DE)],
             rights=[Text(value="Gesundheitsdaten.", language=TextLanguage.DE)],
-            spatial=[Text(value="Hamburg", language=TextLanguage.DE)],
+            spatial=[MergedLocationIdentifier.generate(seed=321)],
             stateOfDataProcessing=[],
             theme=["https://mex.rki.de/item/theme-11"],
             title=[Text(value="Hamburg", language=TextLanguage.DE)],
@@ -413,7 +414,7 @@ def ifsg_extracted_resources_disease() -> list[ExtractedResource]:
             contributingUnit=[],
             contributor=[],
             creator=[],
-            description=[],
+            description=["description"],
             distribution=[],
             documentation=[],
             externalPartner=[],
@@ -438,7 +439,7 @@ def ifsg_extracted_resources_disease() -> list[ExtractedResource]:
             resourceTypeGeneral=["https://mex.rki.de/item/resource-type-general-13"],
             resourceTypeSpecific=[Text(value="Meldedaten", language=TextLanguage.DE)],
             rights=[Text(value="Gesundheitsdaten.", language=TextLanguage.DE)],
-            spatial=[Text(value="Deutschland", language=TextLanguage.DE)],
+            spatial=[MergedLocationIdentifier.generate(seed=123)],
             stateOfDataProcessing=[],
             theme=[
                 "https://mex.rki.de/item/theme-11",

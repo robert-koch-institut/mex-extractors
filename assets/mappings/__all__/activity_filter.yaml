@@ -1,34 +1,46 @@
-# yaml-language-server: $schema=../__schema__/ActivityFilter.json
-
 fields:
   - fieldInPrimarySource: contact
     examplesInPrimarySource:
+      - FG 99
     filterRules:
-    - rule:
-    comment:
+      - rule: If the extracted value does not match with identifier in
+          /raw-data/organigram/organizational-units.json, then look up the
+          organizational unit of the person given in the fields 'contact' and
+          'involved_person', by searching in AD/LDAP and find out their unit. Match this
+          unit with the organigram file and use as the expected value.
   - fieldInPrimarySource: end
     filterRules:
-    - forValues:
-      - ' < 1890'
-      rule:
+      - forValues:
+          - endTime.year < 1890
+        rule: Drop item and do not extract.
   - fieldInPrimarySource: externalAssociate
     filterRules:
-    - forValues:
-      - "Erika Mustermann"
-      rule:
+      - forValues:
+          - Ute Ungültig
+        rule: drop item and do not publish.
   - fieldInPrimarySource: involvedUnit
     examplesInPrimarySource:
+      - FG 99
     filterRules:
-    - rule:
+      - rule: If the extracted unit does not match with identifier in
+          /raw-data/organigram/organizational-units.json, then look up the
+          organizational unit of the person given in the fields 'contact' and
+          'involved_person', by searching in AD/LDAP and find out their unit. Match this
+          unit with the organigram file and use as the expected value.
   - fieldInPrimarySource: responsibleUnit
     examplesInPrimarySource:
+      - FG 99
     filterRules:
-    - rule:
-    - forValues:
-      - 'FG99'
-      rule:
+      - rule: If the extracted unit does not match with identifier in
+          /raw-data/organigram/organizational-units.json, then look up the
+          organizational unit of the person given in the fields `contact` and
+          `involved_person`, by searching in AD/LDAP and find out their unit. Match this
+          unit with the organigram file and use as the expected value.
+      - forValues:
+          - fg-ue
+        rule: Drop item and do not extract.
   - fieldInPrimarySource: start
     filterRules:
-    - forValues:
-      - ' < 1890'
-      rule:
+      - forValues:
+          - startTime.year < 1890
+        rule: Drop item and do not extract

@@ -1,62 +1,87 @@
-# yaml-language-server: $schema=../../../../mex-assets/mappings/__schema__/ActivityMapping.json
-
 activityType:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: RKI-AZ
     mappingRules:
       - forValues:
-          - "1364"
-          - "1365"
-          - "1367"
-          - "1368"
-        setValues:
-          - https://mex.rki.de/item/activity-type-1
-      - forValues:
-          - "1360"
-          - "1361"
-          - "1363"
-          - "1362"
-          - "1369"
+          - '1364'
+          - '1365'
+          - '1367'
+          - '1368'
         setValues:
           - https://mex.rki.de/item/activity-type-6
-contact:
-  - fieldInPrimarySource:
-    mappingRules:
-      - rule:
-end:
-  - fieldInPrimarySource:
-    mappingRules:
-      - rule:
-funderOrCommissioner:
-  - fieldInPrimarySource:
-    mappingRules:
-      - rule:
       - forValues:
-          - Sonderforschung
-      - rule:
-fundingProgram:
-  - fieldInPrimarySource:
+          - '1360'
+          - '1361'
+          - '1363'
+          - '1362'
+          - '1369'
+        setValues:
+          - https://mex.rki.de/item/activity-type-3
+contact:
+  - fieldInPrimarySource: RKI-OE
+    examplesInPrimarySource:
+      - FG 99
     mappingRules:
-      - rule:
+      - rule: Match value using organigram extractor. Assign stableTargetId of unit. Use
+          separators ', ' and ' / ' for multiple values.
+end:
+  - fieldInPrimarySource: Laufzeit bis
+    examplesInPrimarySource:
+      - 31.12.2020
+    mappingRules:
+      - rule: Extract original value.
+funderOrCommissioner:
+  - fieldInPrimarySource: Zuwendungs-/Auftraggeber
+    examplesInPrimarySource:
+      - BMG
+    mappingRules:
+      - rule: Match value using wikidata extractor. If wikidata match fails (no or
+          multiple matches), create new organization with value as officialName. Use ' /
+          ' as separator for multiple values.
+      - forValues:
+          - Skip Commissioner
+        rule: Skip extraction of value. (Still extract the activity!)
+fundingProgram:
+  - fieldInPrimarySource: Förderprogr. ab 08/2015
+    examplesInPrimarySource:
+      - FP42
+    mappingRules:
+      - rule: Extract original value.
 hadPrimarySource:
   - mappingRules:
-      - rule:
+      - rule: Assign stableTargetId of primary source with identifier 'ff-project' in
+          /raw-data/primary-sources/primary-sources.json.
 identifierInPrimarySource:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: lfd. Nr.
+    examplesInPrimarySource:
+      - '42'
+      - 43/XX
     mappingRules:
-      - rule:
+      - rule: Extract original value. If there are duplicates (identical lfd. Nr.), skip
+          extraction of the items.
 involvedPerson:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: Projektleiter
+    examplesInPrimarySource:
+      - Doe
     mappingRules:
-      - rule:
+      - rule: Match person using ldap extractor. If the value does not match, use the
+          organizational unit given in the field 'RKI-OE'. Use separators ', ' and ' / '
+          for multiple values.
 responsibleUnit:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: RKI-OE
+    examplesInPrimarySource:
+      - FG 99
     mappingRules:
-      - rule:
+      - rule: Match value using organigram extractor. Use separators ', ' and ' / ' for
+          multiple values.
 start:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: Laufzeit von
+    examplesInPrimarySource:
+      - 01.06.2017
     mappingRules:
-      - rule:
+      - rule: Extract original value.
 title:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: Thema des Projekts
+    examplesInPrimarySource:
+      - Thema
     mappingRules:
-      - rule:
+      - rule: Extract original value.

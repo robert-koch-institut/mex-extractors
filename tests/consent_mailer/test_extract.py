@@ -5,7 +5,6 @@ from mex.extractors.consent_mailer.extract import (
     extract_consents_for_persons,
 )
 from mex.extractors.settings import ExtractorsSettings
-from mex.extractors.utils import model_copy_validated
 
 
 @pytest.mark.usefixtures("mocked_consent_backend_api_connector")
@@ -22,7 +21,7 @@ def test_extract_consents_for_persons(
     monkeypatch.setattr(
         settings,
         "consent_mailer",
-        model_copy_validated(settings.consent_mailer, {"backend_fetch_chunk_size": 1}),
+        settings.consent_mailer.model_copy_validated({"backend_fetch_chunk_size": 1}),
     )
     # due to its mocked, we dont need any param
     persons = extract_consent_mailer_ldap_persons()

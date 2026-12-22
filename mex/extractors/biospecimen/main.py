@@ -7,10 +7,8 @@ from mex.common.models import (
     ExtractedResource,
     ResourceMapping,
 )
-from mex.common.types import MergedPersonIdentifier
 from mex.extractors.assets import load_yaml
 from mex.extractors.biospecimen.extract import (
-    extract_biospecimen_contacts_by_email,
     extract_biospecimen_organizations,
     extract_biospecimen_resources,
 )
@@ -29,19 +27,10 @@ def biospecimen_resources() -> list[BiospecimenResource]:
     return extract_biospecimen_resources()
 
 
-@asset(group_name="biospecimen")
-def biospecimen_extracted_persons(
-    biospecimen_resources: list[BiospecimenResource],
-) -> dict[str, MergedPersonIdentifier]:
-    """Extract ldap persons for biospecimen from ldap and transform them to mex persons and load them to sinks."""  # noqa: E501
-    return extract_biospecimen_contacts_by_email(biospecimen_resources)
-
-
 @asset(group_name="biospecimen", metadata={"entity_type": "resource"})
 def biospecimen_extracted_resources(
     context: AssetExecutionContext,
     biospecimen_resources: list[BiospecimenResource],
-    biospecimen_extracted_persons: dict[str, MergedPersonIdentifier],
     extracted_organization_rki: ExtractedOrganization,
     synopse_extracted_activities: list[ExtractedActivity],
 ) -> list[ExtractedResource]:
@@ -54,7 +43,6 @@ def biospecimen_extracted_resources(
 
     mex_sources = transform_biospecimen_resource_to_mex_resource(
         biospecimen_resources,
-        biospecimen_extracted_persons,
         extracted_organization_rki,
         synopse_extracted_activities,
         resource_mapping,

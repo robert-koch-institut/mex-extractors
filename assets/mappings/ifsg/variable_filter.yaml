@@ -1,0 +1,11 @@
+fields:
+  - fieldInPrimarySource: IdFieldType
+    locationInPrimarySource: Meta.Field
+    filterRules:
+      - forValues:
+          - '0'
+        rule: Do not extract the variable.
+  - fieldInPrimarySource: WHERE ToTransport != 0 OR IdFieldType=3 OR IdFieldtype=4
+    locationInPrimarySource: Meta.Field
+    filterRules:
+      - rule: Do only extract variables according to this filter.

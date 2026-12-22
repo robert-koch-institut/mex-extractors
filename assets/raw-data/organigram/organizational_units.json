@@ -87,5 +87,32 @@
                 "value": "FG 99"
             }
         ]
+    },
+    {
+        "alternativeName": [
+            {
+                "value": "FG Ü"
+            }
+        ],
+        "email": [
+            "fg@invalid.com"
+        ],
+        "identifier": "fg-ue",
+        "name": [
+            {
+                "language": "de",
+                "value": "Fachgebiet Ungültig"
+            },
+            {
+                "language": "en",
+                "value": "Department Invalid"
+            }
+        ],
+        "shortName": [
+            {
+                "language": "de",
+                "value": "FG-UE"
+            }
+        ]
     }
 ]

@@ -1,31 +1,12 @@
-from typing import TYPE_CHECKING
-
 import pandas as pd
 import pytest
 from pandas import Series
 
 from mex.extractors.biospecimen.extract import (
-    extract_biospecimen_contacts_by_email,
     extract_biospecimen_resources,
     get_clean_file_name,
     get_clean_string,
 )
-
-if TYPE_CHECKING:
-    from collections.abc import Iterable
-
-    from mex.common.models import ExtractedPerson
-    from mex.extractors.biospecimen.models.source import BiospecimenResource
-
-
-@pytest.mark.usefixtures("mocked_ldap", "mocked_wikidata")
-def test_extract_biospecimen_contacts_by_email(
-    biospecimen_resources: Iterable[BiospecimenResource],
-    roland_resolved: ExtractedPerson,
-) -> None:
-    ldap_persons = extract_biospecimen_contacts_by_email(biospecimen_resources)
-
-    assert ldap_persons == {"resolvedr@rki.de": roland_resolved.stableTargetId}
 
 
 def test_extract_biospecimen_resources() -> None:
@@ -39,30 +20,53 @@ def test_extract_biospecimen_resources() -> None:
         "alternativer_titel": "alternativer Testitel",
         "anonymisiert_pseudonymisiert": "pseudonymisiert",
         "kontakt": ["resolvedr@rki.de"],
-        "mitwirkende_fachabteilung": "mitwirkende Testabteilung",
-        "mitwirkende_personen": "mitwirkende Testperson",
+        "mitwirkende_fachabteilung": "C1",
+        "mitwirkende_personen": ["fictitiousf@rki.de"],
         "beschreibung": ["Testbeschreibung"],
         "weiterfuehrende_dokumentation_titel": "Testdokutitel",
         "weiterfuehrende_dokumentation_url_oder_dateipfad": "Testdokupfad",
         "externe_partner": "esterner Testpartner",
         "tools_instrumente_oder_apparate": "Testtool",
-        "schlagworte": ["Testschlagwort 1, Testschlagwort 2"],
+        "schlagworte": ["Testschlagwort 1", "Testschlagwort 2"],
         "id_loinc": ["12345-6"],
-        "id_mesh_begriff": ["D123"],
-        "methoden": ["Testmethode"],
-        "methodenbeschreibung": ["Testmethodenbeschreibung"],
-        "verwandte_publikation_titel": "testverwandtepublikation",
-        "verwandte_publikation_doi": "testverwandedoi",
+        "id_mesh_begriff": [
+            {"id": "D234", "label": "Mures"},
+            {"id": "D123", "label": "Serum"},
+        ],
+        "methoden": ["Testmethode", "Testmethode 2"],
+        "methodenbeschreibung": [
+            "Testmethodenbeschreibung",
+            "Testmethodenbeschreibung 2",
+        ],
         "ressourcentyp_allgemein": "Bioproben",
-        "ressourcentyp_speziell": ["Infektionskrankheiten"],
+        "ressourcentyp_speziell": ["Serum"],
         "rechte": "Testrechte",
         "vorhandene_anzahl_der_proben": 42,
-        "raeumlicher_bezug": ["räumlicher Testbezug"],
+        "raeumlicher_bezug": ["http://www.wikidata.org/entity/Q183"],
         "zeitlicher_bezug": ["2021-09 bis 2021-10"],
-        "thema": [],
+        "thema": ["Testthema"],
         "offizieller_titel_der_probensammlung": ["test_titel"],
         "verantwortliche_fachabteilung": "PARENT Dept.",
         "studienbezug": ["1234567"],
+    }
+    assert resources[1].model_dump(
+        include={
+            "kontakt",
+            "mitwirkende_personen",
+            "ressourcentyp_allgemein",
+            "thema",
+            "raeumlicher_bezug",
+            "anonymisiert_pseudonymisiert",
+            "schlagworte",
+        }
+    ) == {
+        "kontakt": ["FG 99"],
+        "mitwirkende_personen": ["resolvedr@rki.de"],
+        "ressourcentyp_allgemein": "Bioproben",
+        "thema": ["Infektionskrankheiten"],
+        "raeumlicher_bezug": ["http://www.wikidata.org/entity/Q954"],
+        "anonymisiert_pseudonymisiert": "anonymisiert",
+        "schlagworte": ["Testschlagwort2 1", "Testschlagwort2 2"],
     }
 
 

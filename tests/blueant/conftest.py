@@ -47,5 +47,5 @@ def blueant_source_without_leader() -> BlueAntSource:
 def blueant_activity(settings: ExtractorsSettings) -> ActivityMapping:
     """Return activity default values."""
     return ActivityMapping.model_validate(
-        load_yaml(f"{settings.blueant.mapping_path}/activity_mock.yaml")
+        load_yaml(f"{settings.blueant.mapping_path}/activity.yaml")
     )

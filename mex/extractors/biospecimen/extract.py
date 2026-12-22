@@ -3,11 +3,13 @@ from io import BytesIO
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from pandas import DataFrame, ExcelFile, Series
+from pandas import DataFrame, ExcelFile, Series, isnull
 
 from mex.extractors.assets import glob_files, read_bytes
-from mex.extractors.biospecimen.models.source import BiospecimenResource
-from mex.extractors.ldap.helpers import get_ldap_merged_person_id_by_query
+from mex.extractors.biospecimen.models.source import (
+    BiospecimenMeshTerm,
+    BiospecimenResource,
+)
 from mex.extractors.logging import watch_progress
 from mex.extractors.settings import ExtractorsSettings
 from mex.extractors.wikidata.helpers import (
@@ -17,29 +19,7 @@ from mex.extractors.wikidata.helpers import (
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from mex.common.types import MergedOrganizationIdentifier, MergedPersonIdentifier
-
-
-def extract_biospecimen_contacts_by_email(
-    biospecimen_resource: Iterable[BiospecimenResource],
-) -> dict[str, MergedPersonIdentifier]:
-    """Extract LDAP persons for Biospecimen contacts.
-
-    Args:
-        biospecimen_resource: Biospecimen resources
-
-    Returns:
-        LDAP person ids by query
-    """
-    person_ids_by_query: dict[str, MergedPersonIdentifier] = {}
-    for resource in watch_progress(
-        biospecimen_resource, "extract_biospecimen_contacts_by_email"
-    ):
-        for kontakt in set(resource.kontakt):
-            if person_id := get_ldap_merged_person_id_by_query(mail=kontakt):
-                person_ids_by_query[kontakt] = person_id
-
-    return person_ids_by_query
+    from mex.common.types import MergedOrganizationIdentifier
 
 
 def extract_biospecimen_organizations(
@@ -95,6 +75,22 @@ def extract_biospecimen_resources() -> list[BiospecimenResource]:
     return resources
 
 
+def clean_series(series: Series[Any]) -> Series[Any]:
+    """Drop empty values, replace line breaks and collapse whitespace.
+
+    Args:
+        series: series of related field
+
+    Returns:
+        cleaned series of strings
+    """
+    series = series.dropna()
+    series = series.astype("str")
+    series = series.str.replace("\\n", ", ", regex=True)
+    series = series.str.replace(" +", " ", regex=True)
+    return series.str.strip(", ")
+
+
 def get_clean_string(series: Series[Any]) -> str:
     """Clean string DataFrame and concatenate to one string.
 
@@ -104,12 +100,7 @@ def get_clean_string(series: Series[Any]) -> str:
     Returns:
         string of extracted field
     """
-    series = series.dropna()
-    series = series.astype("str")
-    series = series.str.replace("\\n", ", ", regex=True)
-    series = series.str.replace(" +", " ", regex=True)
-    series = series.str.strip(", ")
-    return str(series.str.cat(sep=", "))
+    return str(clean_series(series).str.cat(sep=", "))
 
 
 def get_values(
@@ -132,6 +123,51 @@ def get_values(
             return None
         return get_clean_string(field_values)
     return None
+
+
+def get_value_list(
+    resource: DataFrame, key_col: str, val_col: str, field_name: str
+) -> list[str]:
+    """Extract all non-empty values of resource corresponding to Feldname.
+
+    Every row with the given Feldname results in one list item.
+
+    Args:
+        resource: Biospecimen resource
+        key_col: column in the file with keys
+        val_col: column in the file with values
+        field_name: column name of extracted field
+
+    Returns:
+        list of cleaned string values, one per row
+    """
+    field_values = resource.loc[resource[key_col] == field_name][val_col]
+    return [value for value in clean_series(field_values) if value]
+
+
+def get_mesh_terms(
+    resource: DataFrame, key_col: str, val_col: str, comment_col: str
+) -> list[BiospecimenMeshTerm]:
+    """Extract MeSH ids together with their editorial comment as label.
+
+    Args:
+        resource: Biospecimen resource
+        key_col: column in the file with keys
+        val_col: column in the file with values
+        comment_col: column in the file with editorial comments
+
+    Returns:
+        list of MeSH terms
+    """
+    rows = resource.loc[resource[key_col] == "ID MeSH-Begriff"]
+    terms = []
+    for _, row in rows.iterrows():
+        if isnull(row[val_col]) or not (mesh_id := str(row[val_col]).strip()):
+            continue
+        comment = row.get(comment_col)
+        label = None if isnull(comment) else str(comment).strip() or None
+        terms.append(BiospecimenMeshTerm(id=mesh_id, label=label))
+    return terms
 
 
 def get_clean_file_name(file_name: str) -> str:
@@ -166,6 +202,7 @@ def extract_biospecimen_resource(
     settings = ExtractorsSettings.get()
     key_col = settings.biospecimen.key_col
     val_col = settings.biospecimen.val_col
+    comment_col = settings.biospecimen.comment_col
 
     zugriffsbeschraenkung = get_values(
         resource, key_col, val_col, "Zugriffsbeschränkung"
@@ -174,14 +211,14 @@ def extract_biospecimen_resource(
     anonymisiert_pseudonymisiert = get_values(
         resource, key_col, val_col, "anonymisiert / pseudonymisiert"
     )
-    kontakt = resource.loc[resource[key_col] == "Kontakt"][val_col].tolist()
+    kontakt = get_value_list(resource, key_col, val_col, "Kontakt")
     mitwirkende_fachabteilung = get_values(
         resource, key_col, val_col, "mitwirkende Fachabteilung"
     )
-    mitwirkende_personen = get_values(
+    mitwirkende_personen = get_value_list(
         resource, key_col, val_col, "Mitwirkende Personen"
     )
-    beschreibung = get_values(resource, key_col, val_col, "Beschreibung")
+    beschreibung = get_value_list(resource, key_col, val_col, "Beschreibung")
     weiterfuehrende_dokumentation_titel = get_values(
         resource, key_col, val_col, "weiterführende Dokumentation, Titel"
     )
@@ -195,41 +232,33 @@ def extract_biospecimen_resource(
     tools_instrumente_oder_apparate = get_values(
         resource, key_col, val_col, "Tools, Instrumente oder Apparate"
     )
-    schlagworte = get_values(resource, key_col, val_col, "Schlagworte")
-    id_loinc = get_values(resource, key_col, val_col, "ID LOINC")
-    id_mesh_begriff = resource.loc[resource[key_col] == "ID MeSH-Begriff"][
-        val_col
-    ].tolist()
-    methoden = get_values(resource, key_col, val_col, "Methode(n)")
-    methodenbeschreibung = get_values(
+    schlagworte = get_value_list(resource, key_col, val_col, "Schlagworte")
+    id_loinc = get_value_list(resource, key_col, val_col, "ID LOINC")
+    id_mesh_begriff = get_mesh_terms(resource, key_col, val_col, comment_col)
+    methoden = get_value_list(resource, key_col, val_col, "Methode(n)")
+    methodenbeschreibung = get_value_list(
         resource, key_col, val_col, "Methodenbeschreibung"
-    )
-    verwandte_publikation_titel = get_values(
-        resource, key_col, val_col, "Verwandte Publikation, Titel"
-    )
-    verwandte_publikation_doi = get_values(
-        resource, key_col, val_col, "Verwandte Publikation, DOI"
     )
     ressourcentyp_allgemein = get_values(
         resource, key_col, val_col, "Ressourcentyp, allgemein"
     )
-    ressourcentyp_speziell = get_values(
+    ressourcentyp_speziell = get_value_list(
         resource, key_col, val_col, "Ressourcentyp, speziell"
     )
     rechte = get_values(resource, key_col, val_col, "Rechte")
     vorhandene_anzahl_der_proben = get_values(
         resource, key_col, val_col, "Vorhandene Anzahl der Proben"
     )
-    raeumlicher_bezug = get_values(resource, key_col, val_col, "räumlicher Bezug")
-    zeitlicher_bezug = get_values(resource, key_col, val_col, "zeitlicher Bezug")
-    thema = get_values(resource, key_col, val_col, "Thema ")
-    offizieller_titel_der_probensammlung = get_values(
+    raeumlicher_bezug = get_value_list(resource, key_col, val_col, "räumlicher Bezug")
+    zeitlicher_bezug = get_value_list(resource, key_col, val_col, "zeitlicher Bezug")
+    thema = get_value_list(resource, key_col, val_col, "Thema")
+    offizieller_titel_der_probensammlung = get_value_list(
         resource, key_col, val_col, "offizieller Titel der Probensammlung"
     )
     verantwortliche_fachabteilung = get_values(
         resource, key_col, val_col, "verantwortliche Fachabteilung"
     )
-    studienbezug = get_values(resource, key_col, val_col, "Studienbezug")
+    studienbezug = get_value_list(resource, key_col, val_col, "Studienbezug")
     sheet_name = get_clean_file_name(str(sheet_name))
 
     return BiospecimenResource(
@@ -251,8 +280,6 @@ def extract_biospecimen_resource(
         id_mesh_begriff=id_mesh_begriff,
         methoden=methoden,
         methodenbeschreibung=methodenbeschreibung,
-        verwandte_publikation_titel=verwandte_publikation_titel,
-        verwandte_publikation_doi=verwandte_publikation_doi,
         ressourcentyp_allgemein=ressourcentyp_allgemein,
         ressourcentyp_speziell=ressourcentyp_speziell,
         rechte=rechte,

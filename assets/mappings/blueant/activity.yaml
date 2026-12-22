@@ -1,68 +1,103 @@
-# yaml-language-server: $schema=../../../../mex-assets/mappings/__schema__/ActivityMapping.json
-
 activityType:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: typeId
+    examplesInPrimarySource:
+      - 'typeId: 18426, text: Standardprojekt'
     mappingRules:
-      - rule:
+      - rule: typeId resolved to text using api endpoint
+          masterdata/projects/types/{typeId}.
       - forValues:
-          - 03 Drittmittelprojekt
+          - Drittmittelprojekt
+          - Drittmittel Standard
         setValues:
-          - https://mex.rki.de/item/activity-type-1
+          - https://mex.rki.de/item/activity-type-6
       - forValues:
-          - 01 Standardprojekt
-          - 02 Standardprojekt agil
-          - 04 Dienstleistung und Support
-          - 05 Linienprojekt
-          - 06 internes Projekt
-          - 08 Organisationsprojekt
-          - 09 Maßnahme
+          - Standardprojekt
+          - Standardprojekt agil
+          - Dienstleistung und Support
+          - Linienprojekt
+          - internes Projekt
+          - Organisationsprojekt
+          - Organisationsprojekte
+          - Maßnahme
         setValues:
           - https://mex.rki.de/item/activity-type-3
       - forValues:
-          - 07 Survey
+          - Survey
+          - Surveys der GBE
+          - Kleines Projekt
         setValues:
           - https://mex.rki.de/item/activity-type-6
 contact:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: projectLeaderId (personnelNumber)
+    examplesInPrimarySource:
+      - 'projectLeaderId: 42, personnelNumber: 123'
     mappingRules:
-      - rule:
-    comment:
-end:
-  - fieldInPrimarySource:
+      - rule: projectLeaderId resolved to personnelNumber using api endpoint
+          human/persons, resolved to LDAP GUID using LDAP connector. Look up
+          organizational unit of the person. Match unit with organigram extractor.
+          Assign stableTargetId of the unit. If person is not resolvable in ldap, use
+          departmentId.resolved.
+  - fieldInPrimarySource: departmentId
+    examplesInPrimarySource:
+      - Fachgebiet 99
     mappingRules:
-      - rule:
+      - rule: If there is no match for fieldInPrimarySource 'projectLeaderId
+          (personnelNumber)'', then use the fieldinPrimarySource 'departmentId' instead
+          to get a match. Use value to match with organigram extractor. Assign
+          stableTargetId of the unit.
 funderOrCommissioner:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: clientId
+    examplesInPrimarySource:
+      - 'clientId: 12345, customer.text:'
     mappingRules:
-      - rule:
+      - rule: list of clients.clientId, resolved to list of customer.text using api
+          endpoint /masterdata/customers/{clientId}. Match values using wikidata
+          extractor. If wikidata match fails (no match), create new organization with
+          value as officialName.
       - forValues:
           - Robert Koch-Institut
-      - rule:
+          - RKI
+        rule: Skip extraction of the value.
 hadPrimarySource:
   - mappingRules:
-      - rule:
+      - rule: Assign stableTargetId of primary source with identifier 'blueant' in
+          /raw-data/primary-sources/primary-sources.json.
 identifierInPrimarySource:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: number
+    examplesInPrimarySource:
+      - '42'
     mappingRules:
-      - rule:
-    comment:
+      - rule: Extract original value.
 involvedPerson:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: projectLeaderId
+    examplesInPrimarySource:
+      - 'projectLeaderId: 42, personnelNumber: 123'
     mappingRules:
-      - rule:
+      - rule: 'If projectLeaderId is resolvable: projectLeaderId resolved to LDAP GUID. if
+          not: leave unset. LDAP-resolved fields only contain actor UUIDs. ActorID type is
+          set to UUID-only'
 responsibleUnit:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: departmentId
+    examplesInPrimarySource:
+      - 'departmentId: 42, text: lorem ipsum'
     mappingRules:
-      - rule:
+      - rule: departmentId, resolved to text using api endpoint
+          masterdata/departments/{departmentId}. Filter according to rules for all
+          extractors activity-filter.
 start:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: start
+    examplesInPrimarySource:
+      - 23.08.2021
     mappingRules:
-      - rule:
+      - rule: Filter according to rules for all extractors activity-filter.
 title:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: name
+    examplesInPrimarySource:
+      - 9_FG 99
     mappingRules:
-      - rule:
+      - rule: Delete underscore (_) and number_ if used as prefix in a label. Delete
+          'FG[*] ' and 'FG[*] - ' if used as prefix in a label.
       - forValues:
           - Hochzeit
           - text
-      - rule:
+        rule: Skip extraction of activity.

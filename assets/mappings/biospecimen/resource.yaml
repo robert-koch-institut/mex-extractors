@@ -1,7 +1,5 @@
-# yaml-language-server: $schema=../../../../mex-assets/mappings/__schema__/ResourceMapping.json
-
 accessRestriction:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: Zugriffsbeschränkung
     mappingRules:
       - forValues:
           - offen
@@ -10,166 +8,259 @@ accessRestriction:
           - restriktiv
         setValues: https://mex.rki.de/item/access-restriction-2
 alternativeTitle:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: alternativer Titel
+    examplesInPrimarySource:
+      - Urinproben
     mappingRules:
-      - rule:
+      - rule: Assign 'de' as default value for language property of the text object.
 anonymizationPseudonymization:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: anonymisiert / pseudonymisiert
     mappingRules:
       - forValues:
           - anonymisiert
         setValues:
-          - https://mex.rki.de/item/anonymization-pseudonymization-1
+          - https://mex.rki.de/item/anonymization-pseudonymization-2
       - forValues:
           - pseudonymisiert
         setValues:
-          - https://mex.rki.de/item/anonymization-pseudonymization-2
+          - https://mex.rki.de/item/anonymization-pseudonymization-1
       - forValues:
           - beides
         setValues:
           - https://mex.rki.de/item/anonymization-pseudonymization-1
           - https://mex.rki.de/item/anonymization-pseudonymization-2
-conformsTo:
-  - mappingRules:
-      - setValues:
-          - LOINC
 contact:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: Kontakt
+    examplesInPrimarySource:
+      - ResolvedR@rki.de
+      - FG99
+      - FG 99
     mappingRules:
-      - rule:
+      - rule: For email addresses, match value with ldap extractor. If value is a
+          person, then look up the organizational unit of the person and match the unit
+          with organigram extractor. If value is a functional account, assign
+          stableTargetId of the contact point item. If value is a not an email address,
+          match with organigram extractor. Assign stableTargetId of the organizational
+          unit item. If all applicable values cannot be matched with neither ldap or
+          organigram, skip extraction of the item.
 contributingUnit:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: mitwirkende Fachabteilung
+    examplesInPrimarySource:
+      - FG 99
+      - FG99
     mappingRules:
-      - rule:
+      - rule: Match with respective unit by using the organigram extractor.
 contributor:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: Mitwirkende Personen
+    examplesInPrimarySource:
+      - ResolvedR@rki.de
     mappingRules:
-      - rule:
+      - rule: Match with respective person by using the ldap extractor.
 description:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: Beschreibung
+    examplesInPrimarySource:
+      - Bioproben (Pro Teilnehmenden) 1 Serumröhrchen 8,5 mL, BD Serum Vacutainer
     mappingRules:
-      - rule:
+      - rule: Assign 'de' as default value for language property of the text object.
 documentation:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: weiterführende Dokumentation, Titel
+    examplesInPrimarySource:
+      - Seite auf der RKI-Homepage
     mappingRules:
-      - rule:
-  - fieldInPrimarySource:
+      - rule: Use value for the title property of the link object. Assign 'de' as
+          default value for the language property.
+  - fieldInPrimarySource: weiterführende Dokumentation, URL oder Dateipfad
+    examplesInPrimarySource:
+      - https://www.rki.de/DE/Content/Gesundheitsmonitoring/Studien/Degs/bgs98/bgs98_node.html
     mappingRules:
-      - rule:
+      - rule: Use value for url property of the link object.
 end:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: zeitlicher Bezug
+    examplesInPrimarySource:
+      - 2021-09 bis 2021-10
+      - 2020-10 bis 2021-06
     mappingRules:
-      - rule:
+      - rule: Only extract date after the value "bis ".
 externalPartner:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: externe Partner
+    examplesInPrimarySource:
+      - Paul Ehrlich Institut
     mappingRules:
-      - rule:
+      - rule: Match values using wikidata extractor. If wikidata match fails (no match),
+          create new organization with value as officialName.
 hadPrimarySource:
   - mappingRules:
-      - rule:
+      - rule: Assign stableTargetId of primary source with identifier 'biospecimen' in
+          /raw-data/primary-sources/primary-sources.json.
 hasCodeValues:
-  - mappingRules:
-      - rule:
+  - fieldInPrimarySource: ID LOINC
+    examplesInPrimarySource:
+      - 94563-4
+    mappingRules:
+      - rule: Extract original value.
 hasCodingSystem:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/coding-system-3
+          - https://mex.rki.de/item/coding-system-5
+hasPurpose:
+  - mappingRules:
+      - setValues:
+          - https://mex.rki.de/item/purpose-6
 hasLegalBasis:
   - mappingRules:
       - setValues:
           - language: de
-            value: DSGVO
-hasPersonalData:
-  - mappingRules:
-      - setValues: https://mex.rki.de/item/personal-data-1
+            title: zehn dumm
+            url: https://smith.com/
 identifierInPrimarySource:
-    - mappingRules:
-      - rule:
+  - fieldInPrimarySource: name of the file + name of the sheet
+    mappingRules:
+      - rule: Use the name of the file and the respective sheet as
+          identifierInPrimarySource. Use "_" to combine the values (see expected
+          output).
 instrumentToolOrApparatus:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: Tools, Instrumente oder Apparate
     mappingRules:
-      - rule:
+      - rule: Assign 'de' as default value for the language property of the text object.
 keyword:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: Schlagworte
+    examplesInPrimarySource:
+      - seroepidemiologische Beobachtungsstudie
     mappingRules:
-      - rule:
+      - rule: Assign 'de' as default value for the language property of the text object.
+  - fieldInPrimarySource: ID MeSH-Begriff
+    examplesInPrimarySource:
+      - D044967
+      - Serum
+    mappingRules:
+      - rule: Use columns 'zu extrahierender Wert (maschinenlesbar)' and 'redaktioneller
+          Kommentar' to generate the link object (consisting of language, title and
+          url). Set default 'en' for language. Use column 'redaktioneller Kommentar' for
+          title. Use column 'zu extrahierender Wert (maschinenlesbar)' for url. Add the
+          prefix 'http://id.nlm.nih.gov/mesh/' to the value, e.g.
+          'http://id.nlm.nih.gov/mesh/D044967'.
+        exampleOutputs:
+          - language: en
+            title": Serum
+            url: http://id.nlm.nih.gov/mesh/D044967
 language:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/language-1 # German
-meshId:
-  - fieldInPrimarySource:
-    mappingRules:
-      - rule:
+          - https://mex.rki.de/item/language-22
 method:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: Methode(n)
+    examplesInPrimarySource:
+      - Präanalytik
     mappingRules:
-      - rule:
+      - rule: Assign 'de' as default value for the language property of the text object.
 methodDescription:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: Methodenbeschreibung
+    examplesInPrimarySource:
+      - 'Hund liegen Omi ist am Zaun'
     mappingRules:
-      - rule:
+      - rule: Assign 'de' as default value for the language property of the text object.
 numberOfRecords:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: Vorhandene Anzahl der Proben
+    locationInPrimarySource: column "zu extrahierender Wert (maschinenlesbar)"
+    examplesInPrimarySource:
+      - '959'
+      - '3323'
     mappingRules:
-      - rule:
+      - rule: Extract original value. Skip extraction of the field, if value is not a
+          number.
 publication:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: Verwandte Publikation, Titel
+    examplesInPrimarySource:
+      - Schwerpunktheft zum Bundes-Gesundheitssurvey 1998 (Das Gesundheitswesen,
+        Dezember 1999, Sonderheft 2)
     mappingRules:
-      - rule:
-  - fieldInPrimarySource:
+      - rule: Skip extraction.
+  - fieldInPrimarySource: Verwandte Publikation, DOI
+    examplesInPrimarySource:
+      - https://webgate.ec.europa.eu/chafea_pdb/assets/files/pdb/20092301/20092301_d08-02_en_ps.pdf
+      - https://doi.org/10.3389/fped.2022.989456
     mappingRules:
-      - rule:
+      - rule: Skip extraction.
 publisher:
   - mappingRules:
-      - rule:
+      - rule: Set the stableTargetId the organization-item named 'Robert Koch-Institut'
+          as default value.
+relatedActivity:
+  - fieldInPrimarySource: Studienbezug
+    examplesInPrimarySource:
+      - '7202001'
+    mappingRules:
+      - rule: value given in this field matches with the field StudienID of the activity
+          we extract from Metadata Synopse (Reportserver). Use the value to identify the
+          corresponding activity item by using the field identifierInPrimarySource of
+          synopse/activity.
 resourceCreationMethod:
   - mappingRules:
       - setValues:
-          - https://mex.rki.de/item/resource-creation-method-2 # Studies, surveys and interviews
-          - https://mex.rki.de/item/resource-creation-method-4 # Laboratory tests
+          - https://mex.rki.de/item/resource-creation-method-4
+          - https://mex.rki.de/item/resource-creation-method-3
 resourceTypeGeneral:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: Ressourcentyp, allgemein
+    examplesInPrimarySource:
+      - Bioproben
     mappingRules:
       - forValues:
           - Bioproben
         setValues:
-          - https://mex.rki.de/item/resource-type-general-2 # Samples
+          - https://mex.rki.de/item/resource-type-general-17
 resourceTypeSpecific:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: Ressourcentyp, speziell
+    examplesInPrimarySource:
+      - Serum
+      - Rachenabstrich
+      - Trockenblut
     mappingRules:
-      - rule:
+      - rule: Assign 'de' as default value for the language property of the text object.
 rights:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: Rechte
+    examplesInPrimarySource:
+      - Daten.
     mappingRules:
-      - rule:
-spatial:
-  - fieldInPrimarySource:
-    mappingRules:
-      - rule:
+      - rule: Assign 'de' as default value for the language property of the text object.
 start:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: zeitlicher Bezug
+    examplesInPrimarySource:
+      - 2021-09 bis 2021-10
+      - 2020-10 bis 2021-06
     mappingRules:
-      - rule:
+      - rule: Only extract date before the value " bis".
+spatial:
+  - fieldInPrimarySource: räumlicher Bezug
+    examplesInPrimarySource:
+      - http://www.wikidata.org/entity/Q183
+      - http://www.wikidata.org/entity/Q64
+      - http://www.wikidata.org/entity/Q7027
+      - http://www.wikidata.org/entity/Q547357
+    mappingRules:
+      - rule: Use value to match with 'identifierInPrimarySource' of location item using
+          the location extractor. Assign stableTargetId of location item.
 theme:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: Thema
+    examplesInPrimarySource:
+      - Gesundheitsberichterstattung
+      - Labor
     mappingRules:
       - setValues:
-          - https://mex.rki.de/item/theme-36 # Non-Communicable Diseases and Health Surveillance
-        rule:
+          - https://mex.rki.de/item/theme-11
       - forValues:
           - Infektionskrankheiten
         setValues:
-          - https://mex.rki.de/item/theme-11 # Infectious Diseases and Epidemiology
+          - https://mex.rki.de/item/theme-37
 title:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: offizieller Titel der Probensammlung
+    examplesInPrimarySource:
+      - Serumproben zu CORONA-MONITORING lokal (CoMolo)
     mappingRules:
-      - rule:
+      - rule: Assign 'de' as default value for the language property of the text object.
 unitInCharge:
-  - fieldInPrimarySource:
+  - fieldInPrimarySource: verantwortliche Fachabteilung
+    examplesInPrimarySource:
+      - FG 99
+      - FG99
     mappingRules:
-      - rule:
-wasGeneratedBy:
-  - fieldInPrimarySource:
-    mappingRules:
-      - rule:
+      - rule: Match with respective unit by using the organigram extractor.
