@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- remove the dead `sync-persons` entry point
+
 ### Fixed
 
 - datenkompass: replace placeholder `relevant primary source` in the filter mappings
@@ -69,7 +71,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `MEX_EXTRACTORS_DATENKOMPASS__SCHEDULE` and the datenkompass cron schedule,
   datenkompass is now triggered by the monitor sensor
-- remove the dead `sync-persons` entry point
 
 ## [2.1.0] - 2026-12-02
 
