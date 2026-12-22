@@ -11,10 +11,10 @@ dependencies = [
     "backoff>=2,<3",
     "beautifulsoup4>=4,<5",
     "boto3>=1,<2",
-    "dagster-postgres>=0.29,<1",
-    "dagster-webserver>=1.13,<2",
+    "dagster-postgres>=0.29",
+    "dagster-webserver>=1,<2",
     "dagster>=1.13,<2",
-    "defusedxml>=0.7,<1",
+    "defusedxml>=0.7",
     "jinja2>=3,<4",
     "mex-artificial>=4,<5",
     "mex-common>=5,<6",
@@ -38,13 +38,18 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "cruft>=2",
     "ipdb>=0.13",
+    "mex-release>=1",
     "mypy>=1",
     "pandas-stubs",
+    "pre-commit-uv>=4",
+    "pre-commit>=4",
     "pytest-cov>=7",
     "pytest-random-order>=1",
     "pytest>=9",
     "ruff>=0.17",
+    "sigstore>=4",
     "sphinx>=9",
     "types-beautifulsoup4",
     "types-defusedxml",
@@ -189,6 +194,16 @@ known-first-party = ["mex", "tests"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
+
+[tool.uv]
+environments = [
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "sys_platform == 'linux' and platform_machine == 'aarch64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "sys_platform == 'win32' and platform_machine == 'AMD64'",
+    "sys_platform == 'win32' and platform_machine == 'ARM64'",
+]
 
 [build-system]
 requires = ["hatchling>=1.28.0"]
