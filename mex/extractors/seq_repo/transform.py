@@ -293,10 +293,12 @@ def extract_person_item_or_contact_point_id_by_name(
         extracted person, contact id or None
     """
     if person := get_ldap_extracted_person_by_query(
-        sam_account_name=project_coordinator
+        missing_ok=True, sam_account_name=project_coordinator
     ):
         return person
-    return get_ldap_merged_contact_id_by_mail(mail=f"{project_coordinator}@rki.de")
+    return get_ldap_merged_contact_id_by_mail(
+        missing_ok=True, mail=f"{project_coordinator}@rki.de"
+    )
 
 
 def resolve_project_coordinators_to_contacts_and_contributors_and_units(

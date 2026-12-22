@@ -46,7 +46,9 @@ def extract_ldap_actors_for_functional_accounts(
         mail: contact_id
         for mapping in grippeweb_resource_mappings
         for mail in mapping.contact.get_mappable_values()
-        if (contact_id := get_ldap_merged_contact_id_by_mail(mail=mail))
+        if (
+            contact_id := get_ldap_merged_contact_id_by_mail(missing_ok=True, mail=mail)
+        )
     }
 
 
@@ -69,13 +71,15 @@ def extract_grippeweb_ldap_person_ids_by_query(
         for name in mapping.contributor.get_mappable_values()
         if (
             person_id := get_ldap_merged_person_id_by_query(
-                given_name=name.split(" ")[0], surname=name.split(" ")[1]
+                missing_ok=True,
+                given_name=name.split(" ")[0],
+                surname=name.split(" ")[1],
             )
         )
     } | {
         mail: person_id
         for mail in grippeweb_access_platform.contact.get_mappable_values()
-        if (person_id := get_ldap_merged_person_id_by_query(mail=mail))
+        if (person_id := get_ldap_merged_person_id_by_query(missing_ok=True, mail=mail))
     }
 
 

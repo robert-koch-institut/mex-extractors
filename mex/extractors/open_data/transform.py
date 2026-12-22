@@ -181,7 +181,7 @@ def get_or_transform_open_data_persons(
         seen.add(person)
 
         if extracted_ldap_person := get_ldap_extracted_person_by_query(
-            display_name=person.name
+            missing_ok=True, display_name=person.name
         ):
             extracted_person = extracted_ldap_person
         else:

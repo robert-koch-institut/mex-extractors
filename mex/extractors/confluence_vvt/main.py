@@ -3,20 +3,14 @@ from typing import Any
 from dagster import AssetExecutionContext, asset
 
 from mex.common.cli import entrypoint
-from mex.common.ldap.extract import get_merged_ids_by_query_string
-from mex.common.ldap.transform import (
-    transform_ldap_persons_with_query_to_extracted_persons,
-)
 from mex.common.models import (
     ActivityMapping,
     ExtractedActivity,
-    ExtractedOrganization,
-    ExtractedOrganizationalUnit,
 )
 from mex.common.types import MergedPersonIdentifier
 from mex.extractors.assets import load_yaml
 from mex.extractors.confluence_vvt.extract import (
-    extract_confluence_vvt_authors,
+    extract_confluence_vvt_merged_person_ids_by_query,
     fetch_all_vvt_pages_ids,
     get_all_persons_from_all_pages,
     get_all_units_from_all_pages,
@@ -58,13 +52,11 @@ def confluence_vvt_activity_mapping() -> dict[str, Any]:
 @asset(group_name="confluence_vvt")
 def confluence_vvt_merged_person_ids_by_query_str(
     confluence_vvt_pages: list[ConfluenceVvtPage],
-    extracted_organizational_units: list[ExtractedOrganizationalUnit],
     confluence_vvt_activity_mapping: dict[str, Any],
-    extracted_organization_rki: ExtractedOrganization,
 ) -> dict[str, list[MergedPersonIdentifier]]:
     """Return mapping from query string to person IDs.
 
-    Transforms and loads Confluence VVT persons along the way.
+    Looks up and loads Confluence VVT persons along the way.
     """
     transformed_activity_mapping = ActivityMapping.model_validate(
         confluence_vvt_activity_mapping
@@ -76,17 +68,8 @@ def confluence_vvt_merged_person_ids_by_query_str(
         confluence_vvt_pages, transformed_activity_mapping
     )
 
-    ldap_authors = extract_confluence_vvt_authors(contacts + involved_persons)
-    mex_authors = transform_ldap_persons_with_query_to_extracted_persons(
-        ldap_authors,
-        get_extracted_primary_source_id_by_name("ldap"),
-        extracted_organizational_units,
-        extracted_organization_rki.stableTargetId,
-    )
-    load(mex_authors)
-
-    return get_merged_ids_by_query_string(
-        ldap_authors, get_extracted_primary_source_id_by_name("ldap")
+    return extract_confluence_vvt_merged_person_ids_by_query(
+        contacts + involved_persons
     )
 
 

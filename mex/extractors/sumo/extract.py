@@ -191,7 +191,9 @@ def extract_ldap_contact_points_by_emails(
     return {
         mail: contact_id
         for mail in emails
-        if (contact_id := get_ldap_merged_contact_id_by_mail(mail=mail))
+        if (
+            contact_id := get_ldap_merged_contact_id_by_mail(missing_ok=True, mail=mail)
+        )
     }
 
 
@@ -216,7 +218,9 @@ def extract_ldap_persons_by_name(
         for split_name in split_names
         if (
             person_id := get_ldap_merged_person_id_by_query(
-                surname=split_name.surname, given_name=split_name.given_name
+                missing_ok=True,
+                surname=split_name.surname,
+                given_name=split_name.given_name,
             )
         )
     }
